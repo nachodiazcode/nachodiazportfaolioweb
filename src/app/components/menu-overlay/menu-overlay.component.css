@@ -1,0 +1,241 @@
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(var(--bg-0-rgb), 0.95);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+}
+.menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Fija, no absoluta: el overlay ahora scrollea y "Cerrar" debe seguir visible. */
+.menu-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(var(--bg-0-rgb), .95) 60%, transparent);
+}
+
+.btn-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(var(--ink-rgb), 0.1);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.btn-close:hover {
+  background: rgba(var(--ink-rgb), 0.1);
+  transform: scale(1.05);
+}
+
+.menu-content-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100%;
+  padding: 108px var(--gutter) 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* El overlay ocupa la ventana entera: si los 8 enlaces más el panel de
+   contacto no caben (móvil apaisado, pantallas bajas), debe poder scrollear
+   en vez de recortar los últimos ítems. En X se recorta: los glows de fondo
+   miden 640px y si no, generan scroll horizontal. */
+.menu-overlay {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.menu-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 80px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+@media (max-width: 860px) {
+  .menu-grid {
+    gap: 40px;
+  }
+
+  .menu-panel {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .menu-content-wrapper {
+    padding: 96px var(--gutter) 40px;
+    justify-content: flex-start;
+  }
+
+  .nav-title {
+    margin-bottom: 18px;
+  }
+
+  .menu-link {
+    gap: 16px;
+    letter-spacing: -1px;
+  }
+}
+
+.nav-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-7);
+  margin-bottom: 32px;
+  display: block;
+}
+
+.fullscreen-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  text-decoration: none;
+  font-size: clamp(32px, 4.6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.12;
+  color: rgba(var(--ink-rgb), 0.4);
+  opacity: 0;
+  transform: translateY(26px);
+  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-overlay.open .menu-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-link:hover {
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transform: translateX(14px);
+}
+
+.menu-link:hover .menu-link-num {
+  -webkit-text-fill-color: transparent;
+}
+
+.menu-link-num {
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0;
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  align-self: flex-start;
+  padding-top: 6px;
+}
+
+.menu-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 300px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s cubic-bezier(.16, 1, .3, 1) .34s, transform .6s cubic-bezier(.16, 1, .3, 1) .34s;
+}
+
+.menu-overlay.open .menu-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-email {
+  display: inline-block;
+  font-size: clamp(15px, 1.5vw, 17px);
+  font-weight: 600;
+  color: var(--text-strong);
+  text-decoration: none;
+  word-break: break-word;
+  transition: color .25s;
+}
+
+.contact-email:hover {
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-1-rgb), .3);
+  background: rgba(var(--accent-1-rgb), .07);
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(var(--accent-1-rgb), .18);
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1px solid rgba(var(--ink-rgb), .16);
+  color: var(--text-strong);
+  text-decoration: none;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.social-icon:hover {
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-2));
+  border-color: transparent;
+  transform: translateY(-2px);
+}

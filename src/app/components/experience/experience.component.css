@@ -1,0 +1,231 @@
+.job-timeline-line {
+  position: absolute;
+  left: 31px;
+  top: 32px;
+  bottom: 40px;
+  width: 2px;
+  background: linear-gradient(var(--accent-1), var(--accent-2));
+  border-radius: 2px;
+  opacity: .55;
+}
+
+.job-row {
+  display: flex;
+  gap: 26px;
+  position: relative;
+}
+
+.job-node {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.job-card {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-2);
+  border: 1px solid rgba(var(--ink-rgb), .08);
+  border-radius: 18px;
+  padding: 16px 22px;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1), box-shadow .35s, border-color .35s, background .35s;
+}
+
+.job-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(var(--accent-1-rgb), 0.06), rgba(var(--accent-2-rgb), 0.04), transparent);
+  opacity: 0;
+  transition: opacity .4s;
+  pointer-events: none;
+}
+
+.job-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 28px 56px rgba(0,0,0,.5), 0 0 0 1px rgba(var(--accent-1-rgb),.3);
+  border-color: rgba(var(--accent-1-rgb),.55);
+  background: var(--bg-3);
+}
+
+.job-card:hover::before {
+  opacity: 1;
+}
+
+.job-num {
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: rgba(var(--ink-rgb), .05);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: color .4s;
+}
+
+.job-card:hover .job-num {
+  color: rgba(var(--accent-1-rgb), .08);
+}
+
+.job-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-4);
+  background: rgba(var(--ink-rgb), .045);
+  border: 1px solid rgba(var(--ink-rgb), .1);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.job-title {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.4px;
+  line-height: 1.25;
+  color: var(--text-strong);
+  padding-right: 40px;
+}
+
+.job-company {
+  font-size: 14.5px;
+  font-weight: 600;
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.job-desc {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-5);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tech-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  background: rgba(var(--ink-rgb), .045);
+  border: 1px solid rgba(var(--ink-rgb), .1);
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: background .25s, color .25s, border-color .25s, transform .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.job-card:hover .tech-pill {
+  background: rgba(var(--ink-rgb), .08);
+  color: var(--text-strong);
+  border-color: rgba(var(--ink-rgb), .16);
+}
+
+.tech-pill:hover {
+  transform: scale(1.06);
+}
+
+
+@media (max-width: 720px) {
+  /* El nodo junto a la tarjeta la dejaba en ~220px y partía los cargos en
+     tres líneas: se apila encima y la tarjeta recupera el ancho completo. */
+  .job-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .job-node {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* La línea del timeline se alineaba al centro del nodo de 64px. */
+  .job-timeline-line {
+    display: none;
+  }
+
+  .job-card {
+    padding: 20px 18px;
+  }
+
+  .job-num {
+    font-size: 38px;
+    right: 16px;
+  }
+
+  .job-title {
+    font-size: 18px;
+  }
+}
+
+/* ===== Desplegar el resto de la trayectoria ===== */
+.job-toggle-row {
+  /* alineado con las tarjetas: 64px del nodo + 26px del gap */
+  padding-left: 90px;
+  margin-top: 26px;
+}
+
+.job-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-3);
+  background: rgba(var(--ink-rgb), .04);
+  border: 1px solid rgba(var(--ink-rgb), .12);
+  padding: 11px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color .25s, background .25s, border-color .25s, transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.job-toggle:hover {
+  color: var(--on-accent);
+  background: rgba(var(--accent-1-rgb), .1);
+  border-color: rgba(var(--accent-1-rgb), .45);
+  transform: translateY(-2px);
+}
+
+.job-toggle:focus-visible {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  /* En móvil el nodo se apila encima, así que no hay sangría que compensar. */
+  .job-toggle-row {
+    padding-left: 0;
+    margin-top: 20px;
+  }
+
+  .job-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+}

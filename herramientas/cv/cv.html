@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ignacio Díaz · Currículum Vitae</title>
+<style>
+@font-face { font-family: "Codice Mono"; src: url("CodiceMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Codice Mono"; src: url("CodiceMono-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Codice Script"; src: url("CodiceScript-Regular.ttf"); }
+@page { size: A4; margin: 0; }
+:root {
+  --noche: #1c1438; --noche-2: #140d27; --papel: #fbf8f3; --tinta: #231a3d; --tenue: #6d6483;
+  --linea: #e8e1ef; --rosa: #e8497f; --rosa-claro: #ff7fb0; --coral: #ff8a6b; --lila: #7b5cf0; --menta: #2fa383;
+  --mono: "Codice Mono", ui-monospace, Menlo, monospace; --script: "Codice Script", "Codice Mono", monospace;
+  --sans: -apple-system, "Helvetica Neue", Inter, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* sin ligaduras ni alternativas contextuales: las fuentes Códice las rompen al extraer texto (ATS) */
+body { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0;
+  font-family: var(--sans); color: var(--tinta); background: #fff; font-size: 9.3pt; line-height: 1.45; }
+.pagina { width: 210mm; height: 297mm; background: var(--papel); position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+.pagina:last-child { page-break-after: auto; }
+
+/* ---------- cabecera ---------- */
+.cab { flex-shrink: 0; position: relative; padding: 9mm 14mm 6mm; color: #f6eee3; overflow: hidden;
+  background: linear-gradient(135deg, var(--noche) 0%, var(--noche-2) 100%); }
+.cab::before { content: ""; position: absolute; right: -30mm; top: -40mm; width: 110mm; height: 110mm; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,127,176,.55), rgba(169,139,255,.18) 60%, transparent); }
+.estrellas { position: absolute; inset: 0; }
+.estrellas i { position: absolute; width: 1.4px; height: 1.4px; border-radius: 50%; background: #fff5eb; opacity: .7; }
+.cab-fila { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; }
+.marca { font-family: var(--mono); font-weight: 700; font-size: 27pt; letter-spacing: -1px; line-height: 1; }
+.marca .o { color: var(--rosa-claro); }
+.marca .cur { display: inline-block; width: .34em; height: .74em; margin-left: .12em; border-radius: 2px; background: var(--rosa-claro); vertical-align: -.02em; }
+.rol { white-space: nowrap; margin-top: 2mm; font-family: var(--script); font-size: 14pt; color: #ff9ec4; }
+.sub { margin-top: 1.6mm; font-size: 8.6pt; color: #b9aed2; }
+.estado { display: inline-flex; align-items: center; gap: 6px; margin-top: 2mm; padding: 1px 10px; border-radius: 99px; font-size: 7.8pt; color: #bff0dd; background: rgba(111,207,178,.14); border: 1px solid rgba(111,207,178,.35); }
+.estado::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #6fcfb2; }
+.contacto { white-space: nowrap; font-size: 8.2pt; line-height: 1.9; text-align: right; color: #e9dff5; font-family: var(--mono); }
+.contacto b { color: var(--rosa-claro); font-weight: 700; }
+.contacto a { color: inherit; text-decoration: none; }
+.identidad { display: flex; align-items: center; gap: 5mm; }
+.foto { flex-shrink: 0; width: 23mm; height: 23mm; border-radius: 50%; padding: .7mm;
+  background: linear-gradient(135deg, var(--rosa-claro), var(--lila)); box-shadow: 0 0 9mm rgba(255,127,176,.35); }
+.foto img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: .7mm solid var(--noche); }
+
+/* ---------- cifras ---------- */
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 3.2mm; overflow: hidden;
+  background: linear-gradient(135deg, var(--noche), #2a1650); color: #f6eee3; }
+.cifras div { padding: 2.4mm 4mm; border-left: 1px solid rgba(255,255,255,.08); }
+.cifras div:first-child { border-left: 0; }
+.cifras b { display: block; font-family: var(--mono); font-size: 15pt; line-height: 1; letter-spacing: -.5px;
+  background: linear-gradient(90deg, var(--rosa-claro), #b9a2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cifras span { display: block; margin-top: .8mm; font-size: 7.4pt; line-height: 1.3; color: #c9bfe0; }
+.clientes { margin-top: 2.2mm; font-size: 7.8pt; color: var(--tenue); display: flex; flex-wrap: wrap; gap: 1mm 3.4mm; align-items: baseline; }
+.clientes em { font-family: var(--script); font-style: normal; color: var(--rosa); font-size: 9.5pt; }
+.clientes b { font-family: var(--mono); color: var(--noche); }
+
+/* ---------- cuerpo ---------- */
+.cuerpo { padding: 6mm 14mm 0; flex: 1; display: flex; flex-direction: column; gap: 5mm; }
+.resumen { font-size: 9.4pt; line-height: 1.55; padding: 3.4mm 5mm; border-radius: 3.2mm; background: #fff; border: 1px solid var(--linea); border-left: 3px solid var(--rosa); }
+.resumen b { color: var(--noche); }
+.stack { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3mm; align-items: center; }
+.stack em { font-family: var(--script); font-style: normal; color: var(--rosa); font-size: 10.5pt; margin-right: 3px; }
+.chip { font-family: var(--mono); font-size: 7.2pt; padding: 1.4px 7px; border-radius: 99px; background: #f3eefb; border: 1px solid #e1d6f3; color: #4a3a78; }
+.chip.fuerte { background: linear-gradient(135deg, #ffe3ee, #ffeadf); border-color: #ffc3d6; color: #a02a58; font-weight: 700; }
+
+h2 { font-family: var(--mono); font-weight: 700; font-size: 12.5pt; letter-spacing: -.4px; color: var(--noche); display: flex; align-items: baseline; gap: 8px; }
+h2 .s { font-family: var(--script); font-weight: 400; color: var(--rosa); font-size: 12pt; }
+h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size: 7.8pt; color: var(--tenue); }
+.sec-linea { height: 1.5px; margin: 1.2mm 0 3mm; background: linear-gradient(90deg, var(--rosa), var(--lila) 40%, transparent); border-radius: 2px; }
+
+/* ---------- línea de tiempo ---------- */
+.tl { position: relative; padding-left: 6.5mm; display: flex; flex-direction: column; gap: 3mm; }
+.tl::before { content: ""; position: absolute; left: 1.5mm; top: 1.5mm; bottom: 1mm; width: 1.5px; background: linear-gradient(180deg, var(--rosa), var(--lila) 70%, #e1d6f3); }
+.item { position: relative; break-inside: avoid; }
+.item::before { content: ""; position: absolute; left: -6.5mm; top: 1.2mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--papel); border: 1.8px solid var(--rosa); }
+.item.actual::before { background: var(--rosa); box-shadow: 0 0 0 2.2px rgba(232,73,127,.18); }
+.item-cab { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.cargo { font-family: var(--mono); font-weight: 700; font-size: 10pt; color: var(--noche); letter-spacing: -.2px; }
+.cargo span { color: var(--rosa); }
+.fecha { font-family: var(--mono); font-size: 7.6pt; color: var(--tenue); white-space: nowrap; }
+.meta { font-size: 8pt; color: var(--tenue); margin: .4mm 0 1.2mm; }
+.meta b { color: var(--lila); font-weight: 600; }
+.item p { font-size: 8.6pt; line-height: 1.4; color: #3a3153; }
+.item p b { color: var(--noche); }
+.tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 1.6mm; }
+.tags .chip { font-size: 6.8pt; padding: 1px 6px; }
+
+/* ---------- pie ---------- */
+.pie { display: flex; justify-content: space-between; padding: 4mm 14mm 5mm; font-family: var(--mono); font-size: 7.2pt; color: var(--tenue); border-top: 1px solid var(--linea); margin-top: 3mm; }
+.pie .o { color: var(--rosa); font-family: var(--script); font-size: 9pt; }
+
+/* ---------- página 2 ---------- */
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.caja { padding: 3.6mm 4mm; background: #fff; border: 1px solid var(--linea); border-radius: 3mm; break-inside: avoid; }
+.caja h3 { font-family: var(--mono); font-size: 9pt; color: var(--noche); letter-spacing: -.2px; }
+.caja .m { font-size: 7.8pt; color: var(--tenue); margin-top: .3mm; }
+.caja p { font-size: 8.3pt; margin-top: 1mm; color: #3a3153; }
+.cert { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 5mm; }
+.cert div { font-size: 8.1pt; line-height: 1.3; padding-left: 4mm; position: relative; }
+.cert div::before { content: "✦"; position: absolute; left: 0; color: var(--rosa); font-size: 7pt; top: 1px; }
+.cert small { display: block; color: var(--tenue); font-size: 7.2pt; }
+.proy { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+.proy .caja { border-top: 2.5px solid var(--rosa); }
+.proy .caja:nth-child(2) { border-top-color: var(--lila); }
+.proy .caja:nth-child(3) { border-top-color: var(--coral); }
+.proy .caja:nth-child(4) { border-top-color: var(--menta); }
+.proy .tipo { font-family: var(--script); color: var(--rosa); font-size: 9.5pt; }
+.colab { font-size: 8.4pt; color: var(--tenue); margin-top: 2.4mm; }
+.colab b { font-family: var(--mono); color: var(--noche); font-weight: 400; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PÁGINA 1 ============================ -->
+<section class="pagina">
+  <header class="cab">
+    <div class="estrellas" id="est"></div>
+    <div class="cab-fila">
+      <div class="identidad">
+        <div class="foto"><img src="ignacio.jpg" alt="Ignacio Díaz"></div>
+        <div>
+        <div class="marca">ignacio d<span class="o">í</span>az<span class="cur"></span></div>
+        <div class="rol">Frontend Lead &amp; Full‑Stack Engineer</div>
+        <div class="sub">Angular Lover · UI/UX Specialist · Santiago, Chile</div>
+        <div class="estado">Disponible · Remoto / Híbrido</div>
+        </div>
+      </div>
+      <div class="contacto">
+        <b>@</b> <a href="mailto:ignaciosergiodiaz@gmail.com">ignaciosergiodiaz@gmail.com</a><br>
+        <b>in</b> <a href="https://linkedin.com/in/ignaciosergiodiaz">linkedin.com/in/ignaciosergiodiaz</a><br>
+        <b>gh</b> <a href="https://github.com/nachodiazcode">github.com/nachodiazcode</a><br>
+        <b>~</b> <a href="https://nachodiazcode.netlify.app">nachodiazcode.netlify.app</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="cuerpo">
+    <div>
+      <div class="resumen">
+        Ingeniero de software y líder frontend con <b>10 años de experiencia</b> construyendo aplicaciones web empresariales de alta exigencia: desde interfaces complejas en <b>Angular 18+</b> y <b>React 19</b> hasta microservicios y APIs en <b>Node.js</b>, en los sectores bancario, fintech y SaaS. En 2025 integré <b>Inteligencia Artificial</b> de forma nativa al flujo de ingeniería (LLMs, agentes autónomos y pipelines automatizados). Foco en arquitectura escalable, diseño UI/UX de precisión y fiabilidad operativa.
+        <div class="stack"><em>stack core</em>
+          <span class="chip fuerte">Angular 18+</span><span class="chip fuerte">React 19 / Next.js 16</span>
+          <span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">UI/UX &amp; Figma</span>
+          <span class="chip">Claude / LLMs</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cifras">
+        <div><b>10</b><span>años de trayectoria</span></div>
+        <div><b>4</b><span>bancos como clientes</span></div>
+        <div><b>85%</b><span>cobertura de tests</span></div>
+        <div><b>9</b><span>certificaciones oficiales</span></div>
+      </div>
+      <div class="clientes"><em>han confiado en mi trabajo</em> <b>Santander</b> <b>BCI</b> <b>Banco Consorcio</b> <b>BanChile</b> <b>Agrosuper</b> <b>Walmart Chile</b></div>
+    </div>
+
+    <div>
+      <h2><span class="s">01</span> Experiencia profesional <span class="r">2024 — 2026</span></h2>
+      <div class="sec-linea"></div>
+      <div class="tl">
+        <div class="item actual">
+          <div class="item-cab"><div class="cargo">Desarrollador FullStack <span>/ Ideatech</span></div><div class="fecha">12.2025 — 02.2026</div></div>
+          <div class="meta">Cliente <b>Agrosuper</b> · Proyecto SID (Elaboradora de Alimentos Doñihue) · Gran Santiago · Remoto</div>
+          <p>Desarrollo del <b>Sistema Integrado Digital (SID)</b>: arquitectura y construcción de 4 módulos core y más de 10 submódulos de dashboards de control de producción alimentaria en tiempo real. Frontend escalable con Next.js 16, APIs en Node.js, visualización con ECharts y modelado relacional con Prisma + PostgreSQL. Lideré e implementé toda la interfaz UI/UX desde cero.</p>
+          <div class="tags"><span class="chip">Next.js 16</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">ECharts</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">MUI</span></div>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Líder de Desarrollo Full‑Stack <span>/ FleetMaster</span></div><div class="fecha">02.2025 — 11.2025</div></div>
+          <div class="meta">Plataforma SaaS · Remoto · Liderazgo técnico, arquitectura y CI/CD</div>
+          <p>Liderazgo técnico en el diseño y despliegue de una plataforma SaaS para la gestión integral y telemática de flotas comerciales. Definí la arquitectura frontend con Next.js y TypeScript orientada a microservicios, construí tableros de BI interactivos para optimización operativa y control de costos, y servicios REST en Node.js para datos en tiempo real, métricas y facturación.</p>
+          <div class="tags"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Dashboards BI</span><span class="chip">APIs REST</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span></div>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Desarrollador Front‑end <span>/ Imagemaker</span></div><div class="fecha">09.2024 — 01.2025</div></div>
+          <div class="meta">Banco <b>Santander Chile</b> · Gran Santiago · Híbrido · Célula Ágil Scrum</div>
+          <p>Frontend de la plataforma Home de <b>APV</b> (Ahorro Previsional Voluntario) y vistas del ecosistema bancario. Componentes modulares en Angular 15, integración con microservicios Spring Boot y pruebas unitarias en Jest con <b>85% de cobertura</b>.</p>
+          <div class="tags"><span class="chip">Angular 15</span><span class="chip">TypeScript</span><span class="chip">SCSS</span><span class="chip">Jest (85% cov)</span><span class="chip">Spring Boot</span><span class="chip">GitLab CI</span></div>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Desarrollador Front‑end <span>/ Orbis Data</span></div><div class="fecha">06.2024 — 08.2024</div></div>
+          <div class="meta">Banco <b>BCI</b> · Proyecto Confirming · Gran Santiago · Remoto</div>
+          <p>Frontend del proyecto Confirming: lógica de perfilamiento de clientes con cálculo dinámico y comparación en tiempo real de anticipos de facturas. Integración de APIs REST, apego a especificaciones Figma y despliegues con Jenkins bajo Scrum.</p>
+          <div class="tags"><span class="chip">Angular 14</span><span class="chip">TypeScript</span><span class="chip">Figma</span><span class="chip">Jenkins</span><span class="chip">Postman</span><span class="chip">Scrum</span></div>
+        </div>
+      </div>
+      <div class="colab" style="margin-top:3.4mm">Otras colaboraciones: <b>Toteat</b> · <b>Cursor S.A.</b> · <b>Estudio Blanco</b> · <b>Agencia RAYA</b> · <b>TMN</b> · <b>Advante Digital</b></div>
+    </div>
+  </div>
+  <footer class="pie"><span>ignacio díaz · currículum vitae</span><span class="o">hecho con alma</span><span>01 / 02</span></footer>
+</section>
+
+<!-- ============================ PÁGINA 2 ============================ -->
+<section class="pagina">
+  <header class="cab" style="padding: 5mm 14mm 4mm;">
+    <div class="estrellas" id="est2"></div>
+    <div class="cab-fila" style="align-items:center">
+      <div class="marca" style="font-size:19pt">ignacio d<span class="o">í</span>az<span class="cur"></span></div>
+      <div class="contacto" style="font-size:8pt;line-height:1.5">trayectoria previa, educación &amp; certificaciones<br><a href="mailto:ignaciosergiodiaz@gmail.com">ignaciosergiodiaz@gmail.com</a> · <a href="https://nachodiazcode.netlify.app">nachodiazcode.netlify.app</a></div>
+    </div>
+  </header>
+
+  <div class="cuerpo" style="gap:3mm">
+    <div>
+      <h2><span class="s">02</span> Trayectoria profesional previa <span class="r">2019 — 2023</span></h2>
+      <div class="sec-linea"></div>
+      <div class="tl">
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Diseñador UI/UX <span>/ BC Tecnología</span></div><div class="fecha">11.2022 — 10.2023</div></div>
+          <div class="meta">Banco <b>Consorcio</b> · Célula Dune · Proyecto iCambios · Gran Santiago</div>
+          <p>Diseño integral de la plataforma de divisas iCambios: arquitectura de información, wireframing y prototipado interactivo de alta fidelidad en Figma, con consistencia técnica respecto al sistema de diseño corporativo y handoff a ingeniería.</p>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Diseñador UI/UX <span>/ Agilesoft</span></div><div class="fecha">06.2023 — 08.2023</div></div>
+          <div class="meta">Cliente ESVAL</div>
+          <p>Transformación digital de servicios: flujos de interacción y componentes modulares en Figma, optimizando la usabilidad de herramientas internas de gestión operativa.</p>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Analista de Software &amp; Frontend <span>/ Grupo MOK</span></div><div class="fecha">04.2022 — 08.2022</div></div>
+          <div class="meta">HDI Seguros · Entel · Cardiff · Magalu · Scotia Seguros</div>
+          <p>Módulos frontend en Angular 12 y React, prototipado UI en Figma y Adobe XD para clientes regionales, y facilitación de workshops técnicos.</p>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Desarrollador Full‑Stack <span>/ BC Tecnología</span></div><div class="fecha">05.2021 — 02.2022</div></div>
+          <div class="meta">BanChile Inversiones</div>
+          <p>Portal público banchileinversiones.cl con Angular y CMS Modyo, integración de APIs REST y servicios multimedia de YouTube, y desarrollo del proyecto digital Promesas para ejecutivos.</p>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Desarrollador Front‑end (React Native) <span>/ Walmart Chile</span></div><div class="fecha">04.2019 — 07.2019</div></div>
+          <div class="meta">Aplicaciones móviles corporativas</div>
+          <p>Interfaces en React Native para apps móviles corporativas, optimizando rendimiento y experiencia de usuario en piso de tienda.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dos">
+      <div>
+        <h2><span class="s">03</span> Educación</h2>
+        <div class="sec-linea"></div>
+        <div class="caja">
+          <h3>Técnico en Programación Computacional</h3>
+          <div class="m">Instituto Profesional San Sebastián / CIISA · 2016 — 2020 · Titulado con distinción</div>
+          <p>Ingeniería de software empresarial, desarrollo web y bases de datos. Práctica en Walmart Chile y aplicación contable en 2Brains.</p>
+        </div>
+      </div>
+      <div>
+        <h2><span class="s">04</span> Certificaciones <span class="r">9 oficiales</span></h2>
+        <div class="sec-linea"></div>
+        <div class="cert">
+          <div>POO con Python<small>EDteam · dic. 2023</small></div>
+          <div>JavaScript desde cero<small>EDteam · abr. 2023</small></div>
+          <div>Programación desde cero<small>EDteam · oct. 2023</small></div>
+          <div>¿Cómo cotizar un proyecto?<small>EDteam · jul. 2019</small></div>
+          <div>Angular esencial · Angular 2 avanzado y práctico<small>LinkedIn Learning · 2018</small></div>
+          <div>React esencial · Aprende Java<small>LinkedIn Learning · 2018</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2><span class="s">05</span> Proyectos destacados <span class="r">open source &amp; producción</span></h2>
+      <div class="sec-linea"></div>
+      <div class="proy">
+        <div class="caja"><div class="tipo">Angular</div><h3>LearningMusicPlus</h3><div class="m">Plataforma de educación musical</div><p>Arquitectura standalone, lazy loading y seguimiento en tiempo real del avance académico.</p><div class="tags"><span class="chip">Angular</span><span class="chip">Material</span><span class="chip">Tailwind</span></div></div>
+        <div class="caja"><div class="tipo">Full‑Stack + AI</div><h3>Vibratto</h3><div class="m">Red social musical en tiempo real</div><p>Recomendador inteligente con OpenAI, mensajería en vivo con Socket.IO y suscripciones.</p><div class="tags"><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Socket.IO</span><span class="chip">OpenAI</span></div></div>
+        <div class="caja"><div class="tipo">API REST</div><h3>Lúpulos App</h3><div class="m">Comunidad de cervecería artesanal</div><p>Servicios RESTful, chat comunitario, almacenamiento multimedia y documentación Swagger.</p><div class="tags"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Jest</span></div></div>
+        <div class="caja"><div class="tipo">Spring Boot</div><h3>FleetMaster API</h3><div class="m">Optimización logística de flotas</div><p>Algoritmos de ruteo, mantenimiento predictivo y servicios backend bajo TDD.</p><div class="tags"><span class="chip">Java 17</span><span class="chip">Spring Boot 3</span><span class="chip">PostgreSQL</span></div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="pie"><span>ignacio díaz · currículum vitae</span><span class="o">hecho con alma</span><span>02 / 02</span></footer>
+</section>
+
+<script>
+  // estrellas deterministas para que el PDF salga siempre igual
+  function cielo(id, n) { var e = document.getElementById(id), s = 7;
+    function r() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+    for (var i = 0; i < n; i++) { var d = document.createElement("i");
+      d.style.left = (r() * 100) + "%"; d.style.top = (r() * 100) + "%"; d.style.opacity = .25 + r() * .6;
+      d.style.width = d.style.height = (1 + r() * 1.6) + "px"; e.appendChild(d); } }
+  cielo("est", 70); cielo("est2", 40);
+</script>
+</body>
+</html>

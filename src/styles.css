@@ -1,0 +1,757 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* ============================================================
+   TOKENS DE TEMA
+   :root          = perfil Frontend (magenta / violeta) — el de siempre.
+   body.theme-node = perfil Full-Stack: verde ácido Node + verde hoja
+                     de Spring sobre un negro esmeralda.
+   Ningún componente tiene colores de marca hardcodeados: todos leen
+   de aquí, así que cambiar de universo son estas dos listas.
+   ============================================================ */
+:root {
+  /* Fondos */
+  --bg-0: #0A0710;
+  --bg-1: #0D0915;
+  --bg-2: #15101E;
+  --bg-3: #1A1428;
+  --bg-deep: #08050D;
+  --bg-0-rgb: 10, 7, 16;
+  --bg-2-rgb: 21, 16, 30;
+  --bg-deepest-rgb: 5, 3, 9;
+
+  /* Acentos */
+  --accent-1: #FB2576;
+  --accent-2: #7B2FF7;
+  --accent-mid: #B14BF0;
+  --accent-soft: #FF7EB6;
+  --accent-warm: #FF3D71;
+  --accent-pale: #FFD6E8;
+  --accent-1-rgb: 251, 37, 118;
+  --accent-2-rgb: 123, 47, 247;
+  --accent-mid-rgb: 177, 75, 240;
+  --accent-soft-rgb: 255, 158, 196;
+  --accent-pale-rgb: 255, 214, 232;
+  /* Texto legible ENCIMA de un fondo de acento. No cambia entre temas:
+     los acentos siguen saturados en los tres perfiles. */
+  --on-accent: #ffffff;
+
+  /* Tinta: el color con el que se dibujan bordes, separadores y rellenos
+     sutiles. Estaba escrito a mano como rgba(255,255,255,X) en 140 sitios,
+     lo que hacía imposible un tema claro. Ahora basta con voltear esta
+     variable para que toda la interfaz se invierta. */
+  --ink-rgb: 255, 255, 255;
+  /* Texto de máximo contraste (títulos). Antes era #fff literal. */
+  --text-strong: #ffffff;
+  /* Tipografía de datos (se vuelve monoespaciada en el universo full-stack) */
+  --font-data: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Texto (de más claro a más apagado) */
+  --text-1: #F4F1F8;
+  --text-2: #D8D2E2;
+  --text-3: #C7C0D2;
+  --text-4: #A39BB0;
+  --text-5: #9A93A6;
+  --text-6: #8B8398;
+  --text-7: #6E6678;
+  --text-8: #5A5366;
+
+  /* Margen lateral de todas las secciones. Se estrecha solo en pantallas
+     angostas para que el contenido no quede encajonado en un móvil. */
+  --gutter: clamp(18px, 4.5vw, 32px);
+}
+
+body.theme-node {
+  /* Fondos: negro esmeralda, casi sin luz */
+  --bg-0: #050D09;
+  --bg-1: #08150E;
+  --bg-2: #0D1E15;
+  --bg-3: #112619;
+  --bg-deep: #020604;
+  --bg-0-rgb: 5, 13, 9;
+  --bg-2-rgb: 13, 30, 21;
+  --bg-deepest-rgb: 2, 6, 4;
+
+  /* Acentos: verde ácido (Node / rayo) → verde hoja de Spring */
+  --accent-1: #A3E635;
+  --accent-2: #6DB33F;
+  --accent-mid: #86D14C;
+  --accent-soft: #C8F08A;
+  --accent-warm: #D9F99D;
+  --accent-pale: #E4F7CE;
+  --accent-1-rgb: 163, 230, 53;
+  --accent-2-rgb: 109, 179, 63;
+  --accent-mid-rgb: 134, 209, 76;
+  --accent-soft-rgb: 200, 240, 138;
+  --accent-pale-rgb: 228, 247, 206;
+  /* El verde es claro: encima va texto oscuro, nunca blanco */
+  --on-accent: #06120C;
+  --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Texto: grises verdosos en vez de grises violáceos */
+  --text-1: #EFF6EE;
+  --text-2: #D2E0D2;
+  --text-3: #BFCFC0;
+  --text-4: #98A99A;
+  --text-5: #90A192;
+  --text-6: #7F8E81;
+  --text-7: #647366;
+  --text-8: #536056;
+}
+
+/* ---- El universo full-stack no es solo otro color ----
+   Datos en monoespaciada, tarjetas menos redondeadas y una grilla
+   tenue de blueprint: se siente una consola, no un portafolio de diseño. */
+body.theme-node .status-badge,
+body.theme-node .location-text,
+body.theme-node .tech-pill,
+body.theme-node .stack-pill,
+body.theme-node .stack-count,
+body.theme-node .job-meta,
+body.theme-node .job-num,
+body.theme-node .project-year,
+body.theme-node .principio-num,
+body.theme-node .stat-num,
+body.theme-node .bento-hud-tag,
+body.theme-node .bento-loc-clock,
+body.theme-node .timeline-year {
+  font-family: var(--font-data);
+  letter-spacing: -0.2px;
+}
+
+body.theme-node .stack-card,
+body.theme-node .project-card,
+body.theme-node .job-card,
+body.theme-node .bento-tile {
+  border-radius: 10px;
+}
+
+body.theme-node .stack-card,
+body.theme-node .job-card {
+  background-image:
+    linear-gradient(rgba(var(--accent-1-rgb), .03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-1-rgb), .03) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px;
+}
+
+html {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+  /* mismo fondo que el body: sin franjas transparentes en los bordes */
+  background: var(--bg-0);
+}
+
+/* Deja aire para el navbar flotante al navegar por anclas (#educacion, #stack, etc.) */
+section[id],
+header[id],
+footer[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Educación tiene harto padding interno: el scroll baja un poco más */
+#educacion {
+  scroll-margin-top: 40px;
+}
+
+/* Filosofía: el contenido arranca alto, deja menos margen al anclar */
+#filosofia {
+  scroll-margin-top: 60px;
+}
+
+/* Word reveal (directiva appWordReveal — spans creados dinámicamente) */
+.wr-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+  transition:
+    opacity .55s cubic-bezier(.16, 1, .3, 1),
+    transform .55s cubic-bezier(.16, 1, .3, 1),
+    filter .55s cubic-bezier(.16, 1, .3, 1);
+}
+
+.wr-visible .wr-word {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+.wr-accent {
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Cursor custom: oculta el nativo solo cuando el componente está activo (puntero fino) */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-0);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--ink-rgb), 0.1);
+  border-radius: 99px;
+  border: 2px solid var(--bg-0);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(var(--accent-1), var(--accent-2));
+}
+
+@media print {
+  @page {
+    margin: 1.5cm;
+    size: A4 portrait;
+  }
+  
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Ocultar UI interactiva */
+  nav, 
+  .dock-nav,
+  button, 
+  .btn-cv, 
+  .btn-print, 
+  .social-icon, 
+  .photo-glow, 
+  .experience-floating-card, 
+  .pulse-dot, 
+  .status-badge,
+  .modal-backdrop,
+  .btn-primary-dock,
+  .dock-actions,
+  #contacto,
+  .photo-border {
+    display: none !important;
+  }
+  
+  /* Resetear contenedores y tarjetas */
+  section {
+    background: #fff !important;
+    padding: 20px 0 !important;
+    border: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  .job-card, .stack-card, .framework-column {
+    background: #f9f9f9 !important;
+    color: #111 !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    transform: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 20px !important;
+  }
+  
+  /* Forzar colores de texto legibles sobre fondos que antes eran oscuros */
+  .job-title, .job-company, .job-desc, .about-title, .about-desc, .hero-name, .hero-subtitle, h1, h2, h3, h4, p, span {
+    color: #111 !important;
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+  }
+  
+  /* Mantener el diseño de las pills pero adaptado */
+  .tech-pill {
+    background: #eee !important;
+    color: #333 !important;
+    border: 1px solid #ccc !important;
+  }
+  
+  /* Timeline y divisores */
+  .title-underline, .fw-header {
+    border-color: #ccc !important;
+  }
+  .timeline::before {
+    background: #ccc !important;
+  }
+  .timeline-marker {
+    background: #fff !important;
+    border-color: #555 !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TEMA CUADERNO — perfil UX/UI (/uxui)
+
+   Un wireframe dibujado a mano sobre papel cuadriculado. Es el único tema
+   claro, así que voltea --ink-rgb: todo lo que en los otros perfiles es un
+   borde blanco translúcido pasa a ser un trazo de grafito.
+   ═══════════════════════════════════════════════════════════════════════ */
+body.theme-sketch {
+  /* Papel: crema, no blanco puro — el blanco puro cansa y no parece papel */
+  --bg-0: #FAF7EF;
+  --bg-1: #F5F1E6;
+  --bg-2: #FFFDF7;
+  --bg-3: #EFEADC;
+  --bg-deep: #F2EDE0;
+  --bg-0-rgb: 250, 247, 239;
+  --bg-2-rgb: 255, 253, 247;
+  --bg-deepest-rgb: 242, 237, 224;
+
+  /* Tinta: grafito. Voltear esto invierte los 140 bordes de una sola vez. */
+  --ink-rgb: 41, 37, 36;
+
+  /* Acentos: todo grafito. Un lápiz no cambia de color, así que la jerarquía
+     no la da el tono sino la presión del trazo — del 6B casi negro al 2H
+     apenas visible. El grafito real tira a frío, no a gris neutro. */
+  --accent-1: #3F3F46;
+  --accent-2: #71717A;
+  --accent-mid: #52525B;
+  --accent-soft: #A1A1AA;
+  --accent-warm: #52525B;
+  --accent-pale: #E4E4E7;
+  --accent-1-rgb: 63, 63, 70;
+  --accent-2-rgb: 113, 113, 122;
+  --accent-mid-rgb: 82, 82, 91;
+  --accent-soft-rgb: 161, 161, 170;
+  --accent-pale-rgb: 228, 228, 231;
+
+  /* Los rellenos de acento pasan a ser grafito medio-oscuro, así que el
+     texto encima sigue siendo claro — pero blanco roto, no blanco puro:
+     sobre papel, el blanco puro se ve como un agujero. */
+  --on-accent: #FAFAF9;
+
+  /* Escala de texto invertida: --text-1 sigue siendo el más contrastado,
+     solo que ahora eso significa el grafito más oscuro, no el blanco. */
+  --text-1: #1C1917;
+  --text-2: #292524;
+  --text-3: #44403C;
+  --text-4: #57534E;
+  --text-5: #57534E;
+  --text-6: #57534E;
+  --text-7: #78716C;
+  --text-8: #A8A29E;
+  --text-strong: #1C1917;
+
+  --font-data: 'Patrick Hand', 'Comic Sans MS', cursive;
+
+  /* Manuscritas del tema. Las dos son de rotulador técnico, no de firma:
+     es la letra de quien anota un wireframe, no la de quien firma una carta.
+     La script queda para el nombre y la firma del preloader. */
+  /* Dos manuscritas con papeles distintos: la script luce en el nombre, la
+     de rotulador se lee de corrido en todo lo demás. Poner la script también
+     en los títulos de sección hace que "Experiencia Profesional" se lea
+     lento, que es justo lo que un portafolio no puede permitirse. */
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --font-sketch: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --font-signature: 'Dancing Script', 'Segoe Script', cursive;
+
+  /* El papel cuadriculado. Dos capas de líneas de 1px sobre el crema. */
+  background-color: var(--bg-0);
+  background-image:
+    linear-gradient(rgba(var(--ink-rgb), .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--ink-rgb), .055) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--text-2);
+}
+
+/* ── Tipografía manuscrita ──────────────────────────────────────────────
+   El cuerpo se queda en Inter: un portafolio tiene que poder leerse. La
+   manuscrita va en títulos, cifras y etiquetas, que es donde se nota. */
+body.theme-sketch .hero-name,
+body.theme-sketch h2,
+body.theme-sketch h3,
+body.theme-sketch .filosofia-quote,
+body.theme-sketch .menu-link,
+body.theme-sketch .brand-name,
+body.theme-sketch .filosofia-watermark {
+  font-family: var(--font-hand);
+  letter-spacing: 0;
+}
+
+/* La manuscrita es más liviana que la sans de 800 que había antes: sin
+   subirle el tamaño los títulos se ven anémicos. */
+/* La firma del preloader sí se queda en cursiva */
+body.theme-sketch .pre-name {
+  font-family: var(--font-signature);
+}
+
+/* Patrick Hand es más estrecha y de trazo más fino que la sans original, así
+   que a igual tamaño se ve más liviana; el interletrado se aprieta un poco
+   porque en esta fuente viene suelto. */
+/* El titular y la firma del preloader van en la script. Dancing Script tiene
+   ascendentes y descendentes largos y una altura de x pequeña, así que pide
+   más tamaño, más interlínea y nada de tracking negativo: apretarla le come
+   las ligaduras. */
+body.theme-sketch .hero-name {
+  font-family: var(--font-signature);
+  font-size: clamp(52px, 7.5vw, 94px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+body.theme-sketch h2 {
+  font-size: clamp(34px, 4.8vw, 50px) !important;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+body.theme-sketch .status-badge,
+body.theme-sketch .location-text,
+body.theme-sketch .tech-pill,
+body.theme-sketch .stack-pill,
+body.theme-sketch .stack-count,
+body.theme-sketch .job-meta,
+body.theme-sketch .job-num,
+body.theme-sketch .project-year,
+body.theme-sketch .principio-num,
+body.theme-sketch .stat-num,
+body.theme-sketch .bento-hud-tag,
+body.theme-sketch .bento-loc-clock,
+body.theme-sketch .timeline-year,
+body.theme-sketch .job-toggle,
+body.theme-sketch .btn-primary,
+body.theme-sketch .btn-secondary,
+body.theme-sketch .dock-link {
+  font-family: var(--font-sketch);
+}
+
+/* ── Trazo dibujado a mano ──────────────────────────────────────────────
+   El truco: un filtro SVG de turbulencia (definido en portfolio.component
+   .html) desplaza los píxeles del borde y lo deja tembloroso, como trazado
+   con lápiz. Se aplica solo al borde vía ::before, no al contenido: pasar
+   el filtro a toda la tarjeta también deformaría el texto y las fotos. */
+body.theme-sketch .job-card,
+body.theme-sketch .stack-card,
+body.theme-sketch .project-card,
+body.theme-sketch .bento-tile,
+body.theme-sketch .edu-card,
+body.theme-sketch .cert-card,
+body.theme-sketch .testimonial-card,
+body.theme-sketch .experience-floating-card,
+body.theme-sketch .photo-border {
+  position: relative;
+  border-color: transparent !important;
+  background: var(--bg-2);
+  box-shadow: none !important;
+  border-radius: 4px;
+}
+
+body.theme-sketch .job-card::before,
+body.theme-sketch .stack-card::before,
+body.theme-sketch .project-card::before,
+body.theme-sketch .bento-tile::before,
+body.theme-sketch .edu-card::before,
+body.theme-sketch .cert-card::before,
+body.theme-sketch .testimonial-card::before,
+body.theme-sketch .experience-floating-card::before,
+body.theme-sketch .photo-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(var(--ink-rgb), .82);
+  border-radius: 5px;
+  filter: url(#sketch-wobble);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Al pasar el cursor el trazo se remarca, como repasar una línea a lápiz */
+body.theme-sketch .job-card:hover::before,
+body.theme-sketch .project-card:hover::before,
+body.theme-sketch .stack-card:hover::before {
+  border-color: var(--accent-1);
+  border-width: 2.5px;
+}
+
+/* Botones: caja dibujada, sin degradados */
+body.theme-sketch .btn-primary,
+body.theme-sketch .btn-secondary,
+body.theme-sketch .job-toggle,
+body.theme-sketch .btn-primary-dock {
+  position: relative;
+  background: var(--bg-2) !important;
+  color: var(--text-1) !important;
+  border: 2px solid rgba(var(--ink-rgb), .85) !important;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 rgba(var(--ink-rgb), .82) !important;
+  filter: url(#sketch-wobble);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+/* Al pulsar, el botón "se hunde" sobre su propia sombra */
+body.theme-sketch .btn-primary:active,
+body.theme-sketch .btn-secondary:active,
+body.theme-sketch .job-toggle:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 rgba(var(--ink-rgb), .82) !important;
+}
+
+body.theme-sketch .btn-primary {
+  background: var(--accent-pale) !important;
+}
+
+/* Píldoras y etiquetas: contorno a lápiz en vez de relleno translúcido */
+body.theme-sketch .tech-pill,
+body.theme-sketch .stack-pill,
+body.theme-sketch .job-meta,
+body.theme-sketch .status-badge,
+body.theme-sketch .dock-container {
+  background: transparent !important;
+  border: 1.5px solid rgba(var(--ink-rgb), .55) !important;
+  border-radius: 999px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-sketch .dock-container {
+  background: rgba(var(--bg-2-rgb), .92) !important;
+  box-shadow: 3px 3px 0 rgba(var(--ink-rgb), .5) !important;
+}
+
+/* Líneas de separación: guiones, como una línea trazada a pulso */
+body.theme-sketch .job-timeline-line,
+body.theme-sketch .edu-timeline-line {
+  background: none !important;
+  border-left: 2px dashed rgba(var(--ink-rgb), .45);
+  width: 0 !important;
+}
+
+/* El número gigante de cada trabajo, a contorno en vez de relleno */
+body.theme-sketch .job-num,
+body.theme-sketch .principio-num {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(var(--ink-rgb), .28);
+}
+
+/* ── La foto ────────────────────────────────────────────────────────────
+   Probé el truco clásico del boceto (copia invertida + desenfoque mezclada
+   con color-dodge) y no funciona con esta foto: al ser muy contrastada
+   —polerón negro sobre fondo oscuro— o se solariza o queda en una foto gris
+   lavada. Un retrato realmente ilustrado hay que dibujarlo fuera.
+
+   El sitio ya está listo para recibirlo: hero.photo es un campo por perfil,
+   así que basta apuntar el de /uxui a la versión ilustrada sin tocar a los
+   otros dos.
+
+   La del hero tiene una animación infinita (photoDuotone) que va cambiando
+   el filtro; una declaración estática no le gana, hay que pararla. */
+body.theme-sketch .hero-photo {
+  animation: none !important;
+}
+
+body.theme-sketch .hero-photo {
+  filter: grayscale(1) contrast(1.08);
+}
+
+body.theme-sketch .project-card img,
+body.theme-sketch .bento-photo {
+  filter: grayscale(1) contrast(1.08);
+}
+
+body.theme-sketch .hero-photo:hover,
+body.theme-sketch .project-card:hover img {
+  filter: grayscale(0);
+}
+
+/* ── Fondos animados y cursor ───────────────────────────────────────────
+   El hero dibuja una constelación de partículas y una grilla synthwave.
+   Leen los acentos de la variable, así que se pintarían en azul sobre el
+   papel, pero una constelación no pega en un cuaderno: la textura aquí es
+   la cuadrícula. Se ocultan, y de paso se ahorra el canvas animado. */
+body.theme-sketch app-hero-background,
+body.theme-sketch app-stack-background,
+body.theme-sketch .ambient-glow,
+body.theme-sketch .photo-glow {
+  display: none !important;
+}
+
+/* El cursor personalizado se dibuja en blanco: invisible sobre papel. */
+body.theme-sketch app-cursor svg {
+  fill: rgba(var(--ink-rgb), .85);
+  stroke: rgba(var(--ink-rgb), .85);
+}
+
+/* Secciones con degradado oscuro: sobre papel deben ser papel. */
+body.theme-sketch section,
+body.theme-sketch header,
+body.theme-sketch footer {
+  background: transparent !important;
+}
+
+/* El preloader ocupa toda la pantalla: sin esto arranca en negro y el
+   cuaderno aparece de golpe. */
+body.theme-sketch .preloader {
+  background: var(--bg-0);
+}
+
+/* La marquesina de tecnologías, como una tira de cinta pegada al papel */
+body.theme-sketch .marquee {
+  background: var(--bg-3) !important;
+  border-top: 2px dashed rgba(var(--ink-rgb), .4);
+  border-bottom: 2px dashed rgba(var(--ink-rgb), .4);
+}
+
+/* Overlay del menú: hoja opaca, no cristal esmerilado */
+body.theme-sketch .menu-overlay {
+  background: var(--bg-0) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Texto con degradado de acento (los "eyebrow" de cada sección). El recorte
+   sobre papel deja el texto casi invisible, así que se vuelve tinta plana. */
+body.theme-sketch [style*="background-clip: text"],
+body.theme-sketch .accent-text {
+  -webkit-text-fill-color: var(--accent-1) !important;
+  color: var(--accent-1) !important;
+  background: none !important;
+}
+
+/* ── Logos de marca en el cuaderno ──────────────────────────────────────
+   Todo el tema es grafito salvo esto: los logos van en su color oficial.
+   Ese contraste es el que hace funcionar el estilo — la hoja y los trazos
+   son a lápiz, y las tecnologías quedan como calcomanías pegadas encima.
+   En los temas oscuros no se muestran: ahí la tarjeta ya tiene su icono
+   de línea y el color de marca competiría con el acento del universo. */
+.stack-logos {
+  display: none;
+}
+
+body.theme-sketch .stack-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed rgba(var(--ink-rgb), .3);
+}
+
+/* Se despegan un poco de la hoja al pasar por encima */
+body.theme-sketch .stack-logos app-brand-logo {
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+body.theme-sketch .stack-card:hover .stack-logos app-brand-logo {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+/* El icono de línea del encabezado sobra cuando la tarjeta ya trae logos */
+body.theme-sketch .stack-card:has(.stack-logos) .stack-ico {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  body.theme-sketch .stack-logos {
+    gap: 10px;
+  }
+}
+
+/* ── El titular, en una sola línea ──────────────────────────────────────
+   El hero apila nombre y apellido en dos líneas: con la tipografía de
+   display original eso es un recurso gráfico, pero con la manuscrita
+   —más pequeña y más ancha— se leía como un salto de línea a medias.
+   Aquí van seguidos, y solo caen a dos líneas si no caben.
+
+   Las máscaras traen margen y relleno horizontal negativos para que el aura
+   difuminada del nombre no se recorte; en fila eso las haría solaparse, así
+   que en este tema se anulan (aquí no hay aura que proteger). */
+body.theme-sketch .hero-name {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .26em;
+}
+
+body.theme-sketch .line-mask {
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* El apellido lleva un gradiente de acento y, detrás, un aura con blur de
+   22px. Sobre un fondo oscuro eso es un resplandor; sobre papel es una
+   mancha gris, y además deja "Díaz" más claro que "Ignacio". Un lápiz
+   escribe en un solo tono: las dos palabras van en la misma tinta. */
+body.theme-sketch .hero-line-2 {
+  background: none !important;
+  -webkit-text-fill-color: var(--text-strong) !important;
+  color: var(--text-strong) !important;
+  /* Ojo: NO redeclarar aquí la animación. Angular renombra los @keyframes con
+     un prefijo por componente (_ngcontent-xxx_heroLineUp), así que una regla
+     global que pida "heroLineUp" apunta a una animación inexistente: la línea
+     se queda en su translateY inicial y el apellido desaparece bajo la
+     máscara. Se deja la del componente; gradientFlow sigue corriendo pero no
+     pinta nada porque el fondo ya es none. */
+}
+
+body.theme-sketch .hero-line-2::after {
+  display: none;
+}
+
+/* ── El hero, reordenado ─────────────────────────────────────────────────
+   Antes: badge, nombre, subtítulo, bio, ubicación, botones. La ubicación
+   quedaba pegada justo antes de los botones con 38px de margen, un dato
+   suelto sin relación con la acción que sigue. Se agrupa arriba junto al
+   badge —los dos son metadatos de estado, no contenido— y el resto queda:
+   identidad (nombre, subtítulo, bio) → acción (botones). */
+body.theme-sketch .hero-copy {
+  display: flex;
+  flex-direction: column;
+  /* Sin esto, flex estira el badge y la ubicación a lo ancho del párrafo
+     de bio: el eje transversal por defecto es "stretch", no "el ancho de
+     su contenido" como en el flujo normal que reemplaza. */
+  align-items: flex-start;
+}
+
+body.theme-sketch .status-badge {
+  order: 1;
+  margin-bottom: 12px;
+}
+
+body.theme-sketch .location-text {
+  order: 2;
+  margin-bottom: 22px;
+}
+
+body.theme-sketch .hero-name {
+  order: 3;
+  margin-bottom: 10px;
+}
+
+body.theme-sketch .hero-subtitle {
+  order: 4;
+  margin-bottom: 16px;
+}
+
+body.theme-sketch .hero-bio {
+  order: 5;
+  margin-bottom: 24px !important;
+}
+
+body.theme-sketch .hero-actions {
+  order: 6;
+}

@@ -1,80 +1,71 @@
-# Portfolio
+# Portafolio
 
-Una sola plantilla Angular que sirve **dos portafolios** y un CV:
+Angular 18. Una plantilla, tres portafolios y un CV.
 
-| Ruta | Qué es | Tema |
+El sitio en producción es https://nachodiazcode.netlify.app/. Netlify compila este repo.
+
+| Ruta | Qué es | Tema en el `<body>` |
 |---|---|---|
-| `/` | Portafolio Frontend & UX | magenta / violeta |
-| `/fullstack` | Portafolio Full-Stack | verde Node + Spring (`body.theme-node`) |
-| `/cv-fullstack` | CV full-stack en A4, listo para imprimir a PDF | verde Node |
+| `/` | Frontend | el de `:root`, magenta / violeta |
+| `/fullstack` | Full-stack | `theme-node` |
+| `/uxui` | UX/UI, tema cuaderno | `theme-sketch` |
+| `/cv-fullstack` | CV en A4, para imprimir a PDF | `theme-node` |
 
-Las tres rutas comparten **una sola plantilla**: `src/app/pages/portfolio/`. Lo que cambia
-es el objeto `Profile` que cada ruta declara en `src/app/app.routes.ts`.
+Cualquier otra ruta vuelve a `/`.
 
-### Dónde se edita el contenido
+`/`, `/fullstack` y `/uxui` montan el mismo componente, `src/app/pages/portfolio/`. Lo que cambia es el `Profile` que cada ruta pone en `data`, en `src/app/app.routes.ts`. El CV es otra página.
 
-Todo el texto vive en `src/app/data/`, no en las plantillas:
+## Dónde se edita el texto
 
-- `profiles/frontend.profile.ts` y `profiles/fullstack.profile.ts` — hero, marquee, manifiesto,
-  sobre mí, stack, headers de sección y footer de cada universo.
-- `jobs.data.ts` / `jobs-fullstack.data.ts` — la misma trayectoria contada desde el frontend
-  o desde el servidor (mismos cargos, empresas y fechas).
-- `projects.data.ts` / `projects-fullstack.data.ts` — proyectos personales.
-- `tech-tracks.data.ts` — líneas de tiempo de "Evolución Tecnológica".
-- `cv-fullstack.data.ts` — contenido del CV.
-- `contact.data.ts` — email, ubicación y redes, compartido por todo.
+Lo que cambia entre perfiles está en `src/app/data/`, no en las plantillas.
 
-Educación, certificaciones y testimonios **no** están en los perfiles: son hechos de vida,
-idénticos en ambos universos, y viven en sus propios componentes.
+- `profiles/frontend.profile.ts`, `profiles/fullstack.profile.ts`, `profiles/uxui.profile.ts`. Hero, cinta, manifiesto, sobre mí, stack, títulos de sección y pie. Cada perfil trae sus cargos y sus proyectos.
+- `jobs.data.ts` y `jobs-fullstack.data.ts`. La misma trayectoria. En fullstack está contada desde el servidor. Cargos, empresas y fechas son los mismos.
+- `projects.data.ts` y `projects-fullstack.data.ts`.
+- `tech-tracks.data.ts`. La línea de tiempo de evolución tecnológica. `TRACKS_FRONTEND` y `TRACKS_FULLSTACK`.
+- `cv-fullstack.data.ts`. El contenido de `/cv-fullstack`.
+- `contact.data.ts`. Mail, ciudad y redes. Lo usan los tres perfiles y el CV.
 
-### Colores
+Educación, certificados y testimonios no van en el perfil. Son iguales en los tres. Están en `education.component.ts` y `testimonials.component.ts`.
 
-Son tokens CSS en `src/styles.css`: `:root` define el tema por defecto y `body.theme-node`
-lo reemplaza entero. Ningún componente tiene colores de marca hardcodeados.
+Hay dos CV, y no son lo mismo:
 
-Los fondos en canvas (`hero-background`, `stack-background`) no pueden usar `var(--token)`,
-así que leen los acentos del `<body>` con `getComputedStyle` al iniciar.
+- Frontend y UX/UI descargan `public/cv-ignacio-diaz.pdf`. El HTML que lo arma está en `herramientas/cv/cv.html`, con las fuentes al lado. No entra al build de Angular. Si cambia el currículum, se regenera el PDF y se reemplaza ese archivo.
+- `/cv-fullstack` es una hoja A4 en el propio sitio. Imprimir y guardar como PDF. El texto sale de `cv-fullstack.data.ts`.
 
-### Publicar en GitHub Pages
+## Temas
+
+Los colores viven en `src/styles.css`.
+
+`:root` es Frontend. `body.theme-node` lo reemplaza para Full-stack. `body.theme-sketch`, más abajo en el mismo archivo, es el cuaderno de `/uxui`: papel, grafito, el único tema claro. Las manuscritas de ese perfil (`Patrick Hand`, `Dancing Script`) se piden en `fontsHref` del perfil UX/UI, así las otras dos rutas no las descargan.
+
+Los componentes leen tokens. Un color que se ve mal en un solo perfil se corrige en el bloque de ese tema, no en el componente.
+
+`hero-background` y `stack-background` son canvas. No pueden usar `var(--token)`, así que al iniciar leen el color ya computado del `<body>`.
+
+## Navegación
+
+Los anclas no van con `href="#id"`. Hay un `<base href="/">`, y un fragmento suelto se resuelve contra esa base: desde `/fullstack`, `#inicio` te saca a `/`. Los links usan `routerLink` con `fragment`.
+
+El scroll lo hace `ScrollService`. La sección Stack no se pega arriba. Queda bajo el navbar, con un tercio del aire libre sobre el contenido. El spy del navbar usa el mismo cálculo. Si se desfasan, Stack se marca activa cuando todavía no llegó.
+
+`public/_redirects` tiene `/* /index.html 200`. Netlify es estático. Sin esa regla, entrar directo a `/fullstack` o refrescar ahí devuelve 404 y el router no arranca.
+
+## Cómo correrlo
+
+Node 22. Es la versión que fija `netlify.toml`.
 
 ```bash
-npm run deploy
+npm install
+npm start
 ```
 
-Compila con `--base-href /portfolio2026/` (el sitio vive en un subdirectorio),
-genera un `404.html` idéntico al `index.html` y publica en la rama `gh-pages`.
+http://localhost:4200/
 
-Ese `404.html` no es un error: GitHub Pages es un servidor estático y no conoce
-las rutas de Angular, así que devuelve 404 al entrar directo a
-`/portfolio2026/fullstack`. Al servir el `404.html`, el router arranca y resuelve
-la ruta igual. Sin él, cualquier link que compartas fuera del home no carga.
+`npm run build` deja el sitio en `dist/portfolio/browser`. Eso es lo que publica Netlify (`netlify.toml`: `npm run build`, carpeta `dist/portfolio/browser`).
 
-Por lo mismo, los enlaces a archivos estáticos (el PDF del CV) van **sin barra
-inicial**: con `base href` en un subdirectorio, un `/` inicial apunta a la raíz
-del dominio.
+## GitHub Pages
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+`npm run deploy` no es el deploy de producción. Sigue en `package.json` por si hay que volver a publicar el subdirectorio.
 
-## Development server
-
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Compila con `--base-href /portfolio2026/`, copia `index.html` sobre `404.html` y empuja la rama `gh-pages`. Pages no entiende las rutas de Angular: el `404.html` es el fallback para que `/portfolio2026/fullstack` cargue igual. Con ese `base href`, el PDF del CV no puede empezar con `/`. Una barra inicial apunta a la raíz del dominio, no a la carpeta del sitio.

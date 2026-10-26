@@ -49,7 +49,7 @@ export interface ContactInfo {
  * Todo el contenido de una versión del portafolio.
  * La plantilla es única: cambiar de perfil cambia el contenido y el tema.
  * Lo que es un hecho de vida (educación, certificados, testimonios) no vive
- * aquí: es idéntico en ambos universos y se queda en su componente.
+ * aquí: es igual en los tres perfiles y se queda en su componente.
  */
 export interface Profile {
   id: 'frontend' | 'fullstack' | 'uxui';

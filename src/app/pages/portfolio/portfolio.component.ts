@@ -34,9 +34,8 @@ import { Profile } from '../../models/profile.model';
 import { FRONTEND_PROFILE } from '../../data/profiles/frontend.profile';
 
 /**
- * Plantilla única del portafolio. El contenido y el tema llegan desde el
- * `Profile` que declara cada ruta (ver app.routes.ts): "/" es Frontend y
- * "/fullstack" es el universo Full-Stack.
+ * Plantilla única. El contenido y el tema llegan en el `Profile` de la ruta
+ * (app.routes.ts): "/" Frontend, "/fullstack" Full-Stack, "/uxui" cuaderno.
  */
 @Component({
   selector: 'app-portfolio',

@@ -148,7 +148,7 @@ export class HeroBackgroundComponent implements AfterViewInit, OnDestroy {
         const dy = a.y - b.y;
         const d2 = dx * dx + dy * dy;
         if (d2 < 115 * 115) {
-          const alpha = (1 - Math.sqrt(d2) / 115) * 0.14;
+          const alpha = (1 - Math.sqrt(d2) / 115) * 0.18;
           ctx.strokeStyle = `rgba(${this.colors.accent2}, ${alpha})`;
           ctx.beginPath();
           ctx.moveTo(a.x + px * a.z, a.y + py * a.z);
@@ -165,8 +165,8 @@ export class HeroBackgroundComponent implements AfterViewInit, OnDestroy {
       if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
       if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
 
-      const twinkle = 0.45 + 0.55 * (0.5 + Math.sin(t / 900 + p.tw) / 2);
-      ctx.fillStyle = `rgba(${this.hueColor(p.hue)}, ${(0.25 + p.z * 0.6) * twinkle})`;
+      const twinkle = 0.5 + 0.5 * (0.5 + Math.sin(t / 900 + p.tw) / 2);
+      ctx.fillStyle = `rgba(${this.hueColor(p.hue)}, ${(0.32 + p.z * 0.62) * twinkle})`;
       ctx.beginPath();
       ctx.arc(p.x + px * p.z, p.y + py * p.z, p.r, 0, Math.PI * 2);
       ctx.fill();

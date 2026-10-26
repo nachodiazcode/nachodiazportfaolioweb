@@ -60,6 +60,7 @@ export class StackBackgroundComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     this.ctx = this.canvasRef.nativeElement.getContext('2d')!;
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.readThemeColors();
     this.resize();
     this.spawn();
 

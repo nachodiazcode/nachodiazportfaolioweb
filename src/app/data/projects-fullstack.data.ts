@@ -7,6 +7,14 @@ import { Project } from '../models/project.model';
  */
 export const PROJECTS_FULLSTACK: Project[] = [
   {
+    title: 'Colegio London',
+    tagline: 'Plataforma web institucional headless con SEO y asistente IA',
+    description: 'Arquitectura frontend en React 19 + Vite con CMS desacoplado en WordPress. Prerenderizado de metadatos SEO y Schema.org por ruta para indexación en Google, diseño responsivo probado en Desktop, Tablet y Mobile, y asistente conversacional con IA para soporte y admisiones.',
+    tech: ['React 19', 'Vite', 'TypeScript', 'WordPress Headless', 'SEO Schema.org', 'IA Assistant', 'Netlify Edge'],
+    year: '2026',
+    imageUrl: 'london-college.png'
+  },
+  {
     title: 'Vibratto',
     tagline: 'Backend de una red social musical en tiempo real',
     description: 'API en Node.js con autenticación JWT, modelo de datos en MongoDB para artistas, eventos y comunidades, chat y presencia en vivo con Socket.IO, recomendaciones por similitud semántica usando la API de OpenAI y membresías cobradas vía Mercado Pago.',
@@ -21,14 +29,6 @@ export const PROJECTS_FULLSTACK: Project[] = [
     tech: ['Node.js', 'Express', 'MongoDB', 'Socket.IO', 'JWT', 'Cloudinary', 'Swagger', 'Jest'],
     year: '2025',
     imageUrl: 'lupulos.jpg'
-  },
-  {
-    title: 'FleetMaster API (BrainTech)',
-    tagline: 'Servicio de optimización logística en Java',
-    description: 'API construida desde cero con Spring Boot 3 y Java 17 para mejorar la eficiencia de rutas y anticipar mantenimientos preventivos. Persistencia con Spring Data JPA sobre PostgreSQL y enfoque TDD desde el primer commit.',
-    tech: ['Java 17', 'Spring Boot 3', 'Spring Data JPA', 'PostgreSQL', 'Maven', 'TDD'],
-    year: '2025',
-    imageUrl: 'fleetmaster.jpg'
   },
   {
     title: 'LearningMusicPlus',

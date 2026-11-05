@@ -7,20 +7,20 @@ import { Job } from '../models/job.model';
  */
 export const JOBS_FULLSTACK: Job[] = [
   { title: "Desarrollador FullStack", company: "Ideatech", dates: "dic. 2025 – feb. 2026", duration: "3 meses", isDesign: false,
-    description: "Desarrollo de servicios para plataformas fintech de alto rendimiento: endpoints REST con autenticación y validación de entrada, modelado de datos en PostgreSQL y consumo de esos mismos servicios desde el front. Entregas en ciclos ágiles, coordinando contratos de API con producto y con el equipo cliente.",
-    tech: ["Node.js", "TypeScript", "PostgreSQL", "REST APIs", "Angular"], logoUrl: "ideatech-logo.png" },
+    description: "Desarrollo full-stack del Sistema Integrado Digital (SID) para Agrosuper: arquitectura de 4 módulos y +10 submódulos de planta, servicios backend y endpoints REST en Node.js, modelado relacional en PostgreSQL y dashboards analíticos en tiempo real con Next.js 16 y ECharts.",
+    tech: ["Node.js", "Next.js 16", "PostgreSQL", "REST APIs", "TypeScript", "ECharts"], logoUrl: "ideatech-logo.png" },
 
-  { title: "Líder de Desarrollo Full-Stack", company: "FleetMaster", dates: "feb. 2025 – nov. 2025", duration: "10 meses", isDesign: false,
-    description: "Liderazgo técnico de una plataforma SaaS de gestión de flotas: definición de la arquitectura de servicios, contratos de API, estándares de código y pipelines de CI/CD sobre Docker y AWS. Mentoría al equipo, revisión de código y decisiones técnicas discutidas directamente con los stakeholders del negocio.",
+  { title: "Líder de Desarrollo Full-Stack", company: "BrainTech", dates: "feb. 2025 – nov. 2025", duration: "10 meses", isDesign: false,
+    description: "Liderazgo técnico de plataformas SaaS: definición de la arquitectura de servicios, contratos de API, estándares de código y pipelines de CI/CD sobre Docker y AWS. Mentoría al equipo, revisión de código y decisiones técnicas discutidas directamente con los stakeholders del negocio.",
     tech: ["NestJS", "Node.js", "PostgreSQL", "Docker", "AWS", "CI/CD"] },
 
-  { title: "Desarrollador Front-end", company: "Imagemaker", dates: "sept. 2025 – ene. 2026", duration: "5 meses", isDesign: false,
-    description: "Productos de banca digital construidos sobre los servicios core del banco: integración de APIs REST, manejo de flujos asíncronos con RxJS, control de sesión y tokens, y trabajo codo a codo con el equipo backend para afinar contratos, errores y tiempos de respuesta.",
-    tech: ["Angular", "RxJS", "REST APIs", "Jest"], logoUrl: "im-cyan.png", projectImageUrl: "santander-apv.png", projectTitle: "Santander APV Móvil" },
+  { title: "Desarrollador Front-end", company: "Imagemaker", dates: "sept. 2024 – ene. 2025", duration: "5 meses", isDesign: false,
+    description: "Ecosistema de banca digital Santander (APV y vistas transaccionales): integración de microservicios Spring Boot, gestión de flujos reactivos con RxJS, control de tokens y sesión, y cobertura unitaria superior al 85% con Jest en célula Scrum.",
+    tech: ["Angular 15", "Spring Boot", "RxJS", "REST APIs", "Jest", "TypeScript"], logoUrl: "im-cyan.png", projectImageUrl: "santander-apv.png", projectTitle: "Santander APV Móvil" },
 
   { title: "Desarrollador Front-end", company: "Orbis Data", dates: "jun. 2024 – ago. 2024", duration: "3 meses", isDesign: false,
-    description: "Dashboards analíticos alimentados por APIs de datos: normalización de payloads, cacheo en cliente y optimización del render de series grandes para que los reportes de negocio se mantuvieran fluidos con volúmenes altos de información.",
-    tech: ["React", "TypeScript", "REST APIs", "D3.js"], logoUrl: "orbisdata.png", projectImageUrl: "orbisdata-project.png", projectTitle: "Bci Confirming" },
+    description: "Microfrontend bancario de Confirming para BCI: implementación del algoritmo de perfilamiento y cálculo en tiempo real de anticipo y cesión de facturas, consumo seguro de APIs REST y pipelines CI/CD con Jenkins bajo metodologías ágiles.",
+    tech: ["Angular 14", "TypeScript", "Microfrontends", "REST APIs", "Jenkins"], logoUrl: "orbisdata.png", projectImageUrl: "orbisdata-project.png", projectTitle: "Bci Confirming" },
 
   { title: "Diseñador UI/UX", company: "BC Tecnología", dates: "nov. 2022 – oct. 2023", duration: "1 año", isDesign: true,
     description: "Diseño de experiencias para productos bancarios y financieros, definiendo flujos, estados de datos y casos de error junto a los equipos de desarrollo. Una etapa que me dejó el hábito de pensar el sistema desde la persona que lo va a usar.",

@@ -45,71 +45,68 @@ body { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, 
   background: linear-gradient(135deg, var(--rosa-claro), var(--lila)); box-shadow: 0 0 9mm rgba(255,127,176,.35); }
 .foto img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: .7mm solid var(--noche); }
 
-/* ---------- cifras ---------- */
-.cifras { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 3.2mm; overflow: hidden;
-  background: linear-gradient(135deg, var(--noche), #2a1650); color: #f6eee3; }
-.cifras div { padding: 2.4mm 4mm; border-left: 1px solid rgba(255,255,255,.08); }
-.cifras div:first-child { border-left: 0; }
-.cifras b { display: block; font-family: var(--mono); font-size: 15pt; line-height: 1; letter-spacing: -.5px;
-  background: linear-gradient(90deg, var(--rosa-claro), #b9a2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cifras span { display: block; margin-top: .8mm; font-size: 7.4pt; line-height: 1.3; color: #c9bfe0; }
-.clientes { margin-top: 2.2mm; font-size: 7.8pt; color: var(--tenue); display: flex; flex-wrap: wrap; gap: 1mm 3.4mm; align-items: baseline; }
-.clientes em { font-family: var(--script); font-style: normal; color: var(--rosa); font-size: 9.5pt; }
-.clientes b { font-family: var(--mono); color: var(--noche); }
-
 /* ---------- cuerpo ---------- */
-.cuerpo { padding: 6mm 14mm 0; flex: 1; display: flex; flex-direction: column; gap: 5mm; }
-.resumen { font-size: 9.4pt; line-height: 1.55; padding: 3.4mm 5mm; border-radius: 3.2mm; background: #fff; border: 1px solid var(--linea); border-left: 3px solid var(--rosa); }
+.cuerpo { padding: 5mm 14mm 0; flex: 1; display: flex; flex-direction: column; gap: 4mm; }
+.resumen { font-size: 10.4pt; line-height: 1.5; padding: 3.5mm 5.5mm; border-radius: 3.2mm; background: #fff; border: 1px solid var(--linea); border-left: 3px solid var(--rosa); }
 .resumen b { color: var(--noche); }
-.stack { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3mm; align-items: center; }
-.stack em { font-family: var(--script); font-style: normal; color: var(--rosa); font-size: 10.5pt; margin-right: 3px; }
-.chip { font-family: var(--mono); font-size: 7.2pt; padding: 1.4px 7px; border-radius: 99px; background: #f3eefb; border: 1px solid #e1d6f3; color: #4a3a78; }
+.stack { display: flex; flex-wrap: wrap; gap: 4.5px; margin-top: 2.8mm; align-items: center; }
+.stack em { font-family: var(--script); font-style: normal; color: var(--rosa); font-size: 11.5pt; margin-right: 4px; }
+.chip { font-family: var(--mono); font-size: 8.2pt; padding: 2px 8.5px; border-radius: 99px; background: #f3eefb; border: 1px solid #e1d6f3; color: #4a3a78; }
 .chip.fuerte { background: linear-gradient(135deg, #ffe3ee, #ffeadf); border-color: #ffc3d6; color: #a02a58; font-weight: 700; }
 
-h2 { font-family: var(--mono); font-weight: 700; font-size: 12.5pt; letter-spacing: -.4px; color: var(--noche); display: flex; align-items: baseline; gap: 8px; }
-h2 .s { font-family: var(--script); font-weight: 400; color: var(--rosa); font-size: 12pt; }
-h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size: 7.8pt; color: var(--tenue); }
-.sec-linea { height: 1.5px; margin: 1.2mm 0 3mm; background: linear-gradient(90deg, var(--rosa), var(--lila) 40%, transparent); border-radius: 2px; }
+h2 { font-family: var(--mono); font-weight: 700; font-size: 13.8pt; letter-spacing: -.4px; color: var(--noche); display: flex; align-items: baseline; gap: 8px; }
+h2 .s { font-family: var(--script); font-weight: 400; color: var(--rosa); font-size: 13.2pt; }
+h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size: 8.6pt; color: var(--tenue); }
+.sec-linea { height: 1.5px; margin: 1.2mm 0 2.5mm; background: linear-gradient(90deg, var(--rosa), var(--lila) 40%, transparent); border-radius: 2px; }
 
 /* ---------- línea de tiempo ---------- */
-.tl { position: relative; padding-left: 6.5mm; display: flex; flex-direction: column; gap: 3mm; }
+.tl { position: relative; padding-left: 6.5mm; display: flex; flex-direction: column; gap: 3.6mm; }
+.tl-principal { gap: 4.8mm; }
+.tl-principal .cargo { font-size: 11.2pt; }
+.tl-principal .fecha { font-size: 8.8pt; }
+.tl-principal .meta { font-size: 9pt; margin: .5mm 0 1mm; }
+.tl-principal p { font-size: 9.8pt; line-height: 1.44; max-width: 148mm; }
+.tl-principal .tags { margin-top: 1.8mm; gap: 4px; }
+.tl-principal .tags .chip { font-size: 7.8pt; padding: 1.5px 7px; }
 .tl::before { content: ""; position: absolute; left: 1.5mm; top: 1.5mm; bottom: 1mm; width: 1.5px; background: linear-gradient(180deg, var(--rosa), var(--lila) 70%, #e1d6f3); }
 .item { position: relative; break-inside: avoid; }
-.item::before { content: ""; position: absolute; left: -6.5mm; top: 1.2mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--papel); border: 1.8px solid var(--rosa); }
+.item::before { content: ""; position: absolute; left: -6.5mm; top: 1.4mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--papel); border: 1.8px solid var(--rosa); }
 .item.actual::before { background: var(--rosa); box-shadow: 0 0 0 2.2px rgba(232,73,127,.18); }
 .item-cab { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.cargo { font-family: var(--mono); font-weight: 700; font-size: 10pt; color: var(--noche); letter-spacing: -.2px; }
+.cargo { font-family: var(--mono); font-weight: 700; font-size: 10.8pt; color: var(--noche); letter-spacing: -.2px; }
 .cargo span { color: var(--rosa); }
-.fecha { font-family: var(--mono); font-size: 7.6pt; color: var(--tenue); white-space: nowrap; }
-.meta { font-size: 8pt; color: var(--tenue); margin: .4mm 0 1.2mm; }
+.fecha { font-family: var(--mono); font-size: 8.4pt; color: var(--tenue); white-space: nowrap; }
+.meta { font-size: 8.8pt; color: var(--tenue); margin: .4mm 0 1mm; }
 .meta b { color: var(--lila); font-weight: 600; }
-.item p { font-size: 8.6pt; line-height: 1.4; color: #3a3153; }
+.item p { font-size: 9.4pt; line-height: 1.44; color: #3a3153; max-width: 142mm; }
 .item p b { color: var(--noche); }
-.tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 1.6mm; }
-.tags .chip { font-size: 6.8pt; padding: 1px 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1.8mm; }
+.tags .chip { font-size: 7.5pt; padding: 1.5px 6.5px; }
 
 /* ---------- pie ---------- */
-.pie { display: flex; justify-content: space-between; padding: 4mm 14mm 5mm; font-family: var(--mono); font-size: 7.2pt; color: var(--tenue); border-top: 1px solid var(--linea); margin-top: 3mm; }
-.pie .o { color: var(--rosa); font-family: var(--script); font-size: 9pt; }
+.pie { display: flex; justify-content: space-between; padding: 4mm 14mm 5mm; font-family: var(--mono); font-size: 7.8pt; color: var(--tenue); border-top: 1px solid var(--linea); margin-top: 3mm; }
+.pie .o { color: var(--rosa); font-family: var(--script); font-size: 9.8pt; }
 
 /* ---------- página 2 ---------- */
-.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
-.caja { padding: 3.6mm 4mm; background: #fff; border: 1px solid var(--linea); border-radius: 3mm; break-inside: avoid; }
-.caja h3 { font-family: var(--mono); font-size: 9pt; color: var(--noche); letter-spacing: -.2px; }
-.caja .m { font-size: 7.8pt; color: var(--tenue); margin-top: .3mm; }
-.caja p { font-size: 8.3pt; margin-top: 1mm; color: #3a3153; }
-.cert { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 5mm; }
-.cert div { font-size: 8.1pt; line-height: 1.3; padding-left: 4mm; position: relative; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.caja { padding: 3mm 3.8mm; background: #fff; border: 1px solid var(--linea); border-radius: 2.8mm; break-inside: avoid; }
+.caja h3 { font-family: var(--mono); font-size: 9.8pt; color: var(--noche); letter-spacing: -.2px; }
+.caja .m { font-size: 8.2pt; color: var(--tenue); margin-top: .3mm; }
+.caja p { font-size: 8.8pt; margin-top: 1mm; color: #3a3153; line-height: 1.38; }
+.cert { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 4.5mm; }
+.cert div { font-size: 8.5pt; line-height: 1.3; padding-left: 3.8mm; position: relative; }
 .cert div::before { content: "✦"; position: absolute; left: 0; color: var(--rosa); font-size: 7pt; top: 1px; }
-.cert small { display: block; color: var(--tenue); font-size: 7.2pt; }
-.proy { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
-.proy .caja { border-top: 2.5px solid var(--rosa); }
+.cert small { display: block; color: var(--tenue); font-size: 7.6pt; }
+.proy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.proy .caja { border-top: 2.5px solid var(--rosa); padding: 2.6mm 3.2mm; }
 .proy .caja:nth-child(2) { border-top-color: var(--lila); }
 .proy .caja:nth-child(3) { border-top-color: var(--coral); }
-.proy .caja:nth-child(4) { border-top-color: var(--menta); }
-.proy .tipo { font-family: var(--script); color: var(--rosa); font-size: 9.5pt; }
-.colab { font-size: 8.4pt; color: var(--tenue); margin-top: 2.4mm; }
-.colab b { font-family: var(--mono); color: var(--noche); font-weight: 400; }
+.proy .caja h3 { font-size: 9.2pt; }
+.proy .caja .m { font-size: 7.8pt; }
+.proy .caja p { font-size: 8.3pt; line-height: 1.35; margin-top: .6mm; }
+.proy .tipo { font-family: var(--script); color: var(--rosa); font-size: 9.8pt; }
+.proy .tags { margin-top: 1.4mm; gap: 3px; }
+.proy .tags .chip { font-size: 7pt; padding: 1.5px 5.5px; }
 </style>
 </head>
 <body>
@@ -140,7 +137,7 @@ h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size
   <div class="cuerpo">
     <div>
       <div class="resumen">
-        Ingeniero de software y líder frontend con <b>10 años de experiencia</b> construyendo aplicaciones web empresariales de alta exigencia: desde interfaces complejas en <b>Angular 18+</b> y <b>React 19</b> hasta microservicios y APIs en <b>Node.js</b>, en los sectores bancario, fintech y SaaS. En 2025 integré <b>Inteligencia Artificial</b> de forma nativa al flujo de ingeniería (LLMs, agentes autónomos y pipelines automatizados). Foco en arquitectura escalable, diseño UI/UX de precisión y fiabilidad operativa.
+        Soy técnico en programación con más de 8 años de experiencia en desarrollo web para banca, fintech y SaaS. Diseño interfaces, las implemento con <b>Angular o React</b> y desarrollo APIs con <b>Node.js</b>. Me interesa profundizar en <b>Python</b> para entender cómo funcionan los modelos de lenguaje.
         <div class="stack"><em>stack core</em>
           <span class="chip fuerte">Angular 18+</span><span class="chip fuerte">React 19 / Next.js 16</span>
           <span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">UI/UX &amp; Figma</span>
@@ -150,45 +147,34 @@ h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size
     </div>
 
     <div>
-      <div class="cifras">
-        <div><b>10</b><span>años de trayectoria</span></div>
-        <div><b>4</b><span>bancos como clientes</span></div>
-        <div><b>85%</b><span>cobertura de tests</span></div>
-        <div><b>9</b><span>certificaciones oficiales</span></div>
-      </div>
-      <div class="clientes"><em>han confiado en mi trabajo</em> <b>Santander</b> <b>BCI</b> <b>Banco Consorcio</b> <b>BanChile</b> <b>Agrosuper</b> <b>Walmart Chile</b></div>
-    </div>
-
-    <div>
       <h2><span class="s">01</span> Experiencia profesional <span class="r">2024 — 2026</span></h2>
       <div class="sec-linea"></div>
-      <div class="tl">
+      <div class="tl tl-principal">
         <div class="item actual">
           <div class="item-cab"><div class="cargo">Desarrollador FullStack <span>/ Ideatech</span></div><div class="fecha">12.2025 — 02.2026</div></div>
           <div class="meta">Cliente <b>Agrosuper</b> · Proyecto SID (Elaboradora de Alimentos Doñihue) · Gran Santiago · Remoto</div>
-          <p>Desarrollo del <b>Sistema Integrado Digital (SID)</b>: arquitectura y construcción de 4 módulos core y más de 10 submódulos de dashboards de control de producción alimentaria en tiempo real. Frontend escalable con Next.js 16, APIs en Node.js, visualización con ECharts y modelado relacional con Prisma + PostgreSQL. Lideré e implementé toda la interfaz UI/UX desde cero.</p>
+          <p>Arquitecté e implementé la interfaz del <b>Sistema Integrado Digital (SID)</b> para <b>Agrosuper</b>, estructurando 4 módulos principales y +10 submódulos para trazabilidad y control de producción industrial. Desarrollé dashboards analíticos en tiempo real con <b>Next.js 16</b> y <b>ECharts</b>, servicios backend en <b>Node.js</b> y modelado relacional en <b>PostgreSQL</b>.</p>
           <div class="tags"><span class="chip">Next.js 16</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">ECharts</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">MUI</span></div>
         </div>
         <div class="item">
-          <div class="item-cab"><div class="cargo">Líder de Desarrollo Full‑Stack <span>/ FleetMaster</span></div><div class="fecha">02.2025 — 11.2025</div></div>
-          <div class="meta">Plataforma SaaS · Remoto · Liderazgo técnico, arquitectura y CI/CD</div>
-          <p>Liderazgo técnico en el diseño y despliegue de una plataforma SaaS para la gestión integral y telemática de flotas comerciales. Definí la arquitectura frontend con Next.js y TypeScript orientada a microservicios, construí tableros de BI interactivos para optimización operativa y control de costos, y servicios REST en Node.js para datos en tiempo real, métricas y facturación.</p>
+          <div class="item-cab"><div class="cargo">Líder Técnico Full‑Stack <span>/ BrainTech</span></div><div class="fecha">02.2025 — 11.2025</div></div>
+          <div class="meta">Proyecto <b>FleetMaster</b> · Plataforma SaaS de gestión de flotas · Remoto</div>
+          <p>Lideré técnicamente el desarrollo de FleetMaster. Definí la arquitectura frontend, construí dashboards de operación y costos, y coordiné APIs en Node.js para telemetría, métricas y facturación.</p>
           <div class="tags"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Dashboards BI</span><span class="chip">APIs REST</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span></div>
         </div>
         <div class="item">
           <div class="item-cab"><div class="cargo">Desarrollador Front‑end <span>/ Imagemaker</span></div><div class="fecha">09.2024 — 01.2025</div></div>
           <div class="meta">Banco <b>Santander Chile</b> · Gran Santiago · Híbrido · Célula Ágil Scrum</div>
-          <p>Frontend de la plataforma Home de <b>APV</b> (Ahorro Previsional Voluntario) y vistas del ecosistema bancario. Componentes modulares en Angular 15, integración con microservicios Spring Boot y pruebas unitarias en Jest con <b>85% de cobertura</b>.</p>
+          <p>Desarrollé la experiencia digital del producto <b>APV (Ahorro Previsional Voluntario)</b> y vistas transaccionales del ecosistema <b>Santander Chile</b> con <b>Angular 15</b>. Integré microservicios <b>Spring Boot</b> bajo arquitectura reactiva (RxJS) y aseguré la calidad del código con pruebas unitarias en <b>Jest (85% de cobertura)</b> en célula Scrum.</p>
           <div class="tags"><span class="chip">Angular 15</span><span class="chip">TypeScript</span><span class="chip">SCSS</span><span class="chip">Jest (85% cov)</span><span class="chip">Spring Boot</span><span class="chip">GitLab CI</span></div>
         </div>
         <div class="item">
           <div class="item-cab"><div class="cargo">Desarrollador Front‑end <span>/ Orbis Data</span></div><div class="fecha">06.2024 — 08.2024</div></div>
           <div class="meta">Banco <b>BCI</b> · Proyecto Confirming · Gran Santiago · Remoto</div>
-          <p>Frontend del proyecto Confirming: lógica de perfilamiento de clientes con cálculo dinámico y comparación en tiempo real de anticipos de facturas. Integración de APIs REST, apego a especificaciones Figma y despliegues con Jenkins bajo Scrum.</p>
+          <p>Desarrollé el microfrontend para <b>Confirming</b> de <b>Banco BCI</b> en <b>Angular 14</b>. Implementé la lógica de perfilamiento de clientes y el motor de cálculo en tiempo real para anticipo y cesión de facturas comerciales, integrando APIs bancarias REST con alta fidelidad a Figma y despliegues con Jenkins.</p>
           <div class="tags"><span class="chip">Angular 14</span><span class="chip">TypeScript</span><span class="chip">Figma</span><span class="chip">Jenkins</span><span class="chip">Postman</span><span class="chip">Scrum</span></div>
         </div>
       </div>
-      <div class="colab" style="margin-top:3.4mm">Otras colaboraciones: <b>Toteat</b> · <b>Cursor S.A.</b> · <b>Estudio Blanco</b> · <b>Agencia RAYA</b> · <b>TMN</b> · <b>Advante Digital</b></div>
     </div>
   </div>
   <footer class="pie"><span>ignacio díaz · currículum vitae</span><span class="o">hecho con alma</span><span>01 / 02</span></footer>
@@ -204,7 +190,7 @@ h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size
     </div>
   </header>
 
-  <div class="cuerpo" style="gap:3mm">
+  <div class="cuerpo" style="gap:2.2mm">
     <div>
       <h2><span class="s">02</span> Trayectoria profesional previa <span class="r">2019 — 2023</span></h2>
       <div class="sec-linea"></div>
@@ -227,7 +213,7 @@ h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size
         <div class="item">
           <div class="item-cab"><div class="cargo">Desarrollador Full‑Stack <span>/ BC Tecnología</span></div><div class="fecha">05.2021 — 02.2022</div></div>
           <div class="meta">BanChile Inversiones</div>
-          <p>Portal público banchileinversiones.cl con Angular y CMS Modyo, integración de APIs REST y servicios multimedia de YouTube, y desarrollo del proyecto digital Promesas para ejecutivos.</p>
+          <p>Desarrollé el sitio público de BanChile Inversiones con Angular y Modyo e integré la API de YouTube para mostrar videos en el portal. Diseñé e implementé componentes de interfaz y colaboré con la célula de desarrollo en la construcción del sistema de diseño.</p>
         </div>
         <div class="item">
           <div class="item-cab"><div class="cargo">Desarrollador Front‑end (React Native) <span>/ Walmart Chile</span></div><div class="fecha">04.2019 — 07.2019</div></div>
@@ -262,13 +248,31 @@ h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size
     </div>
 
     <div>
-      <h2><span class="s">05</span> Proyectos destacados <span class="r">open source &amp; producción</span></h2>
+      <h2><span class="s">05</span> Proyectos destacados <span class="r">banca &amp; educación</span></h2>
       <div class="sec-linea"></div>
+
       <div class="proy">
-        <div class="caja"><div class="tipo">Angular</div><h3>LearningMusicPlus</h3><div class="m">Plataforma de educación musical</div><p>Arquitectura standalone, lazy loading y seguimiento en tiempo real del avance académico.</p><div class="tags"><span class="chip">Angular</span><span class="chip">Material</span><span class="chip">Tailwind</span></div></div>
-        <div class="caja"><div class="tipo">Full‑Stack + AI</div><h3>Vibratto</h3><div class="m">Red social musical en tiempo real</div><p>Recomendador inteligente con OpenAI, mensajería en vivo con Socket.IO y suscripciones.</p><div class="tags"><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Socket.IO</span><span class="chip">OpenAI</span></div></div>
-        <div class="caja"><div class="tipo">API REST</div><h3>Lúpulos App</h3><div class="m">Comunidad de cervecería artesanal</div><p>Servicios RESTful, chat comunitario, almacenamiento multimedia y documentación Swagger.</p><div class="tags"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Jest</span></div></div>
-        <div class="caja"><div class="tipo">Spring Boot</div><h3>FleetMaster API</h3><div class="m">Optimización logística de flotas</div><p>Algoritmos de ruteo, mantenimiento predictivo y servicios backend bajo TDD.</p><div class="tags"><span class="chip">Java 17</span><span class="chip">Spring Boot 3</span><span class="chip">PostgreSQL</span></div></div>
+        <div class="caja">
+          <div class="tipo">Frontend + UI/UX</div>
+          <h3>BanChile Inversiones</h3>
+          <div class="m">Sitio público de inversiones</div>
+          <p>Integré la API de YouTube, diseñé e implementé componentes de interfaz y contribuí al sistema de diseño junto a la célula de desarrollo.</p>
+          <div class="tags"><span class="chip">Angular</span><span class="chip">Modyo</span><span class="chip">YouTube API</span></div>
+        </div>
+        <div class="caja">
+          <div class="tipo">Microfrontends</div>
+          <h3>BCI Confirming</h3>
+          <div class="m">Anticipo de facturas</div>
+          <p>Implementé en Angular la interfaz de Confirming sobre una arquitectura de microfrontends, con cálculo y comparación de anticipos en tiempo real.</p>
+          <div class="tags"><span class="chip">Angular</span><span class="chip">TypeScript</span><span class="chip">APIs REST</span></div>
+        </div>
+        <div class="caja">
+          <div class="tipo">Frontend</div>
+          <h3><a href="https://london-college-chile.netlify.app" style="color:inherit">Colegio London</a></h3>
+          <div class="m">Sitio institucional educativo</div>
+          <p>Construí el sitio desde cero con React y Gatsby, integrado con un WordPress personalizado. Documenté la entrega en Markdown y configuré el flujo de CI/CD.</p>
+          <div class="tags"><span class="chip">React</span><span class="chip">Gatsby</span><span class="chip">WordPress</span><span class="chip">CI/CD</span></div>
+        </div>
       </div>
     </div>
   </div>

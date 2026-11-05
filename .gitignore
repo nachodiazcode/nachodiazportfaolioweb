@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp inspection files
+herramientas/cv/cv_page_*.png

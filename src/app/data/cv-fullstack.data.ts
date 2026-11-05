@@ -23,7 +23,7 @@ export const CV_FULLSTACK: CvData = {
   role: 'Desarrollador Full-Stack · Node.js · Java · Angular',
 
   summary:
-    'Desarrollador full-stack con más de 10 años en la industria digital y experiencia liderando técnicamente un equipo. Diseño y construyo APIs REST en Node.js y Java (Spring Boot), modelo datos en PostgreSQL y MongoDB, y despliego con Docker, AWS y pipelines de CI/CD. Mi background en diseño UX me hace obsesivo con los contratos claros y la documentación: una API que otro equipo puede usar sin preguntarme nada.',
+    'Técnico en programación y desarrollador full-stack con más de 8 años en la industria digital y experiencia liderando técnicamente un equipo. Diseño y construyo APIs REST en Node.js y Java (Spring Boot), modelo datos en PostgreSQL y MongoDB, y despliego con Docker, AWS y pipelines de CI/CD. Mi background en diseño UX me hace obsesivo con los contratos claros y la documentación: una API que otro equipo puede usar sin preguntarme nada.',
 
   skills: [
     { title: 'Backend & APIs', items: 'Node.js · Express · NestJS · Java 17 · Spring Boot 3 · REST · JWT · Socket.IO' },
@@ -36,45 +36,36 @@ export const CV_FULLSTACK: CvData = {
   roles: [
     {
       title: 'Desarrollador Full-Stack',
-      company: 'Ideatech',
+      company: 'Ideatech · Agrosuper (SID)',
       dates: 'dic. 2025 – feb. 2026',
       bullets: [
-        'Desarrollo de servicios REST para plataformas fintech, con autenticación, validación de entrada y manejo explícito de errores.',
-        'Modelado de datos en PostgreSQL y consumo de los mismos servicios desde el front en Angular.',
-        'Coordinación de contratos de API con producto y con el equipo cliente en ciclos ágiles.'
+        'Arquitectura y desarrollo de la interfaz del Sistema Integrado Digital (SID) con Next.js 16: 4 módulos principales y +10 submódulos para trazabilidad y control de producción industrial.',
+        'Implementación de dashboards analíticos en tiempo real con Apache ECharts, servicios backend en Node.js y diseño de base de datos relacional en PostgreSQL.',
+        'Coordinación de contratos de API y entregas críticas en ciclos ágiles de alta exigencia operacional.'
       ],
-      tech: ['Node.js', 'TypeScript', 'PostgreSQL', 'Angular']
-    },
-    {
-      title: 'Líder de Desarrollo Full-Stack',
-      company: 'FleetMaster',
-      dates: 'feb. 2025 – nov. 2025',
-      bullets: [
-        'Liderazgo técnico de una plataforma SaaS de gestión de flotas: arquitectura de servicios, contratos de API y estándares de código.',
-        'Implementación de pipelines de CI/CD sobre Docker y AWS para que los despliegues dejaran de ser un evento.',
-        'Mentoría y revisión de código al equipo, además de interlocución técnica directa con los stakeholders del negocio.'
-      ],
-      tech: ['NestJS', 'Node.js', 'PostgreSQL', 'Docker', 'AWS', 'CI/CD']
+      tech: ['Next.js 16', 'React', 'Node.js', 'PostgreSQL', 'ECharts', 'TypeScript']
     },
     {
       title: 'Desarrollador Front-end',
-      company: 'Imagemaker · Banca digital',
-      dates: 'sept. 2025 – ene. 2026',
+      company: 'Imagemaker · Banco Santander',
+      dates: 'sept. 2024 – ene. 2025',
       bullets: [
-        'Integración de APIs REST de servicios core bancarios, con control de sesión, tokens y flujos asíncronos en RxJS.',
-        'Trabajo directo con el equipo backend para afinar contratos, códigos de error y tiempos de respuesta.'
+        'Desarrollo de la experiencia digital del producto APV (Ahorro Previsional Voluntario) y vistas transaccionales en Angular 15.',
+        'Integración con microservicios bancarios en Spring Boot, gestión de flujos reactivos con RxJS y autenticación segura.',
+        'Aseguramiento de calidad mediante pruebas unitarias en Jest alcanzando un 85% de cobertura en célula Scrum.'
       ],
-      tech: ['Angular', 'RxJS', 'REST APIs', 'Jest']
+      tech: ['Angular 15', 'TypeScript', 'Spring Boot', 'RxJS', 'Jest (85% cov)', 'SCSS']
     },
     {
       title: 'Desarrollador Front-end',
-      company: 'Orbis Data',
+      company: 'Orbis Data · Banco BCI',
       dates: 'jun. 2024 – ago. 2024',
       bullets: [
-        'Dashboards analíticos alimentados por APIs de datos: normalización de payloads y cacheo en cliente.',
-        'Optimización del render de series grandes para mantener fluidos los reportes de negocio.'
+        'Desarrollo del microfrontend de Confirming para BCI con Angular 14 bajo arquitectura desacoplada.',
+        'Implementación de la lógica de perfilamiento de clientes y motor de cálculo en tiempo real para anticipo y cesión de facturas.',
+        'Integración rigurosa de APIs REST bancarias, apego pixel-perfect a Figma y despliegues automatizados con Jenkins.'
       ],
-      tech: ['React', 'TypeScript', 'D3.js']
+      tech: ['Angular 14', 'TypeScript', 'Microfrontends', 'REST APIs', 'Jenkins', 'Figma']
     },
     {
       title: 'Analista de software',
@@ -116,6 +107,11 @@ export const CV_FULLSTACK: CvData = {
 
   projects: [
     {
+      title: 'Colegio London · Plataforma Web & Admisión',
+      description: 'Plataforma web institucional con React 19 y WordPress headless (comunidad de 550+ alumnos). Arquitectura responsive (Desktop, Tablet, Mobile), SEO técnico avanzado con metadatos por ruta, Schema.org y asistente conversacional con IA.',
+      tech: 'React 19 · Vite · TypeScript · WordPress Headless · SEO · Asistente IA'
+    },
+    {
       title: 'Vibratto · Red social musical',
       description: 'API en Node.js con JWT, modelo de datos en MongoDB, chat y presencia en vivo con Socket.IO, recomendaciones por similitud semántica con OpenAI y cobros vía Mercado Pago.',
       tech: 'Node.js · Express · MongoDB · Socket.IO · OpenAI API'
@@ -124,11 +120,6 @@ export const CV_FULLSTACK: CvData = {
       title: 'Lúpulos App · API REST documentada',
       description: 'CRUD con validación, subida de imágenes a Cloudinary, chat en tiempo real y rutina automática de "Cerveza del Día". Documentada en Swagger y cubierta con tests en Jest.',
       tech: 'Node.js · Express · MongoDB · Swagger · Jest'
-    },
-    {
-      title: 'FleetMaster API · Optimización logística',
-      description: 'API construida desde cero con enfoque TDD para eficiencia de rutas y mantenimientos preventivos, con persistencia sobre PostgreSQL.',
-      tech: 'Java 17 · Spring Boot 3 · Spring Data JPA · PostgreSQL'
     }
   ],
 

@@ -7,7 +7,7 @@ import { Job } from '../models/job.model';
  */
 export const JOBS_FULLSTACK: Job[] = [
   { title: "Desarrollador FullStack", company: "Ideatech", dates: "dic. 2025 – feb. 2026", duration: "3 meses", isDesign: false,
-    description: "Full-stack engineer a cargo de la digitalización operativa de planta para Agrosuper. Diseñé una arquitectura escalable con Next.js 16, dividida en 4 módulos y 10 submódulos operacionales. Resolví la visualización de datos de alto volumen con ECharts, modelé esquemas en PostgreSQL y construí servicios REST desacoplados en Node.js para garantizar alta disponibilidad en piso industrial.",
+    description: "Desarrollador full-stack a cargo de la digitalización operativa de planta para Agrosuper. Diseñé una arquitectura escalable con Next.js 16, dividida en 4 módulos y 10 submódulos operacionales. Resolví la visualización de datos de alto volumen con ECharts, modelé esquemas en PostgreSQL y construí servicios REST desacoplados en Node.js para garantizar alta disponibilidad en piso industrial.",
     tech: ["Node.js", "Next.js 16", "PostgreSQL", "REST APIs", "TypeScript", "ECharts"], logoUrl: "ideatech-logo.png" },
 
   { title: "Líder de Desarrollo Full-Stack", company: "BrainTech", dates: "feb. 2025 – nov. 2025", duration: "10 meses", isDesign: false,

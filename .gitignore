@@ -10,3 +10,6 @@ Thumbs.db
 
 # Temp inspection files
 herramientas/cv/cv_page_*.png
+
+# Local Netlify folder
+.netlify

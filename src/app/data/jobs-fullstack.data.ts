@@ -7,7 +7,7 @@ import { Job } from '../models/job.model';
  */
 export const JOBS_FULLSTACK: Job[] = [
   { title: "Desarrollador FullStack", company: "Ideatech", dates: "dic. 2025 – feb. 2026", duration: "3 meses", isDesign: false,
-    description: "Desarrollo full-stack del Sistema Integrado Digital (SID) para Agrosuper: arquitectura de 4 módulos y +10 submódulos de planta, servicios backend y endpoints REST en Node.js, modelado relacional en PostgreSQL y dashboards analíticos en tiempo real con Next.js 16 y ECharts.",
+    description: "Full-stack engineer a cargo de la digitalización operativa de planta para Agrosuper. Diseñé una arquitectura escalable con Next.js 16, dividida en 4 módulos y 10 submódulos operacionales. Resolví la visualización de datos de alto volumen con ECharts, modelé esquemas en PostgreSQL y construí servicios REST desacoplados en Node.js para garantizar alta disponibilidad en piso industrial.",
     tech: ["Node.js", "Next.js 16", "PostgreSQL", "REST APIs", "TypeScript", "ECharts"], logoUrl: "ideatech-logo.png" },
 
   { title: "Líder de Desarrollo Full-Stack", company: "BrainTech", dates: "feb. 2025 – nov. 2025", duration: "10 meses", isDesign: false,
@@ -15,11 +15,11 @@ export const JOBS_FULLSTACK: Job[] = [
     tech: ["NestJS", "Node.js", "PostgreSQL", "Docker", "AWS", "CI/CD"] },
 
   { title: "Desarrollador Front-end", company: "Imagemaker", dates: "sept. 2024 – ene. 2025", duration: "5 meses", isDesign: false,
-    description: "Ecosistema de banca digital Santander (APV y vistas transaccionales): integración de microservicios Spring Boot, gestión de flujos reactivos con RxJS, control de tokens y sesión, y cobertura unitaria superior al 85% con Jest en célula Scrum.",
+    description: "Especialista frontend en el producto de inversión y APV de Santander Chile. Lideré la implementación de vistas críticas en Angular 15, coordinando contratos de API con el equipo backend de Spring Boot. Prioricé la predictibilidad del software mediante arquitectura reactiva con RxJS y una cultura de pruebas con Jest al 85 % de cobertura.",
     tech: ["Angular 15", "Spring Boot", "RxJS", "REST APIs", "Jest", "TypeScript"], logoUrl: "im-cyan.png", projectImageUrl: "santander-apv.png", projectTitle: "Santander APV Móvil" },
 
   { title: "Desarrollador Front-end", company: "Orbis Data", dates: "jun. 2024 – ago. 2024", duration: "3 meses", isDesign: false,
-    description: "Microfrontend bancario de Confirming para BCI: implementación del algoritmo de perfilamiento y cálculo en tiempo real de anticipo y cesión de facturas, consumo seguro de APIs REST y pipelines CI/CD con Jenkins bajo metodologías ágiles.",
+    description: "Desarrollo del microfrontend de liquidez empresarial (Confirming) en Angular 14. Responsable del algoritmo de cálculo y profiling financiero en cliente para evaluación de facturas en tiempo real. Colaboración directa con UX/UI para traducir flujos de Figma a componentes modulares y entrega continua sobre Jenkins.",
     tech: ["Angular 14", "TypeScript", "Microfrontends", "REST APIs", "Jenkins"], logoUrl: "orbisdata.png", projectImageUrl: "orbisdata-project.png", projectTitle: "Bci Confirming" },
 
   { title: "Diseñador UI/UX", company: "BC Tecnología", dates: "nov. 2022 – oct. 2023", duration: "1 año", isDesign: true,

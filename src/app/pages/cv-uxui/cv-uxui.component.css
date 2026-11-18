@@ -1,0 +1,339 @@
+.cv-page {
+  min-height: 100vh;
+  background-color: #130F1E;
+  background-image:
+    radial-gradient(circle at 85% 0%, rgba(217, 56, 112, .16), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(105, 65, 198, .15), transparent 45%);
+  padding: 28px 16px 64px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.cv-toolbar {
+  max-width: 210mm;
+  margin: 0 auto 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cv-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.cv-back,
+.cv-btn-ghost,
+.cv-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .22s cubic-bezier(.16,1,.3,1), filter .22s, background .22s, border-color .22s;
+}
+
+.cv-back,
+.cv-btn-ghost {
+  color: #E5E0F0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cv-back:hover,
+.cv-btn-ghost:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(251, 37, 118, 0.45);
+  transform: translateY(-1px);
+}
+
+.cv-download {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(125deg, #D93870, #6941C6);
+  box-shadow: 0 8px 24px rgba(217, 56, 112, 0.32);
+}
+
+.cv-download:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+/* ================= Hoja A4 Editorial ================= */
+.cv-sheet {
+  width: 100%;
+  max-width: 210mm;
+  margin: 0 auto;
+  background-color: #FAF7F0;
+  background-image:
+    linear-gradient(rgba(31, 27, 44, .026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 27, 44, .026) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #1F1B2C;
+  padding: 14mm 15mm 16mm;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  font-size: 10.2pt;
+  line-height: 1.48;
+}
+
+.cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #D93870;
+  margin-bottom: 16px;
+}
+
+.cv-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cv-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 16%;
+  border: 2px solid #D93870;
+  flex-shrink: 0;
+}
+
+.cv-kicker {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #6941C6;
+  margin-bottom: 2px;
+}
+
+.cv-name {
+  margin: 0;
+  font-size: 23pt;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.04;
+  color: #191624;
+}
+
+.cv-role {
+  margin-top: 3px;
+  font-size: 10pt;
+  font-weight: 600;
+  color: #C72C64;
+}
+
+.cv-contact {
+  text-align: right;
+  font-size: 8.8pt;
+  color: #544C68;
+  line-height: 1.6;
+}
+
+.cv-block {
+  margin-bottom: 14px;
+}
+
+.cv-section-title {
+  margin: 0 0 8px;
+  font-size: 8.8pt;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #C72C64;
+}
+
+.cv-summary {
+  margin: 0;
+  color: #2E2840;
+  background: #FFFFFF;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #E6DFD3;
+  border-left: 3px solid #D93870;
+}
+
+.cv-skill-row {
+  display: flex;
+  gap: 10px;
+  padding: 2.5px 0;
+}
+
+.cv-skill-label {
+  flex: 0 0 128px;
+  font-weight: 700;
+  font-size: 9.4pt;
+  color: #191624;
+}
+
+.cv-skill-items {
+  flex: 1;
+  font-size: 9.4pt;
+  color: #3A334D;
+}
+
+.cv-role-item {
+  margin-bottom: 11px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.cv-role-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cv-edu-row {
+  margin-bottom: 5px;
+}
+
+.cv-role-title {
+  font-size: 10.6pt;
+  font-weight: 700;
+  color: #191624;
+}
+
+.cv-role-company {
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #6941C6;
+}
+
+.cv-role-dates {
+  font-size: 8.8pt;
+  font-weight: 600;
+  color: #6E6682;
+  white-space: nowrap;
+}
+
+.cv-bullets {
+  margin: 4px 0 4px;
+  padding-left: 16px;
+}
+
+.cv-bullets li {
+  margin-bottom: 2px;
+  font-size: 9.6pt;
+  color: #2E2840;
+}
+
+.cv-tech {
+  font-size: 8.6pt;
+  font-weight: 600;
+  color: #6E6682;
+}
+
+.cv-earlier-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 2.5px 0;
+  font-size: 9.3pt;
+}
+
+.cv-earlier-label {
+  font-weight: 700;
+  color: #191624;
+}
+
+.cv-earlier-detail {
+  color: #4D4560;
+}
+
+.cv-project {
+  margin-bottom: 8px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.cv-project-title {
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: #191624;
+}
+
+.cv-project-desc {
+  margin: 2px 0 2px;
+  font-size: 9.3pt;
+  color: #2E2840;
+}
+
+@media (max-width: 640px) {
+  .cv-sheet { padding: 22px 18px 28px; }
+  .cv-contact { text-align: left; }
+  .cv-skill-row { flex-direction: column; gap: 0; }
+  .cv-skill-label { flex: 0 0 auto; }
+}
+
+@media print {
+  .cv-toolbar { display: none !important; }
+
+  .cv-page {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+
+  .cv-sheet {
+    max-width: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    font-size: 9.8pt !important;
+  }
+
+  .cv-sheet * {
+    -webkit-text-fill-color: initial !important;
+    background: none !important;
+  }
+
+  .cv-sheet .cv-block {
+    padding: 0 !important;
+    margin-bottom: 11px !important;
+    border: none !important;
+  }
+
+  .cv-sheet .cv-section-title,
+  .cv-sheet .cv-role { color: #C72C64 !important; }
+
+  .cv-sheet .cv-role-company,
+  .cv-sheet .cv-kicker { color: #6941C6 !important; }
+
+  .cv-sheet .cv-head { border-bottom: 2px solid #C72C64 !important; }
+
+  .cv-sheet .cv-name,
+  .cv-sheet .cv-role-title,
+  .cv-sheet .cv-skill-label,
+  .cv-sheet .cv-project-title,
+  .cv-sheet .cv-earlier-label { color: #191624 !important; }
+
+  .cv-sheet .cv-summary,
+  .cv-sheet .cv-bullets li,
+  .cv-sheet .cv-project-desc,
+  .cv-sheet .cv-skill-items { color: #2E2840 !important; }
+
+  .cv-sheet .cv-contact,
+  .cv-sheet .cv-role-dates,
+  .cv-sheet .cv-tech,
+  .cv-sheet .cv-earlier-detail { color: #544C68 !important; }
+}

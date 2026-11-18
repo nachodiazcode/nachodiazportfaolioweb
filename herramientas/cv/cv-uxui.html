@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ignacio Díaz · CV Diseñador UI/UX</title>
+<style>
+@font-face { font-family: "Codice Mono"; src: url("CodiceMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Codice Mono"; src: url("CodiceMono-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Codice Script"; src: url("CodiceScript-Regular.ttf"); }
+@page { size: A4; margin: 0; }
+:root {
+  --tinta-cab: #191624;
+  --tinta-cab-2: #241e38;
+  --papel: #faf7f0;
+  --tarjeta: #ffffff;
+  --tinta: #1f1b2c;
+  --cuerpo-txt: #3a334d;
+  --tenue: #6e6682;
+  --linea: #e6dfd3;
+  --acento: #d93870;
+  --acento-claro: #ff85b3;
+  --violeta: #6941c6;
+  --ambar: #d97706;
+  --mono: "Codice Mono", ui-monospace, Menlo, monospace;
+  --script: "Codice Script", "Codice Mono", monospace;
+  --sans: -apple-system, "Helvetica Neue", Inter, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* Sin ligaduras para extracción limpia en ATS */
+body {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0;
+  font-family: var(--sans);
+  color: var(--tinta);
+  background: #fff;
+  font-size: 9.1pt;
+  line-height: 1.43;
+}
+.pagina {
+  width: 210mm;
+  height: 297mm;
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(rgba(31, 27, 44, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 27, 44, .028) 1px, transparent 1px);
+  background-size: 7mm 7mm;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+}
+.pagina:last-child { page-break-after: auto; }
+
+/* ---------- cabecera editorial ---------- */
+.cab {
+  flex-shrink: 0;
+  position: relative;
+  padding: 8.5mm 14mm 6mm;
+  color: #f8f3eb;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--tinta-cab) 0%, var(--tinta-cab-2) 100%);
+}
+.cab::before {
+  content: "";
+  position: absolute;
+  right: -26mm;
+  top: -38mm;
+  width: 108mm;
+  height: 108mm;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 133, 179, .45), rgba(105, 65, 198, .22) 62%, transparent);
+}
+/* Guías de wireframe sutiles en la cabecera */
+.cab-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 7mm 7mm;
+  pointer-events: none;
+}
+.cab-fila {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6mm;
+}
+.identidad { display: flex; align-items: center; gap: 4.5mm; min-width: 0; }
+.foto {
+  flex-shrink: 0;
+  width: 22mm;
+  height: 22mm;
+  border-radius: 50%;
+  padding: .7mm;
+  background: linear-gradient(135deg, var(--acento-claro), #b692f6);
+  box-shadow: 0 0 8mm rgba(217, 56, 112, .32);
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 16%;
+  border: .7mm solid var(--tinta-cab);
+}
+.marca { font-family: var(--mono); font-weight: 700; font-size: 25pt; letter-spacing: -1px; line-height: 1; white-space: nowrap; }
+.marca .o { color: var(--acento-claro); }
+.marca .pen {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #e9ddff;
+  margin-left: 6px;
+  padding: 1.5px 7px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08);
+  vertical-align: 3px;
+}
+.rol { white-space: nowrap; margin-top: 1.8mm; font-family: var(--script); font-size: 13.6pt; color: #ff9ec7; }
+.sub { margin-top: 1.3mm; font-size: 8.3pt; color: #cbc2df; white-space: nowrap; }
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1.8mm;
+  padding: 1px 10px;
+  border-radius: 99px;
+  font-size: 7.6pt;
+  color: #c2f2df;
+  background: rgba(111, 207, 178, .14);
+  border: 1px solid rgba(111, 207, 178, .35);
+}
+.estado::before { content: ""; width: 5.5px; height: 5.5px; border-radius: 50%; background: #6fcfb2; }
+.contacto {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 7.8pt;
+  line-height: 1.85;
+  text-align: right;
+  color: #ece4f8;
+  font-family: var(--mono);
+}
+.contacto b { color: var(--acento-claro); font-weight: 700; }
+.contacto a { color: inherit; text-decoration: none; }
+
+/* ---------- cuerpo ---------- */
+.cuerpo { padding: 4.5mm 14mm 0; flex: 1; display: flex; flex-direction: column; gap: 3.6mm; }
+.resumen {
+  font-size: 9.7pt;
+  line-height: 1.46;
+  padding: 3.2mm 5mm;
+  border-radius: 3mm;
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--acento);
+}
+.resumen b { color: var(--tinta); }
+.stack { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2.3mm; align-items: center; }
+.stack em { font-family: var(--script); font-style: normal; color: var(--acento); font-size: 11pt; margin-right: 4px; }
+.chip {
+  font-family: var(--mono);
+  font-size: 7.8pt;
+  padding: 1.8px 8px;
+  border-radius: 99px;
+  background: #f5f1fa;
+  border: 1px solid #e2d8f3;
+  color: #483873;
+}
+.chip.fuerte {
+  background: linear-gradient(135deg, #ffe4ef, #f4eaff);
+  border-color: #f9bfd6;
+  color: #9c2050;
+  font-weight: 700;
+}
+
+h2 {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13pt;
+  letter-spacing: -.4px;
+  color: var(--tinta);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+h2 .s { font-family: var(--script); font-weight: 400; color: var(--acento); font-size: 12.8pt; }
+h2 .r { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size: 8.3pt; color: var(--tenue); }
+.sec-linea {
+  height: 1.5px;
+  margin: 1mm 0 2.3mm;
+  background: linear-gradient(90deg, var(--acento), var(--violeta) 42%, transparent);
+  border-radius: 2px;
+}
+
+/* ---------- línea de tiempo ---------- */
+.tl { position: relative; padding-left: 6.2mm; display: flex; flex-direction: column; gap: 3.3mm; }
+.tl-principal { gap: 3.7mm; }
+.tl::before {
+  content: "";
+  position: absolute;
+  left: 1.4mm;
+  top: 1.5mm;
+  bottom: 1mm;
+  width: 1.5px;
+  background: linear-gradient(180deg, var(--acento), var(--violeta) 72%, #dfd6ef);
+}
+.item { position: relative; break-inside: avoid; }
+.item::before {
+  content: "";
+  position: absolute;
+  left: -6.2mm;
+  top: 1.3mm;
+  width: 3.2mm;
+  height: 3.2mm;
+  border-radius: 50%;
+  background: var(--papel);
+  border: 1.8px solid var(--acento);
+}
+.item.destacado::before {
+  background: var(--acento);
+  box-shadow: 0 0 0 2.2px rgba(217, 56, 112, .18);
+}
+.item-cab { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.cargo { font-family: var(--mono); font-weight: 700; font-size: 10.4pt; color: var(--tinta); letter-spacing: -.2px; }
+.cargo span { color: var(--acento); }
+.fecha { font-family: var(--mono); font-size: 8.2pt; color: var(--tenue); white-space: nowrap; }
+.meta { font-size: 8.6pt; color: var(--tenue); margin: .3mm 0 .8mm; }
+.meta b { color: var(--violeta); font-weight: 600; }
+.item p { font-size: 9.1pt; line-height: 1.41; color: var(--cuerpo-txt); max-width: 170mm; }
+.item p b { color: var(--tinta); }
+.tags { display: flex; flex-wrap: wrap; gap: 3.5px; margin-top: 1.4mm; }
+.tags .chip { font-size: 7.3pt; padding: 1.2px 6.5px; }
+
+/* ---------- pie ---------- */
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3.5mm 14mm 4.5mm;
+  font-family: var(--mono);
+  font-size: 7.6pt;
+  color: var(--tenue);
+  border-top: 1px solid var(--linea);
+  margin-top: auto;
+  background: rgba(250, 247, 240, .86);
+}
+.pie .o { color: var(--acento); font-family: var(--script); font-size: 9.6pt; }
+
+/* ---------- bloques página 2 ---------- */
+.p2 h2 { font-size: 11.8pt; }
+.p2 .sec-linea { margin: .7mm 0 1.5mm; }
+.tl-previa { gap: 1.7mm; }
+.tl-previa .cargo { font-size: 9.4pt; }
+.tl-previa .meta { font-size: 7.9pt; margin: .1mm 0 .3mm; }
+.tl-previa p { font-size: 8.2pt; line-height: 1.3; }
+
+.proceso {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2mm;
+}
+.paso {
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-top: 2px solid var(--acento);
+  border-radius: 2mm;
+  padding: 1.4mm 2mm;
+}
+.paso:nth-child(even) { border-top-color: var(--violeta); }
+.paso-num { font-family: var(--mono); font-size: 6.8pt; font-weight: 700; color: var(--acento); }
+.paso:nth-child(even) .paso-num { color: var(--violeta); }
+.paso-tit { font-family: var(--mono); font-size: 8.1pt; font-weight: 700; color: var(--tinta); margin: 0 0 .2mm; }
+.paso p { font-size: 7.1pt; line-height: 1.24; color: var(--cuerpo-txt); }
+
+.dos { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.6mm; }
+.edu-stack { display: flex; flex-direction: column; gap: 1.5mm; }
+.caja {
+  padding: 1.7mm 2.5mm;
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: 2.2mm;
+  break-inside: avoid;
+}
+.caja h3 { font-family: var(--mono); font-size: 8.5pt; color: var(--tinta); letter-spacing: -.2px; }
+.caja .m { font-size: 7.4pt; color: var(--tenue); margin-top: .15mm; }
+.caja .m b { color: var(--acento); }
+.caja p { font-size: 7.6pt; margin-top: .4mm; color: var(--cuerpo-txt); line-height: 1.26; }
+
+.metodos { display: grid; grid-template-columns: 1fr; gap: 1.1mm; }
+.metodos div {
+  font-size: 7.6pt;
+  line-height: 1.24;
+  padding: 1.1mm 2mm 1.1mm 4.5mm;
+  position: relative;
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: 1.6mm;
+}
+.metodos div::before {
+  content: "✦";
+  position: absolute;
+  left: 1.7mm;
+  color: var(--acento);
+  font-size: 6.5pt;
+  top: 1.2mm;
+}
+.metodos b { color: var(--tinta); font-family: var(--mono); font-size: 7.5pt; }
+
+.proy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
+.proy .caja { border-top: 2.5px solid var(--acento); padding: 1.7mm 2.3mm; }
+.proy .caja:nth-child(2) { border-top-color: var(--violeta); }
+.proy .caja:nth-child(3) { border-top-color: var(--ambar); }
+.proy .caja h3 { font-size: 8.4pt; }
+.proy .caja .m { font-size: 7.2pt; }
+.proy .caja p { font-size: 7.4pt; line-height: 1.25; margin-top: .4mm; }
+.proy .tipo { font-family: var(--script); color: var(--acento); font-size: 8.6pt; }
+.proy .tags { margin-top: .9mm; gap: 2.5px; }
+.proy .tags .chip { font-size: 6.5pt; padding: 1px 4.8px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PÁGINA 1 ============================ -->
+<section class="pagina">
+  <header class="cab">
+    <div class="cab-grid"></div>
+    <div class="cab-fila">
+      <div class="identidad">
+        <div class="foto"><img src="ignacio.jpg" alt="Ignacio Díaz"></div>
+        <div>
+          <div class="marca">ignacio d<span class="o">í</span>az<span class="pen">UX / UI</span></div>
+          <div class="rol">Diseñador UI/UX &amp; Product Designer</div>
+          <div class="sub">Design Systems · Figma · UX Research · Santiago, Chile</div>
+          <div class="estado">Disponible · Remoto / Híbrido</div>
+        </div>
+      </div>
+      <div class="contacto">
+        <b>@</b> <a href="mailto:ignaciosergiodiaz@gmail.com">ignaciosergiodiaz@gmail.com</a><br>
+        <b>in</b> <a href="https://linkedin.com/in/ignaciosergiodiaz">linkedin.com/in/ignaciosergiodiaz</a><br>
+        <b>ux</b> <a href="https://nachodiazcode.netlify.app/uxui">nachodiazcode.netlify.app/uxui</a><br>
+        <b>gh</b> <a href="https://github.com/nachodiazcode">github.com/nachodiazcode</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="cuerpo">
+    <div>
+      <div class="resumen">
+        Diseñador de interfaces y productos digitales con <b>más de 12 años de trayectoria en la web</b> para banca, seguros, industria y SaaS. Formado en <b>Diseño y Desarrollo Web</b> y en <b>Programación Computacional</b>, combino investigación con usuarios, arquitectura de información, prototipado interactivo en <b>Figma</b> y sistemas de diseño escalables con conocimiento real de código (<b>Angular, React, CSS</b>): entrego pantallas viables con estados, bordes y handoff sin fricción para ingeniería.
+        <div class="stack"><em>toolkit core</em>
+          <span class="chip fuerte">Figma · Auto Layout &amp; Tokens</span>
+          <span class="chip fuerte">Design Systems</span>
+          <span class="chip">UX Research</span>
+          <span class="chip">Wireframing &amp; Flows</span>
+          <span class="chip">Prototipado Alta Fidelidad</span>
+          <span class="chip">Usabilidad &amp; Accesibilidad</span>
+          <span class="chip">Handoff Dev (HTML/SCSS/Angular/React)</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2><span class="s">01</span> Experiencia relevante en UI/UX &amp; Producto <span class="r">banca · saas · industria</span></h2>
+      <div class="sec-linea"></div>
+      <div class="tl tl-principal">
+
+        <div class="item destacado">
+          <div class="item-cab"><div class="cargo">Diseñador UI/UX <span>/ BC Tecnología</span></div><div class="fecha">11.2022 — 10.2023</div></div>
+          <div class="meta">Cliente <b>Banco Consorcio</b> · Célula Ágil Dune · Proyecto <b>iCambios</b> · Gran Santiago</div>
+          <p>Diseño end-to-end de la plataforma transaccional de divisas <b>iCambios</b>: investigación con usuarios, arquitectura de información, mapeo de user flows, wireframing y prototipado interactivo de alta fidelidad en <b>Figma</b>. Aplicación y evolución del <b>Design System</b> corporativo del banco y entrega de especificaciones y estados completos a ingeniería.</p>
+          <div class="tags"><span class="chip">Figma</span><span class="chip">UX Research</span><span class="chip">Design System</span><span class="chip">Prototipado Hi-Fi</span><span class="chip">User Flows</span><span class="chip">Handoff</span></div>
+        </div>
+
+        <div class="item destacado">
+          <div class="item-cab"><div class="cargo">Diseñador UI/UX <span>/ Agilesoft</span></div><div class="fecha">06.2023 — 08.2023</div></div>
+          <div class="meta">Cliente <b>ESVAL</b> · Transformación Digital de Servicios Operativos</div>
+          <p>Rediseño de experiencia de usuario para herramientas internas de operación: levantamiento de fricciones, arquitectura de flujos de interacción y construcción de componentes modulares reutilizables en <b>Figma</b> orientados a claridad visual, consistencia y rapidez de tarea.</p>
+          <div class="tags"><span class="chip">Figma</span><span class="chip">UI Modular</span><span class="chip">Diseño de Interacción</span><span class="chip">Usabilidad</span></div>
+        </div>
+
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Arquitectura de Interfaz &amp; Data Viz (UI/Dev) <span>/ Ideatech</span></div><div class="fecha">12.2025 — 02.2026</div></div>
+          <div class="meta">Cliente <b>Agrosuper</b> · Sistema Integrado Digital (SID) · Planta Industrial</div>
+          <p>Diseño de la experiencia operativa y arquitectura de pantallas para planta productiva (4 módulos y 10 submódulos). Diseñé tableros de visualización de datos de alta densidad con <b>ECharts</b> y vistas modulares sobre <b>MUI / Next.js</b>, priorizando legibilidad y jerarquía visual en piso industrial.</p>
+          <div class="tags"><span class="chip">Data Visualization</span><span class="chip">Arquitectura UI</span><span class="chip">MUI Design System</span><span class="chip">ECharts</span><span class="chip">Next.js 16</span></div>
+        </div>
+
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Líder de Producto, UI &amp; Frontend <span>/ BrainTech</span></div><div class="fecha">02.2025 — 11.2025</div></div>
+          <div class="meta">Plataforma SaaS B2B · Gestión de Flotas y Telemetría · Remoto</div>
+          <p>Definición de experiencia de usuario, diseño de interfaz de dashboards analíticos (operación, rutas y costos) y liderazgo de su implementación en <b>Next.js</b> y <b>TypeScript</b> en coordinación directa con stakeholders del negocio.</p>
+          <div class="tags"><span class="chip">Product Design</span><span class="chip">Dashboards B2B</span><span class="chip">Design-to-Code</span><span class="chip">Next.js</span></div>
+        </div>
+
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Especialista UI &amp; Frontend Bancario <span>/ Imagemaker &amp; Orbis Data</span></div><div class="fecha">06.2024 — 01.2025</div></div>
+          <div class="meta"><b>Banco Santander Chile</b> (Inversión y APV) &amp; <b>Banco BCI</b> (Confirming Empresarial)</div>
+          <p>Co-trabajo directo con células de diseño UX/UI para traducir prototipos complejos en <b>Figma</b> a interfaces modulares en <b>Angular 14/15</b>. Cuidado exhaustivo de consistencia visual, estados de validación financiera en tiempo real y accesibilidad en productos bancarios críticos.</p>
+          <div class="tags"><span class="chip">Figma a Código</span><span class="chip">Sistemas Bancarios</span><span class="chip">UI Pixel-Perfect</span><span class="chip">Angular</span><span class="chip">SCSS</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <footer class="pie"><span>ignacio díaz · currículum diseñador ui/ux</span><span class="o">primero el papel, después el pixel</span><span>01 / 02</span></footer>
+</section>
+
+<!-- ============================ PÁGINA 2 ============================ -->
+<section class="pagina">
+  <header class="cab" style="padding: 5mm 14mm 4mm;">
+    <div class="cab-grid"></div>
+    <div class="cab-fila" style="align-items:center">
+      <div class="marca" style="font-size:19pt">ignacio d<span class="o">í</span>az<span class="pen">UX / UI</span></div>
+      <div class="contacto" style="font-size:7.9pt;line-height:1.5">trayectoria previa, proceso de diseño, formación &amp; casos<br><a href="mailto:ignaciosergiodiaz@gmail.com">ignaciosergiodiaz@gmail.com</a> · <a href="https://nachodiazcode.netlify.app/uxui">nachodiazcode.netlify.app/uxui</a></div>
+    </div>
+  </header>
+
+  <div class="cuerpo p2" style="gap:1.8mm; padding-top: 3mm;">
+    <div>
+      <h2><span class="s">02</span> Trayectoria previa en Diseño Digital &amp; Producto <span class="r">2014 — 2022</span></h2>
+      <div class="sec-linea"></div>
+      <div class="tl tl-previa">
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Analista UX / Funcional &amp; Prototipado UI <span>/ Grupo MOK</span></div><div class="fecha">04.2022 — 08.2022</div></div>
+          <div class="meta">Clientes regionales: <b>HDI Seguros · Entel · Cardiff · Magalu · Scotia Seguros</b></div>
+          <p>Levantamiento de necesidades de negocio y usuario, prototipado de interfaces en <b>Figma</b> y <b>Adobe XD</b>, facilitación de workshops de alineación y construcción de módulos UI en Angular y React.</p>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Diseñador de Componentes UI &amp; Full‑Stack <span>/ BC Tecnología</span></div><div class="fecha">05.2021 — 02.2022</div></div>
+          <div class="meta">Cliente <b>BanChile Inversiones</b> · Portal Público &amp; Design System</div>
+          <p>Diseño e implementación de componentes reutilizables en <b>Angular</b> y <b>Modyo</b> para el sitio público de inversiones, participando activamente junto a la célula en la construcción y documentación del <b>sistema de diseño</b>.</p>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">UI Mobile &amp; Frontend (React Native) <span>/ Walmart Chile</span></div><div class="fecha">04.2019 — 07.2019</div></div>
+          <div class="meta">Aplicaciones móviles corporativas · Ecosistema Retail</div>
+          <p>Implementación de interfaces móviles en <b>React Native</b> enfocadas en ergonomía táctil, fluidez de interacción y experiencia de usuario en piso de tienda bajo condiciones de alta demanda.</p>
+        </div>
+        <div class="item">
+          <div class="item-cab"><div class="cargo">Diseñador Web &amp; Maquetador UI <span>/ Agencias Digitales &amp; Startups</span></div><div class="fecha">01.2014 — 03.2016</div></div>
+          <div class="meta"><b>RAYA · BLANCO ESTUDIO · Cursor S.A. · Toteat · TMN Consultores · Advante Digital</b></div>
+          <p>Etapa fundacional diseñando sitios corporativos y productos gastronómicos (<b>Toteat</b>): conceptualización visual, tipografía, identidad de marca, diseño responsive y maquetación HTML/CSS pixel-perfect junto a directores de arte.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2><span class="s">03</span> Mi proceso de trabajo <span class="r">del cuaderno a producción</span></h2>
+      <div class="sec-linea"></div>
+      <div class="proceso">
+        <div class="paso"><div class="paso-num">01</div><div class="paso-tit">Entender</div><p>Conversar con usuarios y negocio para acotar el problema real antes de dibujar.</p></div>
+        <div class="paso"><div class="paso-num">02</div><div class="paso-tit">Bocetar</div><p>Papel, flujos y wireframes rápidos para descartar ideas baratas temprano.</p></div>
+        <div class="paso"><div class="paso-num">03</div><div class="paso-tit">Prototipar</div><p>Flujos navegables en Figma con componentes, variantes y tokens reales.</p></div>
+        <div class="paso"><div class="paso-num">04</div><div class="paso-tit">Validar</div><p>Pruebas con personas reales, iteración sobre hallazgos y revisión de bordes.</p></div>
+        <div class="paso"><div class="paso-num">05</div><div class="paso-tit">Handoff</div><p>Entrega lista para código: estados vacíos, carga, error y soporte técnico.</p></div>
+      </div>
+    </div>
+
+    <div class="dos">
+      <div>
+        <h2><span class="s">04</span> Formación académica</h2>
+        <div class="sec-linea"></div>
+        <div class="edu-stack">
+          <div class="caja">
+            <h3>Técnico Nivel Superior en Desarrollo &amp; Diseño Web</h3>
+            <div class="m">Universidad de Las Américas · 2011 — 2015 · Santiago</div>
+            <p>Base visual de mi carrera: composición, jerarquía tipográfica, arquitectura de información web, Illustrator, Photoshop y maquetación.</p>
+          </div>
+          <div class="caja">
+            <h3>Técnico en Programación Computacional</h3>
+            <div class="m">IP San Sebastián / CIISA · 2016 — 2020 · <b>Titulado con Distinción</b></div>
+            <p>Ingeniería de software, desarrollo frontend y bases de datos: el puente técnico que respalda cada decisión de diseño.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2><span class="s">05</span> Entregables &amp; dominio</h2>
+        <div class="sec-linea"></div>
+        <div class="metodos">
+          <div><b>UX &amp; Discovery ·</b> Entrevistas, benchmarking, arquitectura de información, user journeys y flujos de tarea.</div>
+          <div><b>Sistemas &amp; Figma ·</b> Auto Layout, variantes, variables/tokens, librerías compartidas y documentación de uso.</div>
+          <div><b>Calidad Visual ·</b> Diseño responsive mobile-first, microinteracciones, contraste y criterios WCAG.</div>
+          <div><b>Puente Ingeniería ·</b> Handoff en Dev Mode, maquetación HTML5/SCSS y dominio de Angular &amp; React.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2><span class="s">06</span> Casos destacados <span class="r">fintech · edtech · banca</span></h2>
+      <div class="sec-linea"></div>
+      <div class="proy">
+        <div class="caja">
+          <div class="tipo">UX Research + UI System</div>
+          <h3>Consorcio · iCambios</h3>
+          <div class="m">Plataforma de divisas</div>
+          <p>Arquitectura de información, flujos de cotización y compra en tiempo real, prototipo Hi-Fi en <b>Figma</b> y consistencia con el Design System.</p>
+          <div class="tags"><span class="chip">Figma</span><span class="chip">Design System</span><span class="chip">Banca</span></div>
+        </div>
+        <div class="caja">
+          <div class="tipo">UI Multi-dispositivo</div>
+          <h3><a href="https://london-college-chile.netlify.app" style="color:inherit">Colegio London</a></h3>
+          <div class="m">Admisión e institucional (550+ alumnos)</div>
+          <p>Diseño de experiencia adaptable (Desktop, Tablet, Mobile), jerarquía editorial clara para apoderados y flujo conversacional asistido.</p>
+          <div class="tags"><span class="chip">Responsive UI</span><span class="chip">Accesibilidad</span><span class="chip">React 19</span></div>
+        </div>
+        <div class="caja">
+          <div class="tipo">Design System + Producto</div>
+          <h3>LearningMusicPlus</h3>
+          <div class="m">Plataforma de aprendizaje musical</div>
+          <p>Sistema de diseño propio con modo claro/oscuro mediante tokens CSS, seguimiento visual de progreso y arquitectura enfocada en hábito.</p>
+          <div class="tags"><span class="chip">Design Tokens</span><span class="chip">Dark/Light UI</span><span class="chip">Angular</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="pie"><span>ignacio díaz · currículum diseñador ui/ux</span><span class="o">primero el papel, después el pixel</span><span>02 / 02</span></footer>
+</section>
+
+</body>
+</html>

@@ -49,7 +49,7 @@ export const FRONTEND_PROFILE: Profile = {
     narrative: 'Empecé en el diseño y con los años me metí al código. Me quedé con la costumbre de mirar las dos cosas: cómo se ve y cómo funciona. Angular me sirve para mantener eso ordenado cuando el proyecto crece.',
     principles: [
       { title: 'Orden antes que magia', desc: 'Una estructura clara le gana a la solución ingeniosa que nadie entiende después.' },
-      { title: 'Sin humo', desc: 'Digo lo que sé y lo que no, y no prometo lo que no puedo cumplir.' },
+      { title: 'Trabajo honesto', desc: 'Digo lo que sé y lo que no, y no prometo lo que no puedo cumplir.' },
       { title: 'En equipo', desc: 'Me importa más que el grupo llegue bien que destacar por mi cuenta.' }
     ],
     timeline: {

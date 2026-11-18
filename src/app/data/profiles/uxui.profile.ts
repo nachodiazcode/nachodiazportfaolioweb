@@ -29,8 +29,8 @@ export const UXUI_PROFILE: Profile = {
   nav: {
     brandName: 'Ignacio Díaz',
     role: 'Diseñador UX/UI',
-    cvHref: 'cv-ignacio-diaz.pdf',
-    cvLabel: 'Descargar CV',
+    cvHref: 'cv-ignacio-diaz-uxui.pdf',
+    cvLabel: 'CV UI/UX',
     cvDownload: true
   },
 

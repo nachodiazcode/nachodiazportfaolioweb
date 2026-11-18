@@ -19,9 +19,9 @@ export const FULLSTACK_PROFILE: Profile = {
   nav: {
     brandName: 'Ignacio Díaz',
     role: 'Full-Stack Developer',
-    cvHref: '/cv-fullstack',
-    cvLabel: 'Ver CV',
-    cvDownload: false
+    cvHref: 'cv-ignacio-diaz.pdf',
+    cvLabel: 'CV Full-Stack',
+    cvDownload: true
   },
 
   hero: {

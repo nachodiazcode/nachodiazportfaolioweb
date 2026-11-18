@@ -526,8 +526,28 @@ body.theme-sketch .dock-container {
 }
 
 body.theme-sketch .dock-container {
-  background: rgba(var(--bg-2-rgb), .92) !important;
+  background: rgba(var(--bg-2-rgb), .94) !important;
   box-shadow: 3px 3px 0 rgba(var(--ink-rgb), .5) !important;
+}
+
+body.theme-sketch .cv-trigger {
+  background: var(--bg-2) !important;
+  border: 1.5px solid rgba(var(--ink-rgb), .75) !important;
+  box-shadow: 2px 2px 0 rgba(var(--ink-rgb), .65) !important;
+  font-family: var(--font-sketch);
+}
+
+body.theme-sketch .cv-popover {
+  background: var(--bg-2) !important;
+  border: 1.8px solid rgba(var(--ink-rgb), .75) !important;
+  box-shadow: 4px 4px 0 rgba(var(--ink-rgb), .6) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-sketch .cv-tag,
+body.theme-sketch .cv-item-preview {
+  color: var(--text-1) !important;
 }
 
 /* Líneas de separación: guiones, como una línea trazada a pulso */

@@ -1,6 +1,6 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, HostListener, ElementRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, AfterViewInit, HostListener, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AudioService } from '../../services/audio.service';
 import { ScrollService } from '../../services/scroll.service';
 import { ContactInfo } from '../../models/profile.model';
@@ -13,7 +13,7 @@ import { CONTACT } from '../../data/contact.data';
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })
-export class NavbarComponent implements OnInit, OnDestroy {
+export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() soundEnabled = true;
   @Input() brandName = 'Ignacio Díaz';
   @Input() role = '';
@@ -29,29 +29,68 @@ export class NavbarComponent implements OnInit, OnDestroy {
   activeId = 'inicio';
   isShrunk = false;
   scrollProgress = '0%';
-  private scrollInterval: any;
+  cvMenuOpen = false;
+
+  private resizeObserver?: ResizeObserver;
+  private lockUntil = 0;
+  private rafPending = false;
 
   constructor(
     private audioService: AudioService,
     private elRef: ElementRef<HTMLElement>,
-    private scroller: ScrollService
+    private scroller: ScrollService,
+    private router: Router
   ) {}
+
+  get currentUniverse(): 'frontend' | 'uxui' | 'fullstack' {
+    const url = this.router.url.split('#')[0].split('?')[0];
+    if (url.startsWith('/uxui')) return 'uxui';
+    if (url.startsWith('/fullstack')) return 'fullstack';
+    return 'frontend';
+  }
 
   ngOnInit(): void {
     this.updateScroll();
-    this.scrollInterval = setInterval(() => this.updateScroll(), 500);
+  }
+
+  ngAfterViewInit(): void {
+    const linksEl = this.elRef.nativeElement.querySelector('.dock-links');
+    if (linksEl && typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => this.updateIndicator());
+      this.resizeObserver.observe(linksEl);
+    }
+    setTimeout(() => this.updateIndicator(), 80);
   }
 
   ngOnDestroy(): void {
-    if (this.scrollInterval) {
-      clearInterval(this.scrollInterval);
+    this.resizeObserver?.disconnect();
+  }
+
+  @HostListener('window:scroll')
+  @HostListener('window:resize')
+  onWindowScroll(): void {
+    if (this.rafPending) return;
+    this.rafPending = true;
+    requestAnimationFrame(() => {
+      this.rafPending = false;
+      this.updateScroll();
+    });
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(e: MouseEvent): void {
+    if (!this.cvMenuOpen) return;
+    const wrap = this.elRef.nativeElement.querySelector('.cv-menu-wrap');
+    if (wrap && !wrap.contains(e.target as Node)) {
+      this.cvMenuOpen = false;
     }
   }
 
-  @HostListener('window:scroll', [])
-  @HostListener('window:resize', [])
-  onWindowScroll(): void {
-    this.updateScroll();
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.cvMenuOpen) {
+      this.cvMenuOpen = false;
+    }
   }
 
   private updateScroll(): void {
@@ -60,22 +99,30 @@ export class NavbarComponent implements OnInit, OnDestroy {
     const max = (se.scrollHeight - se.clientHeight) || 1;
     this.scrollProgress = Math.max(0, Math.min(100, (top / max) * 100)).toFixed(2) + '%';
 
-    // Shrinking header
-    this.isShrunk = top > 20;
+    this.isShrunk = top > 24;
 
-    // Scroll-spy active link
+    // Durante el smooth-scroll iniciado por clic, mantiene fijo el destino elegido
+    if (Date.now() < this.lockUntil) {
+      requestAnimationFrame(() => this.updateIndicator());
+      return;
+    }
+
     const ids = ['inicio', 'filosofia', 'sobre-mi', 'stack', 'proyectos', 'experiencia', 'educacion', 'contacto'];
     let active = ids[0];
-    for (const id of ids) {
-      const s = document.getElementById(id);
-      // las secciones centradas (ScrollService) se detienen más abajo; el margen cubre el encogimiento del navbar
-      if (s && s.getBoundingClientRect().top <= Math.max(110, this.scroller.anchorOffset(id) + 24)) {
-        active = id;
+
+    // Si llegó al final del documento, activa siempre "contacto" aunque el footer sea más corto que el viewport
+    if (max > 120 && top + se.clientHeight >= se.scrollHeight - 48) {
+      active = 'contacto';
+    } else {
+      for (const id of ids) {
+        const s = document.getElementById(id);
+        if (s && s.getBoundingClientRect().top <= Math.max(120, this.scroller.anchorOffset(id) + 28)) {
+          active = id;
+        }
       }
     }
-    this.activeId = active;
 
-    // reposiciona el indicador deslizante después del change detection
+    this.activeId = active;
     requestAnimationFrame(() => this.updateIndicator());
   }
 
@@ -84,7 +131,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     const indicator = host.querySelector<HTMLElement>('.dock-indicator');
     const active = host.querySelector<HTMLElement>('.dock-link.active');
     if (!indicator) return;
-    if (!active) {
+    if (!active || active.offsetWidth === 0) {
       indicator.style.opacity = '0';
       return;
     }
@@ -101,10 +148,26 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.audioService.play('click');
   }
 
-  /** Suena el clic y baja a la sección. El routerLink solo deja el href correcto. */
+  /** Suena el clic, fija el tab destino y baja suavemente a la sección. */
   goTo(fragment: string): void {
     this.audioService.play('click');
+    this.cvMenuOpen = false;
+    this.activeId = fragment;
+    this.lockUntil = Date.now() + 750;
+    requestAnimationFrame(() => this.updateIndicator());
     this.scroller.scrollToFragment(fragment);
+  }
+
+  toggleCvMenu(e: Event): void {
+    e.preventDefault();
+    e.stopPropagation();
+    this.audioService.play('click');
+    this.cvMenuOpen = !this.cvMenuOpen;
+  }
+
+  closeCvMenu(): void {
+    this.audioService.play('click');
+    this.cvMenuOpen = false;
   }
 
   onToggleSound(e: Event): void {
@@ -114,12 +177,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   onOpenMenu(e: Event): void {
     e.preventDefault();
+    this.cvMenuOpen = false;
     this.menuOpened.emit();
-  }
-
-  onPrint(e: Event): void {
-    e.preventDefault();
-    this.playClick();
-    window.print();
   }
 }

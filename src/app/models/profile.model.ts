@@ -55,8 +55,15 @@ export interface FrontendSide {
   tags: string[];
 }
 
+/** Una de las cuatro tarjetas «¿Qué hace un frontend?». */
+export interface FrontendDuty {
+  emoji: string;
+  title: string;
+  line: string;
+}
+
 /**
- * Sección «¿Qué es frontend?»: una frase y dos tarjetas.
+ * Sección «¿Qué es frontend?»: una frase, dos tarjetas y cuatro oficios.
  * Opcional: solo el perfil que la declara la muestra.
  */
 export interface FrontendGuide {
@@ -65,6 +72,8 @@ export interface FrontendGuide {
   sentence: string;
   left: FrontendSide;
   right: FrontendSide;
+  dutiesTitle: string;
+  duties: FrontendDuty[];
 }
 
 export interface SectionHeader {

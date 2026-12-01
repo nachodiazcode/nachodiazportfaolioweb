@@ -142,7 +142,14 @@ export const FRONTEND_PROFILE: Profile = {
       tone: '#61dafb',
       note: 'Biblioteca para construir interfaces.',
       tags: ['JavaScript', 'Hooks', 'JSX']
-    }
+    },
+    dutiesTitle: '¿Qué hace un frontend?',
+    duties: [
+      { emoji: '🎨', title: 'Interfaces', line: 'Pantallas claras y responsivas.' },
+      { emoji: '🔄', title: 'Estado', line: 'Datos que se ven al día.' },
+      { emoji: '🔌', title: 'APIs', line: 'Conecta la vista con los servicios.' },
+      { emoji: '⚡', title: 'Rendimiento', line: 'Rápido y accesible.' }
+    ]
   },
 
   footer: {

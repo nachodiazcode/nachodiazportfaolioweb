@@ -35,5 +35,15 @@
         </ul>
       </article>
     </div>
+
+    <div appScrollReveal class="duties">
+      <h3 class="duties-title">{{ guide.dutiesTitle }}</h3>
+      <ul class="duty-row">
+        <li *ngFor="let item of guide.duties" class="duty-card">
+          <p class="duty-title"><span class="duty-emoji" aria-hidden="true">{{ item.emoji }}</span> {{ item.title }}</p>
+          <p class="duty-line">{{ item.line }}</p>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>

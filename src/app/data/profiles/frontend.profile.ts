@@ -129,8 +129,20 @@ export const FRONTEND_PROFILE: Profile = {
     eyebrow: 'La interfaz',
     title: '¿Qué es frontend?',
     sentence: '👀 Lo que una persona ve y usa: pantallas, estado y la conexión con los servicios.',
-    left: { name: 'Angular', emoji: '🧱', tags: ['Framework', 'TypeScript', 'Signals'] },
-    right: { name: 'React', emoji: '🧩', tags: ['Biblioteca', 'JavaScript', 'Hooks'] }
+    left: {
+      name: 'Angular',
+      logo: 'angular',
+      tone: '#DD0031',
+      note: 'Framework completo para apps grandes.',
+      tags: ['TypeScript', 'Signals', 'RxJS']
+    },
+    right: {
+      name: 'React',
+      logo: 'react',
+      tone: '#61dafb',
+      note: 'Biblioteca para construir interfaces.',
+      tags: ['JavaScript', 'Hooks', 'JSX']
+    }
   },
 
   footer: {

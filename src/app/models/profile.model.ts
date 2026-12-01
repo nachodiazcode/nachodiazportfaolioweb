@@ -48,8 +48,10 @@ export interface TechTrack {
 /** Una de las dos tarjetas de la comparación mínima. */
 export interface FrontendSide {
   name: string;
-  emoji: string;
-  /** Dos o tres palabras, separadas en la vista. */
+  logo: BrandSlug;
+  /** Color de marca, solo en el filete superior. */
+  tone: string;
+  note: string;
   tags: string[];
 }
 

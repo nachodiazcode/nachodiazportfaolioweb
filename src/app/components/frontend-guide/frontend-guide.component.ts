@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 import { FrontendGuide } from '../../models/profile.model';
 
@@ -9,7 +10,7 @@ import { FrontendGuide } from '../../models/profile.model';
 @Component({
   selector: 'app-frontend-guide',
   standalone: true,
-  imports: [CommonModule, ScrollRevealDirective],
+  imports: [CommonModule, BrandLogoComponent, ScrollRevealDirective],
   templateUrl: './frontend-guide.component.html',
   styleUrls: ['./frontend-guide.component.css']
 })

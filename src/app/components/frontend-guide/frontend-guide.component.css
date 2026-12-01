@@ -16,8 +16,8 @@
   align-items: center;
   min-height: calc(100svh - 80px);
   padding: 56px var(--gutter);
-  background: var(--bg-0);
-  border-top: 1px solid rgba(var(--ink-rgb), .08);
+  /* Empata con Filosofía arriba y con Perfil abajo, sin corte ni línea. */
+  background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 14%, var(--bg-0) 86%, var(--bg-1) 100%);
   overflow: hidden;
 }
 
@@ -37,8 +37,8 @@
 }
 
 .frontend-glow-b {
-  bottom: -140px;
-  left: -140px;
+  top: 18%;
+  left: -180px;
   background: radial-gradient(circle, rgba(var(--accent-2-rgb), .12), transparent 68%);
 }
 
@@ -86,34 +86,79 @@
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   margin-top: 36px;
+  align-items: stretch;
 }
 
 .pair-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 22px 20px 20px;
+  height: 100%;
+  padding: 22px 20px 18px;
   border-radius: 16px;
   background: rgba(var(--ink-rgb), .035);
   border: 1px solid rgba(var(--ink-rgb), .12);
   box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08);
 }
 
+.pair-card::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--tone, var(--accent-1));
+}
+
+.pair-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pair-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
 .pair-name {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.4px;
   color: var(--text-strong);
 }
 
-.pair-tags {
-  margin: 0;
-  font-size: 15px;
+.pair-note {
+  margin: 12px 0 0;
+  font-size: 14.5px;
   line-height: 1.45;
   color: var(--text-3);
+  text-wrap: pretty;
 }
 
-.pair-emoji {
-  font-size: 0.95em;
+.pair-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  list-style: none;
+}
+
+.pair-pills li {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--ink-rgb), .2);
+  background: transparent;
 }
 
 .reveal-item {

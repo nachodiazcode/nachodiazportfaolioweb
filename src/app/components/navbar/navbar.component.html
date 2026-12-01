@@ -1,8 +1,7 @@
-<!-- Barra de progreso de lectura -->
-<div class="scroll-progress" [style.width]="scrollProgress"></div>
-
 <nav class="dock-nav" data-nav [ngClass]="{'shrunk': isShrunk}">
   <div class="dock-container">
+    <!-- Progreso dentro de la píldora: no deja una línea suelta a la izquierda. -->
+    <div class="scroll-progress" [style.width]="scrollProgress"></div>
 
     <!-- Marca / Identidad -->
     <a [routerLink]="[]" fragment="inicio" class="dock-brand" (mouseenter)="playHover()" (click)="goTo('inicio')">

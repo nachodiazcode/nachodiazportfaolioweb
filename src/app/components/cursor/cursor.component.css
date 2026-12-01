@@ -13,7 +13,7 @@
   display: block;
   width: 56px;
   height: 26px;
-  margin: -8px 0 0 -28px;
+  margin: -40px 0 0 -28px;
   border-radius: 50%;
   background: radial-gradient(50% 50% at 50% 50%, rgba(var(--accent-mid-rgb), .30), transparent 70%);
   filter: blur(3px);
@@ -30,7 +30,7 @@
   display: block;
   width: 64px;
   height: 52px;
-  margin: -20px 0 0 -32px;
+  margin: -58px 0 0 -32px;
   overflow: visible;
   filter: drop-shadow(0 0 8px rgba(var(--accent-1-rgb), .5));
   transform-box: fill-box;

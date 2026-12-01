@@ -788,3 +788,142 @@ body.theme-sketch .hero-bio {
 body.theme-sketch .hero-actions {
   order: 6;
 }
+
+/* ============================================================
+   Lenguaje de sección. Sale de #frontend: ceja, título, bajada
+   y tarjeta translúcida con filete de color. El resto de la
+   página usa estas clases; el tamaño compacto lo pone cada sección.
+   ============================================================ */
+.section-head {
+  margin: 0 0 22px;
+  max-width: 40rem;
+}
+
+.section-kicker {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-1);
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.05;
+  color: var(--text-strong);
+}
+
+.section-lede {
+  max-width: 54ch;
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+.section-lede strong {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.lede-emoji {
+  margin-right: 0.35em;
+}
+
+.section-block {
+  position: relative;
+  z-index: 1;
+  padding: 64px var(--gutter);
+}
+
+.section-block--alt {
+  background: var(--bg-1);
+}
+
+.section-inner {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.section-inner--wide {
+  max-width: 1180px;
+}
+
+.subsection-title {
+  margin: 28px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--text-2);
+}
+
+/* Tarjeta quieta: mismo relleno y filete que las de #frontend. */
+.surface-card {
+  position: relative;
+  border-radius: 16px;
+  background: rgba(var(--ink-rgb), .035);
+  border: 1px solid rgba(var(--ink-rgb), .12);
+  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08);
+}
+
+.surface-card::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 0;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--tone, rgba(var(--ink-rgb), .32));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.surface-card--feature::before {
+  left: 16px;
+  right: 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--ink-rgb), .2);
+  background: transparent;
+}
+
+:where(a, button, .surface-card, .ft-tab, .social-icon):focus-visible {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card:hover,
+  .job-card:hover,
+  .edu-card:hover,
+  .pin-card:hover,
+  .stack-card:hover,
+  .bento-tile:hover,
+  .testimonial-card:hover,
+  .framework-card:hover {
+    transform: none;
+  }
+}

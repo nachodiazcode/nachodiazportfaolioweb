@@ -69,7 +69,7 @@
           <span *ngIf="profile.hero.lastName" class="line-mask"><span class="hero-line hero-line-2" [attr.data-text]="profile.hero.lastName">{{ profile.hero.lastName }}</span></span>
         </h1>
         <p appScrollReveal class="hero-subtitle">
-          {{ profile.hero.subtitleLead }} <span style="color: var(--text-8);">·</span>
+          <span class="lede-emoji" aria-hidden="true">✨</span>{{ profile.hero.subtitleLead }} <span style="color: var(--text-8);">·</span>
           <span class="flip-words"><span class="flip-track">
             <span *ngFor="let w of profile.hero.flipWords">{{ w }}</span>
           </span></span>
@@ -98,7 +98,7 @@
             <img [src]="profile.hero.photo" [alt]="profile.nav.brandName" class="hero-photo" fetchpriority="high" decoding="async" style="display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: center 15%;">
           </div>
         </div>
-        <div class="experience-floating-card">
+        <div class="experience-floating-card surface-card" style="--tone: var(--accent-1)">
           <div class="floating-title">{{ profile.hero.floatingTitle }}</div>
           <div class="floating-subtitle">{{ profile.hero.floatingSubtitle }}</div>
         </div>
@@ -120,11 +120,8 @@
 
       <div class="filosofia-watermark" aria-hidden="true">{{ profile.manifesto.watermark }}</div>
 
-      <header class="filosofia-head">
-        <div appScrollReveal class="filosofia-kicker">
-          <div class="filosofia-kicker-bar"></div>
-          <span class="filosofia-kicker-label">{{ profile.manifesto.eyebrow }}</span>
-        </div>
+      <header class="filosofia-head section-head">
+        <p appScrollReveal class="section-kicker">{{ profile.manifesto.eyebrow }}</p>
 
         <h2 appWordReveal class="filosofia-quote" [class.filosofia-quote--calm]="profile.manifesto.strengths">
           <span class="quote-line">{{ profile.manifesto.quoteLead }}</span>
@@ -132,23 +129,23 @@
         </h2>
 
         <p *ngIf="profile.manifesto.strengths" appScrollReveal class="filosofia-lede">
-          {{ profile.manifesto.narrative }}
+          <span class="lede-emoji" aria-hidden="true">🧭</span>{{ profile.manifesto.narrative }}
         </p>
       </header>
 
       <!-- Cuatro frameworks, en una fila, y tres principios cortos -->
       <div *ngIf="profile.manifesto.strengths as stack; else legacyLayout" class="filosofia-stack">
         <ul class="framework-row">
-          <li *ngFor="let item of stack.tools" class="framework-card" [style.--tone]="item.tone">
+          <li *ngFor="let item of stack.tools" class="framework-card surface-card" [style.--tone]="item.tone">
             <div class="framework-top">
             <span class="framework-icon" aria-hidden="true">
-              <app-brand-logo *ngIf="item.icon === 'angular'" slug="angular" [size]="30" label="Angular"></app-brand-logo>
-              <app-brand-logo *ngIf="item.icon === 'react'" slug="react" [size]="30" label="React"></app-brand-logo>
-              <svg *ngIf="item.icon === 'vue'" width="30" height="30" viewBox="0 0 48 48" fill="currentColor">
+              <app-brand-logo *ngIf="item.icon === 'angular'" slug="angular" [size]="22" label="Angular"></app-brand-logo>
+              <app-brand-logo *ngIf="item.icon === 'react'" slug="react" [size]="22" label="React"></app-brand-logo>
+              <svg *ngIf="item.icon === 'vue'" width="22" height="22" viewBox="0 0 48 48" fill="currentColor">
                 <path d="M8 8h9.2L24 30.5 30.8 8H40L24 42 8 8z" opacity=".45"></path>
                 <path d="M17.2 8h5.2L24 16.8 25.6 8h5.2L24 32.5 17.2 8z"></path>
               </svg>
-              <svg *ngIf="item.icon === 'native'" width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg *ngIf="item.icon === 'native'" width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="14" y="4" width="20" height="40" rx="4"></rect>
                 <path d="M20 12h8M20 18h8M20 24h5"></path>
                 <circle cx="24" cy="36" r="1.4" fill="currentColor" stroke="none"></circle>
@@ -161,15 +158,12 @@
           </li>
         </ul>
 
-        <div class="principios principios--airy">
-          <div *ngFor="let pr of profile.manifesto.principles; let i = index" class="principio">
-            <span class="principio-num" aria-hidden="true">{{ pad(i + 1) }}</span>
-            <div class="principio-body">
-              <h3 class="principio-title">{{ pr.title }}</h3>
-              <p class="principio-desc">{{ pr.desc }}</p>
-            </div>
-          </div>
-        </div>
+        <ul class="principios principios--airy">
+          <li *ngFor="let pr of profile.manifesto.principles; let i = index" class="principio surface-card">
+            <h3 class="principio-title"><span class="principio-num" aria-hidden="true">{{ pad(i + 1) }}</span> {{ pr.title }}</h3>
+            <p class="principio-desc">{{ pr.desc }}</p>
+          </li>
+        </ul>
       </div>
 
       <!-- Perfiles que siguen contando una cronología -->
@@ -210,18 +204,18 @@
   <app-frontend-guide *ngIf="profile.frontendGuide as guide" [guide]="guide"></app-frontend-guide>
 
   <!-- ============ SOBRE MÍ ============ -->
-  <section id="sobre-mi" style="position: relative; z-index: 1; padding: 72px var(--gutter); background: var(--bg-1); border-bottom: 1px solid rgba(var(--ink-rgb),.08); overflow: hidden;">
+  <section id="sobre-mi" class="section-block section-block--alt" style="border-bottom: 1px solid rgba(var(--ink-rgb),.08); overflow: hidden;">
 
     <!-- Fondo animado de partículas (continuidad) -->
     <app-hero-background [showGrid]="false"></app-hero-background>
 
-    <div style="max-width: 1180px; margin: 0 auto; position: relative; z-index: 1;">
+    <div class="section-inner section-inner--wide">
 
-      <!-- Header (mismo patrón que Educación/Experiencia) -->
-      <div appScrollReveal style="margin-bottom: 28px; max-width: 600px;">
-        <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: linear-gradient(120deg,var(--accent-1),var(--accent-mid)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 10px;">{{ profile.about.eyebrow }}</div>
-        <h2 style="font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; letter-spacing: -1.5px; margin: 0; line-height: 1; color: var(--text-strong);">{{ profile.about.title }}</h2>
-      </div>
+      <header appScrollReveal class="section-head">
+        <p class="section-kicker">{{ profile.about.eyebrow }}</p>
+        <h2 class="section-title">{{ profile.about.title }}</h2>
+        <p class="section-lede"><span class="lede-emoji" aria-hidden="true">👤</span><span [innerHTML]="profile.about.bioHtml"></span></p>
+      </header>
 
       <!-- Bento grid -->
       <div class="bento" appSpotlight>
@@ -237,29 +231,14 @@
           </div>
         </div>
 
-        <!-- Bio -->
-        <div appScrollReveal class="bento-tile bento-bio">
-          <p class="bento-bio-text" [innerHTML]="profile.about.bioHtml"></p>
-        </div>
-
         <!-- Stats -->
-        <div *ngFor="let st of profile.about.stats" appScrollReveal class="bento-tile bento-stat">
+        <div *ngFor="let st of profile.about.stats; let i = index" appScrollReveal class="bento-tile bento-stat surface-card" [style.--tone]="i === 0 ? 'var(--accent-1)' : 'var(--accent-2)'">
           <div class="stat-num"><span appCountUp [countTo]="st.value" [countSuffix]="st.suffix || ''">{{ st.value }}{{ st.suffix }}</span></div>
           <div class="stat-label">{{ st.label }}</div>
         </div>
 
-        <!-- Diseño + Código -->
-        <div appScrollReveal class="bento-tile bento-dual">
-          <div class="bento-dual-inner">
-            <span class="dual-word">{{ profile.about.dualLeft }}</span>
-            <span class="dual-plus">+</span>
-            <span class="dual-word dual-word-code">{{ profile.about.dualRight }}</span>
-          </div>
-          <div class="bento-dual-label">{{ profile.about.dualLabel }}</div>
-        </div>
-
         <!-- Ubicación -->
-        <div appScrollReveal class="bento-tile bento-loc">
+        <div appScrollReveal class="bento-tile bento-loc surface-card" style="--tone: var(--accent-2)">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#pinGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent-1)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           <div>
             <div class="bento-loc-city">{{ city }}</div>
@@ -271,7 +250,7 @@
         </div>
 
         <!-- Disponibilidad -->
-        <div appScrollReveal class="bento-tile bento-status">
+        <div appScrollReveal class="bento-tile bento-status surface-card" style="--tone: var(--accent-1)">
           <span class="badge-dot-live"></span>
           <div>
             <div class="bento-status-title">{{ profile.about.statusTitle }}</div>
@@ -279,26 +258,36 @@
           </div>
         </div>
 
+        <!-- Diseño + Código -->
+        <div appScrollReveal class="bento-tile bento-dual surface-card" style="--tone: var(--accent-mid)">
+          <div class="bento-dual-inner">
+            <span class="dual-word">{{ profile.about.dualLeft }}</span>
+            <span class="dual-plus">+</span>
+            <span class="dual-word dual-word-code">{{ profile.about.dualRight }}</span>
+          </div>
+          <div class="bento-dual-label">{{ profile.about.dualLabel }}</div>
+        </div>
+
       </div>
     </div>
   </section>
 
   <!-- ============ STACK TÉCNICO ============ -->
-  <section id="stack" style="position: relative; z-index: 1; padding: 72px var(--gutter); background: var(--bg-0); overflow: hidden;">
+  <section id="stack" class="section-block" style="background: var(--bg-0); overflow: hidden;">
 
     <!-- Fondo: pila isométrica de capas (concepto "stack") -->
     <app-stack-background></app-stack-background>
 
-    <div style="max-width: 1180px; margin: 0 auto; position: relative; z-index: 1;">
-      <div appScrollReveal style="margin-bottom: 32px; max-width: 600px;">
-        <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: linear-gradient(120deg,var(--accent-1),var(--accent-mid)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 10px;">{{ profile.stack.eyebrow }}</div>
-        <h2 style="font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; letter-spacing: -1.5px; margin: 0 0 14px; line-height: 1; color: var(--text-strong);">{{ profile.stack.title }}</h2>
-        <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--text-5);">{{ profile.stack.description }}</p>
-      </div>
+    <div class="section-inner section-inner--wide">
+      <header appScrollReveal class="section-head">
+        <p class="section-kicker">{{ profile.stack.eyebrow }}</p>
+        <h2 class="section-title">{{ profile.stack.title }}</h2>
+        <p class="section-lede"><span class="lede-emoji" aria-hidden="true">🧰</span>{{ profile.stack.description }}</p>
+      </header>
       <div class="stack-grid" appSpotlight>
         <div class="bento-spotlight" aria-hidden="true"></div>
-        <div *ngFor="let card of profile.stack.cards" appScrollReveal class="stack-card"
-             [style.--card-1]="card.tone[0]" [style.--card-2]="card.tone[1]">
+        <div *ngFor="let card of profile.stack.cards" appScrollReveal class="stack-card surface-card"
+             [style.--card-1]="card.tone[0]" [style.--card-2]="card.tone[1]" [style.--tone]="card.tone[0]">
           <div class="stack-card-header">
             <div class="stack-card-head">
               <span class="stack-ico">
@@ -321,7 +310,7 @@
             <app-brand-logo *ngFor="let l of card.logos" [slug]="l" [size]="40"></app-brand-logo>
           </div>
           <div class="stack-pills">
-            <span *ngFor="let it of card.items" class="stack-pill" [class.stack-pill--primary]="it.primary">{{ it.label }}</span>
+            <span *ngFor="let it of card.items" class="chip stack-pill" [class.stack-pill--primary]="it.primary">{{ it.label }}</span>
           </div>
         </div>
       </div>
@@ -350,7 +339,7 @@
   <app-testimonials></app-testimonials>
 
   <!-- ============ EVOLUCIÓN TECNOLÓGICA ============ -->
-  <section id="evolucion" style="position: relative; z-index: 1; padding: 72px var(--gutter); background: var(--bg-0); border-top: 1px solid rgba(var(--ink-rgb),.08);">
+  <section id="evolucion" class="section-block" style="background: var(--bg-0); border-top: 1px solid rgba(var(--ink-rgb),.08);">
     <app-framework-versions [frameworks]="profile.techEvolution.tracks"></app-framework-versions>
   </section>
 
@@ -358,30 +347,33 @@
   <app-experience-modal [job]="selectedJob" (closed)="closeModal()"></app-experience-modal>
 
   <!-- ============ FOOTER ============ -->
-  <footer id="contacto" class="site-footer" style="position: relative; z-index: 1; background: var(--bg-1); border-top: 1px solid rgba(var(--ink-rgb),.07);">
-    <div style="max-width: 1180px; margin: 0 auto;">
-      <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between; padding-bottom: 48px; border-bottom: 1px solid rgba(var(--ink-rgb),.1);">
-        <div>
-          <h2 style="font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; letter-spacing: -1.5px; margin: 0 0 10px; line-height: 1.05; color: var(--text-strong);">{{ profile.footer.headingLead }}<br><span class="gradient-text">{{ profile.footer.headingAccent }}</span></h2>
-          <p style="font-size: 16px; color: var(--text-6); margin: 0 0 20px; max-width: 440px;">{{ profile.footer.description }}</p>
-          <a [href]="'mailto:' + profile.contact.email" (mouseenter)="playHover()" (click)="playClick()" style="display: inline-flex; align-items: center; gap: 10px; color: var(--text-2); text-decoration: none; font-size: 18px; font-weight: 600; transition: color .2s;">
+  <footer id="contacto" class="site-footer">
+    <div class="section-inner section-inner--wide">
+      <div class="contact-top">
+        <div class="section-head">
+          <p class="section-kicker">Contacto</p>
+          <h2 class="section-title">{{ profile.footer.headingLead }}<br><span class="gradient-text">{{ profile.footer.headingAccent }}</span></h2>
+          <p class="section-lede"><span class="lede-emoji" aria-hidden="true">✉️</span>{{ profile.footer.description }}</p>
+        </div>
+        <div class="contact-actions">
+          <a class="surface-card contact-mail" style="--tone: var(--accent-1)" [href]="'mailto:' + profile.contact.email" (mouseenter)="playHover()" (click)="playClick()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             {{ profile.contact.email }}
           </a>
-        </div>
-        <div style="display: flex; gap: 12px;">
-          <a [href]="profile.contact.linkedin || '#'" target="_blank" rel="noopener" title="LinkedIn" (mouseenter)="playHover()" (click)="playClick()" class="social-icon">
+          <div class="contact-social">
+          <a [href]="profile.contact.linkedin || '#'" target="_blank" rel="noopener" title="LinkedIn" (mouseenter)="playHover()" (click)="playClick()" class="social-icon surface-card" style="--tone: var(--accent-1)">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
           </a>
-          <a [href]="profile.contact.github || '#'" target="_blank" rel="noopener" title="GitHub" (mouseenter)="playHover()" (click)="playClick()" class="social-icon">
+          <a [href]="profile.contact.github || '#'" target="_blank" rel="noopener" title="GitHub" (mouseenter)="playHover()" (click)="playClick()" class="social-icon surface-card" style="--tone: var(--accent-mid)">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path></svg>
           </a>
-          <a [href]="'mailto:' + profile.contact.email" title="Email" (mouseenter)="playHover()" (click)="playClick()" class="social-icon">
+          <a [href]="'mailto:' + profile.contact.email" title="Email" (mouseenter)="playHover()" (click)="playClick()" class="social-icon surface-card" style="--tone: var(--accent-2)">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
           </a>
+          </div>
         </div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; color: var(--text-7); font-size: 13px; font-weight: 500;">
+      <div class="contact-meta">
         <div>© {{ year }} {{ profile.nav.brandName }} · {{ profile.footer.note }}</div>
         <div>{{ profile.contact.location }} 🇨🇱</div>
       </div>

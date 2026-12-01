@@ -1,19 +1,18 @@
-<section id="experiencia" style="position: relative; z-index: 1; padding: 72px var(--gutter);">
-  <div style="max-width: 960px; margin: 0 auto;">
+<section id="experiencia" class="section-block">
+  <div class="section-inner">
     
-    <!-- Trayectoria Header -->
-    <div appScrollReveal style="margin-bottom: 32px; max-width: 600px;">
-      <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: linear-gradient(120deg,var(--accent-1),var(--accent-mid)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 12px;">{{ eyebrow }}</div>
-      <h2 style="font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; letter-spacing: -1.5px; margin: 0 0 14px; line-height: 1; color: var(--text-strong);">{{ title }}</h2>
-      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-5);">{{ description }}</p>
-    </div>
+    <header appScrollReveal class="section-head">
+      <p class="section-kicker">{{ eyebrow }}</p>
+      <h2 class="section-title">{{ title }}</h2>
+      <p class="section-lede"><span class="lede-emoji" aria-hidden="true">💼</span>{{ description }}</p>
+    </header>
 
     <!-- Timeline Wrapper -->
     <div style="position: relative;">
       <!-- Timeline Line -->
       <div class="job-timeline-line"></div>
 
-      <div style="display: flex; flex-direction: column; gap: 26px;">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
         <div *ngFor="let job of visibleJobs; let i = index" appScrollReveal class="job-row">
           <!-- Node / Letter logo -->
           <div class="job-node"
@@ -27,7 +26,7 @@
           </div>
 
           <!-- Job Card -->
-          <article (click)="onJobClick(job)" (mouseenter)="playHover()" class="job-card">
+          <article (click)="onJobClick(job)" (keydown.enter)="onJobClick(job)" (keydown.space)="$event.preventDefault(); onJobClick(job)" (mouseenter)="playHover()" class="job-card surface-card" style="--tone: var(--accent-1)" tabindex="0" role="button" [attr.aria-label]="'Ver el detalle de ' + job.title + ' en ' + job.company">
             <div class="job-num">{{ job.num }}</div>
 
             <div class="job-meta">
@@ -42,7 +41,7 @@
 
             <!-- Tech stack pills -->
             <div *ngIf="showTechStack" style="display: flex; flex-wrap: wrap; gap: 7px;">
-              <span *ngFor="let t of job.tech" class="tech-pill">{{ t }}</span>
+              <span *ngFor="let t of job.tech" class="chip tech-pill">{{ t }}</span>
             </div>
           </article>
         </div>

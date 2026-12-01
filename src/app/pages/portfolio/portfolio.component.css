@@ -3,14 +3,16 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(var(--ink-rgb), 0.03);
-  border: 1px solid rgba(var(--ink-rgb), 0.12);
-  padding: 8px 14px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 600;
+  background: transparent;
+  border: 1px solid rgba(var(--ink-rgb), 0.2);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
   color: var(--accent-1);
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .pulse-dot {
@@ -245,26 +247,9 @@
   z-index: 1;
 }
 
-.filosofia-kicker {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.filosofia-kicker-bar {
-  width: 44px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-}
-
-.filosofia-kicker-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
-  color: var(--text-5);
+.filosofia-head.section-head {
+  margin-bottom: 0;
+  max-width: 40rem;
 }
 
 .filosofia-quote {
@@ -306,9 +291,10 @@
   column-gap: 0.28em;
   row-gap: 0.04em;
   max-width: 12em;
-  font-size: clamp(32px, 4.2vw, 48px);
-  letter-spacing: -1.05px;
-  line-height: 1.08;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.05;
 }
 
 .filosofia-quote--calm .quote-line {
@@ -334,34 +320,16 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .framework-card {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
-  padding: 16px 14px 14px;
-  border-radius: 16px;
-  background: rgba(var(--ink-rgb), .035);
-  border: 1px solid color-mix(in srgb, var(--tone, var(--accent-1)) 42%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(var(--ink-rgb), .08),
-    0 10px 28px color-mix(in srgb, var(--tone, var(--accent-1)) 14%, transparent);
-}
-
-.framework-card::before {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  top: 0;
-  height: 2px;
-  border-radius: 0 0 2px 2px;
-  background: var(--tone, var(--accent-1));
+  padding: 12px 12px 11px;
 }
 
 .framework-top {
@@ -370,18 +338,17 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  min-height: 34px;
+  min-height: 22px;
 }
 
 .framework-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
   color: var(--tone, var(--accent-1));
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tone, var(--accent-1)) 50%, transparent));
 }
 
 .framework-icon svg {
@@ -410,18 +377,18 @@
 
 .framework-name {
   margin: 2px 0 0;
-  font-size: 16.5px;
-  font-weight: 700;
-  letter-spacing: -0.3px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
   line-height: 1.15;
   color: var(--text-strong);
 }
 
 .framework-note {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--text-4);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-3);
   text-wrap: pretty;
 }
 
@@ -537,63 +504,73 @@
   max-width: 48ch;
 }
 
-/* Principios en tres columnas, con aire entre el número y el texto */
+/* Tres tarjetas compactas, del mismo corte que las de oficios en #frontend. */
 .principios--airy {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 32px;
+  gap: 12px;
   margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: none;
 }
 
 .principios--airy .principio {
+  --tone: rgba(var(--ink-rgb), .32);
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 16px 8px 4px;
+  gap: 6px;
+  padding: 14px 14px 12px;
   border-bottom: none;
-  border-top: 1px solid rgba(var(--ink-rgb), .12);
+  overflow: visible;
 }
 
 .principios--airy .principio::before {
-  left: 0;
-  right: 0;
-  top: -1px;
+  content: '';
+  left: 12px;
+  right: 12px;
+  top: 0;
   bottom: auto;
   width: auto;
   height: 2px;
-  transform: scaleX(0);
-  transform-origin: left center;
+  transform: none;
+  transform-origin: center;
+  background: var(--tone, rgba(var(--ink-rgb), .32));
+  border-radius: 0 0 2px 2px;
+}
+
+.principios--airy .principio::after {
+  content: none;
 }
 
 .principios--airy .principio:hover {
-  padding-left: 8px;
-}
-
-.principios--airy .principio:hover::before {
-  transform: scaleX(1);
+  padding-left: 14px;
+  border-color: rgba(var(--ink-rgb), .22);
 }
 
 .principios--airy .principio-num {
-  font-size: clamp(28px, 2.6vw, 36px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   -webkit-text-stroke: 0;
-  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  background: none;
+  -webkit-text-fill-color: var(--accent-1);
+  color: var(--accent-1);
+  margin-right: 6px;
 }
 
 .principios--airy .principio-title {
-  font-size: 18px;
-  letter-spacing: -0.3px;
-  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  margin: 0;
 }
 
 .principios--airy .principio-desc {
-  font-size: 15.5px;
-  line-height: 1.7;
-  max-width: 34ch;
+  font-size: 13.5px;
+  line-height: 1.4;
+  max-width: none;
+  color: var(--text-3);
 }
 
 @media (max-width: 1180px) {
@@ -629,12 +606,9 @@
     letter-spacing: -0.04em;
   }
 
-  .principios--airy .principio {
-    padding: 12px 0 10px;
-  }
-
+  .principios--airy .principio,
   .principios--airy .principio:hover {
-    padding-left: 0;
+    padding: 14px 14px 12px;
   }
 }
 
@@ -701,7 +675,7 @@
 .hero-subtitle {
   font-size: clamp(15px, 1.7vw, 18px);
   font-weight: 600;
-  margin: 0 0 24px;
+  margin: 8px 0 24px;
   color: var(--text-4);
 }
 
@@ -796,13 +770,12 @@
   bottom: 24px;
   left: -18px;
   z-index: 2;
-  background: rgba(var(--bg-2-rgb), 0.82);
-  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  background: rgba(var(--bg-0-rgb), 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-radius: 16px;
-  padding: 14px 20px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.38);
+  border-radius: 14px;
+  padding: 10px 12px 9px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
   animation: floatCard 4s ease-in-out infinite;
 }
 
@@ -814,7 +787,7 @@
 }
 
 .floating-title {
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--on-accent);
   line-height: 1.1;
@@ -918,7 +891,7 @@
 }
 
 .stat-num {
-  font-size: clamp(36px, 4vw, 46px);
+  font-size: clamp(26px, 2.6vw, 32px);
   font-weight: 800;
   letter-spacing: -2.2px;
   line-height: 1;
@@ -943,10 +916,10 @@
   letter-spacing: 1.4px;
   text-transform: uppercase;
   color: var(--text-6);
-  margin-top: 16px;
+  margin-top: 8px;
   font-family: 'SF Mono', ui-monospace, Menlo, monospace;
   position: relative;
-  padding-top: 12px;
+  padding-top: 8px;
 }
 
 .stat-label::before {
@@ -971,11 +944,8 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  /* minmax y no una altura fija: al angostarse, la bio necesita más líneas de
-     las que caben en una fila y .bento-tile tiene overflow:hidden, así que
-     con alto fijo el texto se recortaba a media línea. */
-  grid-auto-rows: minmax(154px, auto);
-  gap: 20px;
+  grid-auto-rows: minmax(96px, auto);
+  gap: 12px;
   --mx: 50%;
   --my: 0px;
   --spot-o: 0;
@@ -1001,91 +971,24 @@
 
 .bento-tile {
   position: relative;
-  border-radius: 20px;
   overflow: hidden;
-  background:
-    radial-gradient(120% 100% at 0% 0%, rgba(var(--accent-1-rgb), .07), transparent 60%),
-    linear-gradient(180deg, rgba(var(--ink-rgb), .075), rgba(var(--ink-rgb), .03));
-  padding: 26px 28px;
-  transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s;
-}
-
-/* borde hairline de gradiente */
-.bento-tile::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(var(--accent-1-rgb), .52), rgba(var(--ink-rgb), .14) 45%, rgba(var(--accent-2-rgb), .52));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: .56;
-  transition: opacity .4s;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Brackets de esquina tipo HUD de videojuego */
-.bento-tile::after {
-  content: '';
-  position: absolute;
-  inset: 11px;
-  border-radius: 4px;
-  background:
-    linear-gradient(var(--accent-1), var(--accent-1)) top left / 16px 2px no-repeat,
-    linear-gradient(var(--accent-1), var(--accent-1)) top left / 2px 16px no-repeat,
-    linear-gradient(var(--accent-mid), var(--accent-mid)) top right / 16px 2px no-repeat,
-    linear-gradient(var(--accent-mid), var(--accent-mid)) top right / 2px 16px no-repeat,
-    linear-gradient(var(--accent-mid), var(--accent-mid)) bottom left / 16px 2px no-repeat,
-    linear-gradient(var(--accent-mid), var(--accent-mid)) bottom left / 2px 16px no-repeat,
-    linear-gradient(var(--accent-1), var(--accent-1)) bottom right / 16px 2px no-repeat,
-    linear-gradient(var(--accent-1), var(--accent-1)) bottom right / 2px 16px no-repeat;
-  opacity: 0;
-  transition: opacity .35s, inset .35s cubic-bezier(.16, 1, .3, 1);
-  pointer-events: none;
-  z-index: 3;
+  padding: 14px 14px 12px;
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1), border-color .3s;
 }
 
 .bento-tile:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, .5),
-    0 0 22px rgba(var(--accent-1-rgb), .28);
-}
-
-.bento-tile:hover::before {
-  opacity: 1;
-}
-
-/* la mira "engancha" al hover */
-.bento-tile:hover::after {
-  opacity: .95;
-  inset: 8px;
+  transform: translateY(-2px);
 }
 
 /* --- Foto: ancla grande (2x2) --- */
 .bento-photo {
   grid-column: span 2;
   grid-row: span 2;
+  min-height: 240px;
   padding: 0;
-}
-
-/* Borde aurora giratorio: la foto héroe respira en reposo */
-.bento-photo::before {
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--spin),
-    var(--accent-1), var(--accent-2), var(--accent-mid), var(--accent-1)
-  );
-  opacity: .55;
-  animation: spin-border 9s linear infinite;
-}
-
-.bento-photo:hover::before {
-  opacity: .9;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--ink-rgb), .12);
+  background: rgba(var(--ink-rgb), .035);
 }
 
 @keyframes spin-border {
@@ -1135,25 +1038,6 @@
 }
 
 /* --- Bio (2x1) --- */
-.bento-bio {
-  grid-column: span 2;
-  display: flex;
-  align-items: center;
-}
-
-.bento-bio-text {
-  margin: 0;
-  font-size: clamp(14.5px, 1.4vw, 16px);
-  line-height: 1.65;
-  color: var(--text-4);
-  text-wrap: pretty;
-}
-
-.bento-bio-text strong {
-  color: var(--text-strong);
-  font-weight: 700;
-}
-
 /* --- Stats (1x1) --- */
 .bento-stat {
   display: flex;
@@ -1163,18 +1047,18 @@
 
 /* --- Diseño + Código (2x1) --- */
 .bento-dual {
-  grid-column: span 2;
+  grid-column: span 4;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .bento-dual-inner {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(20px, 2.2vw, 26px);
   font-weight: 800;
   letter-spacing: -1px;
 }
@@ -1214,7 +1098,7 @@
 }
 
 .bento-loc-city {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: -.3px;
   color: var(--text-strong);
@@ -1289,13 +1173,7 @@
 
 /* Scanlines CRT sobre la foto (vibe videojuego) */
 .bento-scanlines {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .14) 0 1px, transparent 1px 3px);
-  mix-blend-mode: overlay;
-  opacity: .28;
+  display: none;
 }
 
 /* etiqueta HUD monoespaciada en la esquina de la foto */
@@ -1328,13 +1206,13 @@
 @media (max-width: 860px) {
   .bento {
     grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: minmax(140px, auto);
+    grid-auto-rows: minmax(96px, auto);
   }
   .bento-photo {
     grid-column: span 2;
-    grid-row: span 2;
+    grid-row: auto;
+    min-height: 220px;
   }
-  .bento-bio,
   .bento-dual {
     grid-column: span 2;
   }
@@ -1356,7 +1234,72 @@
 }
 
 .site-footer {
+  position: relative;
+  z-index: 1;
   padding: 64px var(--gutter) 32px;
+  background: var(--bg-1);
+  border-top: 1px solid rgba(var(--ink-rgb), .07);
+}
+
+.contact-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 40px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.contact-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.contact-mail:hover {
+  color: var(--text-strong);
+  border-color: rgba(var(--ink-rgb), .22);
+}
+
+.contact-social {
+  display: flex;
+  gap: 10px;
+}
+
+.contact-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(var(--ink-rgb), .1);
+  color: var(--text-7);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 720px) {
+  .contact-actions {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .contact-mail {
+    justify-content: center;
+  }
 }
 
 /* Bajo 1200px la píldora de navegación se ancla al borde inferior y tapaba
@@ -1464,8 +1407,8 @@
 .stack-grid {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
   --mx: 50%;
   --my: 0px;
   --spot-o: 0;
@@ -1474,70 +1417,14 @@
 .stack-card {
   --card-1: var(--accent-1);
   --card-2: var(--accent-mid);
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(130% 90% at 0% 0%, color-mix(in srgb, var(--card-1) 24%, transparent), transparent 58%),
-    radial-gradient(120% 80% at 100% 100%, color-mix(in srgb, var(--card-2) 18%, transparent), transparent 55%),
-    linear-gradient(180deg, rgba(var(--ink-rgb), .07), rgba(var(--ink-rgb), .025));
-  border-radius: 16px;
-  padding: 20px;
-  transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s;
-}
-
-/* Hairline de gradiente con el acento del card */
-.stack-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--card-1), rgba(var(--ink-rgb), .14) 48%, var(--card-2));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: .52;
-  transition: opacity .4s;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Brackets HUD que "enganchan" al hover (mismo lenguaje que el bento) */
-.stack-card::after {
-  content: '';
-  position: absolute;
-  inset: 12px;
-  border-radius: 4px;
-  background:
-    linear-gradient(var(--card-1), var(--card-1)) top left / 15px 2px no-repeat,
-    linear-gradient(var(--card-1), var(--card-1)) top left / 2px 15px no-repeat,
-    linear-gradient(var(--card-2), var(--card-2)) top right / 15px 2px no-repeat,
-    linear-gradient(var(--card-2), var(--card-2)) top right / 2px 15px no-repeat,
-    linear-gradient(var(--card-2), var(--card-2)) bottom left / 15px 2px no-repeat,
-    linear-gradient(var(--card-2), var(--card-2)) bottom left / 2px 15px no-repeat,
-    linear-gradient(var(--card-1), var(--card-1)) bottom right / 15px 2px no-repeat,
-    linear-gradient(var(--card-1), var(--card-1)) bottom right / 2px 15px no-repeat;
-  opacity: 0;
-  transition: opacity .35s, inset .35s cubic-bezier(.16, 1, .3, 1);
-  pointer-events: none;
-  z-index: 3;
+  --tone: var(--card-1);
+  padding: 14px 14px 12px;
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1), border-color .3s;
 }
 
 .stack-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, .5),
-    0 0 26px color-mix(in srgb, var(--card-1) 30%, transparent);
-}
-
-.stack-card:hover::before {
-  opacity: 1;
-}
-
-.stack-card:hover::after {
-  opacity: .9;
-  inset: 9px;
+  transform: translateY(-2px);
+  border-color: rgba(var(--ink-rgb), .22);
 }
 
 .stack-card-header {
@@ -1545,7 +1432,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 
 .stack-card-head {
@@ -1563,19 +1450,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  color: var(--on-accent);
-  background: linear-gradient(140deg, color-mix(in srgb, var(--card-1) 26%, transparent), color-mix(in srgb, var(--card-2) 20%, transparent));
-  border: 1px solid color-mix(in srgb, var(--card-1) 40%, transparent);
-  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .12);
+  width: 22px;
+  height: 22px;
+  color: var(--card-1);
   flex-shrink: 0;
-  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
-}
-
-.stack-card:hover .stack-ico {
-  transform: rotate(-6deg) scale(1.06);
 }
 
 /* Contador tipo dashboard */
@@ -1598,36 +1476,23 @@
 }
 
 .stack-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-4);
-  background: rgba(var(--ink-rgb), 0.04);
-  border: 1px solid rgba(var(--ink-rgb), 0.08);
-  transition: background .2s, color .2s, border-color .2s, transform .2s;
+  transition: border-color .2s, color .2s;
 }
 
 .stack-pill:hover {
   color: var(--text-strong);
-  background: color-mix(in srgb, var(--card-1) 14%, transparent);
-  border-color: color-mix(in srgb, var(--card-1) 45%, transparent);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--card-1) 55%, transparent);
 }
 
 .stack-pill--primary {
-  background: linear-gradient(120deg, color-mix(in srgb, var(--card-1) 20%, transparent), color-mix(in srgb, var(--card-2) 20%, transparent));
-  border-color: color-mix(in srgb, var(--card-1) 40%, transparent);
-  color: var(--on-accent);
+  border-color: color-mix(in srgb, var(--card-1) 70%, transparent);
+  color: var(--text-strong);
   font-weight: 700;
 }
 
 .stack-pill--primary:hover {
-  background: linear-gradient(120deg, color-mix(in srgb, var(--card-1) 32%, transparent), color-mix(in srgb, var(--card-2) 32%, transparent));
-  border-color: color-mix(in srgb, var(--card-1) 60%, transparent);
-  color: var(--on-accent);
+  border-color: var(--card-1);
+  color: var(--text-strong);
 }
 
 /* Enlace puente hacia el otro universo del portafolio */

@@ -1,11 +1,11 @@
 <div class="versions-container">
-  <div appScrollReveal class="header-section">
-    <div class="versions-eyebrow">Línea de tiempo</div>
-    <h3 class="versions-title">Evolución tecnológica</h3>
-    <p class="versions-subtitle">Elegí un framework y recorré su historia — versión a versión.</p>
-  </div>
+  <header appScrollReveal class="section-head">
+    <p class="section-kicker">Línea de tiempo</p>
+    <h2 class="section-title">Evolución tecnológica</h2>
+    <p class="section-lede"><span class="lede-emoji" aria-hidden="true">⏳</span>Elegí un framework y recorré su historia — versión a versión.</p>
+  </header>
 
-  <div appScrollReveal class="ft-panel" [style.--fw]="active.color">
+  <div appScrollReveal class="ft-panel surface-card" [style.--fw]="active.color" [style.--tone]="active.color">
 
     <!-- Selector de framework -->
     <div class="ft-tabs" role="tablist">
@@ -42,7 +42,7 @@
           <span *ngIf="last" class="ft-now">Ahora</span>
         </div>
         <span class="ft-dot"></span>
-        <div class="ft-node-body">
+        <div class="ft-node-body surface-card" [style.--tone]="active.color">
           <div class="ft-version">{{ v.version }}</div>
           <div class="ft-detail">{{ v.detail }}</div>
         </div>

@@ -50,35 +50,9 @@
   margin-inline: auto;
 }
 
-.frontend-kicker {
-  margin: 0 0 12px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.frontend-title {
-  margin: 0;
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 800;
-  letter-spacing: -1.2px;
-  line-height: 1.05;
-  color: var(--text-strong);
-}
-
 .frontend-lede {
   max-width: 36ch;
-  margin: 16px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--text-3);
-  text-wrap: pretty;
+  margin-top: 16px;
 }
 
 .pair {
@@ -90,27 +64,11 @@
 }
 
 .pair-card {
-  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   height: 100%;
   padding: 22px 20px 18px;
-  border-radius: 16px;
-  background: rgba(var(--ink-rgb), .035);
-  border: 1px solid rgba(var(--ink-rgb), .12);
-  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08);
-}
-
-.pair-card::before {
-  content: '';
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  top: 0;
-  height: 2px;
-  border-radius: 0 0 2px 2px;
-  background: var(--tone, var(--accent-1));
 }
 
 .pair-head {
@@ -149,17 +107,6 @@
   list-style: none;
 }
 
-.pair-pills li {
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  color: var(--text-2);
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(var(--ink-rgb), .2);
-  background: transparent;
-}
 
 .duties {
   margin-top: 32px;
@@ -183,27 +130,12 @@
 }
 
 .duty-card {
-  position: relative;
+  --tone: rgba(var(--ink-rgb), .32);
   display: flex;
   flex-direction: column;
   min-width: 0;
   height: 100%;
   padding: 18px 16px 16px;
-  border-radius: 16px;
-  background: rgba(var(--ink-rgb), .035);
-  border: 1px solid rgba(var(--ink-rgb), .12);
-  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .08);
-}
-
-.duty-card::before {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  top: 0;
-  height: 2px;
-  border-radius: 0 0 2px 2px;
-  background: rgba(var(--ink-rgb), .32);
 }
 
 .duty-title {

@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, AfterViewInit, HostListener, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AudioService } from '../../services/audio.service';
 import { ScrollService } from '../../services/scroll.service';
 import { ContactInfo } from '../../models/profile.model';
@@ -21,15 +21,12 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() contact: ContactInfo = CONTACT;
   @Input() cvHref = 'cv-ignacio-diaz.pdf';
   @Input() cvLabel = 'CV';
-  /** true = descarga un archivo; false = navega a una ruta interna. */
-  @Input() cvDownload = true;
   @Output() soundToggled = new EventEmitter<void>();
   @Output() menuOpened = new EventEmitter<void>();
 
   activeId = 'inicio';
   isShrunk = false;
   scrollProgress = '0%';
-  cvMenuOpen = false;
 
   private resizeObserver?: ResizeObserver;
   private lockUntil = 0;
@@ -38,16 +35,8 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     private audioService: AudioService,
     private elRef: ElementRef<HTMLElement>,
-    private scroller: ScrollService,
-    private router: Router
+    private scroller: ScrollService
   ) {}
-
-  get currentUniverse(): 'frontend' | 'uxui' | 'fullstack' {
-    const url = this.router.url.split('#')[0].split('?')[0];
-    if (url.startsWith('/uxui')) return 'uxui';
-    if (url.startsWith('/fullstack')) return 'fullstack';
-    return 'frontend';
-  }
 
   ngOnInit(): void {
     this.updateScroll();
@@ -75,22 +64,6 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
       this.rafPending = false;
       this.updateScroll();
     });
-  }
-
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(e: MouseEvent): void {
-    if (!this.cvMenuOpen) return;
-    const wrap = this.elRef.nativeElement.querySelector('.cv-menu-wrap');
-    if (wrap && !wrap.contains(e.target as Node)) {
-      this.cvMenuOpen = false;
-    }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (this.cvMenuOpen) {
-      this.cvMenuOpen = false;
-    }
   }
 
   private updateScroll(): void {
@@ -151,23 +124,10 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   /** Suena el clic, fija el tab destino y baja suavemente a la sección. */
   goTo(fragment: string): void {
     this.audioService.play('click');
-    this.cvMenuOpen = false;
     this.activeId = fragment;
     this.lockUntil = Date.now() + 750;
     requestAnimationFrame(() => this.updateIndicator());
     this.scroller.scrollToFragment(fragment);
-  }
-
-  toggleCvMenu(e: Event): void {
-    e.preventDefault();
-    e.stopPropagation();
-    this.audioService.play('click');
-    this.cvMenuOpen = !this.cvMenuOpen;
-  }
-
-  closeCvMenu(): void {
-    this.audioService.play('click');
-    this.cvMenuOpen = false;
   }
 
   onToggleSound(e: Event): void {
@@ -177,7 +137,6 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
 
   onOpenMenu(e: Event): void {
     e.preventDefault();
-    this.cvMenuOpen = false;
     this.menuOpened.emit();
   }
 }

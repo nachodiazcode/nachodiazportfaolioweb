@@ -1,11 +1,7 @@
 /* ===== Masonry estilo Pinterest ===== */
 .pin-grid {
-  column-count: 3;
+  column-count: 2;
   column-gap: 24px;
-}
-
-@media (max-width: 900px) {
-  .pin-grid { column-count: 2; }
 }
 
 @media (max-width: 600px) {

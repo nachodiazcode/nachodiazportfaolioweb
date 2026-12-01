@@ -19,6 +19,8 @@ export class MenuOverlayComponent implements OnChanges, OnDestroy {
   @Input() photo = 'ignacio.jpg';
   @Input() contact: ContactInfo = CONTACT;
   @Input() badge = 'Disponible para nuevos proyectos';
+  @Input() cvHref = 'cv-ignacio-diaz.pdf';
+  @Input() cvLabel = 'Descargar CV';
   @Output() closed = new EventEmitter<void>();
 
   /** `fragment` en vez de href: con <base href> un "#id" suelto se resuelve
@@ -26,7 +28,7 @@ export class MenuOverlayComponent implements OnChanges, OnDestroy {
   menuLinks = [
     { num: '01', label: 'Inicio', fragment: 'inicio' },
     { num: '02', label: 'Filosofía', fragment: 'filosofia' },
-    { num: '03', label: 'Sobre mí', fragment: 'sobre-mi' },
+    { num: '03', label: 'Perfil', fragment: 'sobre-mi' },
     { num: '04', label: 'Stack', fragment: 'stack' },
     { num: '05', label: 'Proyectos', fragment: 'proyectos' },
     { num: '06', label: 'Experiencia', fragment: 'experiencia' },

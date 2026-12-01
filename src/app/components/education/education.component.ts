@@ -43,7 +43,7 @@ export class EducationComponent {
       duration: '4 años',
       location: 'Santiago, Chile',
       distinction: 'Aprobado con Distinción',
-      description: 'Mi formación técnica fue donde todo tomó forma — 4 años aprendiendo desarrollo de software, programación web, bases de datos, testing y metodologías ágiles. La práctica profesional la realicé en Walmart Chile (2019), mi primer contacto real con Angular en un entorno empresarial. Fue ahí donde confirmé que esto era lo mío.',
+      description: 'Cuatro años de formación en desarrollo de software, programación web, bases de datos, pruebas y metodologías ágiles. Práctica profesional en Walmart Chile (2019), con experiencia en Angular en un entorno empresarial.',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'Java', 'SQL', 'Angular'],
       diplomaUrl: 'diploma-tecnico.jpg',
       logoUrl: 'ipss.png'
@@ -55,7 +55,7 @@ export class EducationComponent {
       dates: 'mar. 2011 – mar. 2015',
       duration: '4 años',
       location: 'Santiago, Chile',
-      description: 'Estudié Diseño Digital Web y obtuve el título de Técnico en Diseño y Desarrollo Web. Acá nació mi lado visual: composición, tipografía y maquetación, la base de diseño que hoy aplico en cada interfaz que construyo.',
+      description: 'Formación en diseño digital web, con foco en composición, tipografía y maquetación de interfaces.',
       tech: ['HTML', 'CSS', 'Diseño Web', 'Photoshop', 'Illustrator'],
       logoUrl: 'udla.png'
     }

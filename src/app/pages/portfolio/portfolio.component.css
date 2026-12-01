@@ -305,7 +305,7 @@
 .filosofia-stack {
   display: flex;
   flex-direction: column;
-  gap: clamp(48px, 6vw, 72px);
+  gap: 32px;
   margin-top: clamp(28px, 3.2vw, 40px);
 }
 
@@ -530,8 +530,8 @@
 .principios--airy .principio {
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  padding: 28px 8px 4px;
+  gap: 8px;
+  padding: 16px 8px 4px;
   border-bottom: none;
   border-top: 1px solid rgba(var(--ink-rgb), .12);
 }
@@ -556,7 +556,7 @@
 }
 
 .principios--airy .principio-num {
-  font-size: clamp(36px, 3.6vw, 48px);
+  font-size: clamp(28px, 2.6vw, 36px);
   -webkit-text-stroke: 0;
   background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
   -webkit-background-clip: text;
@@ -603,7 +603,7 @@
   }
 
   .principios--airy .principio {
-    padding: 26px 0 18px;
+    padding: 12px 0 10px;
   }
 
   .principios--airy .principio:hover {
@@ -614,7 +614,7 @@
 @media (max-width: 760px) {
   .filosofia-stack {
     margin-top: 28px;
-    gap: 40px;
+    gap: 20px;
   }
 }
 
@@ -647,7 +647,7 @@
 
   .filosofia-stack {
     margin-top: 22px;
-    gap: 36px;
+    gap: 16px;
   }
 }
 

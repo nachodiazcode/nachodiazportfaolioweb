@@ -1,7 +1,7 @@
 import { Job } from '../models/job.model';
 
 export const JOBS: Job[] = [
-  { title: "Desarrollador Front-end Senior", company: "BrainTech Consulting", dates: "feb. 2025 – nov. 2026", duration: "1 año 10 meses", isDesign: false,
+  { title: "Desarrollador Front-end Senior", company: "BrainTech Consulting", dates: "feb. 2025 – nov. 2025", duration: "10 meses", isDesign: false, logoUrl: "braintech.svg",
     description: "Liderazgo del frontend de una plataforma de gestión de flotas con Next.js 15, React y TypeScript. Implementación de módulos de vehículos, planificación operativa, solicitudes de servicio y paneles interactivos de indicadores.",
     tech: ["Next.js 15", "React", "TypeScript", "APIs REST"] },
   { title: "Desarrollador Front-end", company: "Ideatech", dates: "dic. 2025 – feb. 2026", duration: "3 meses", isDesign: false,

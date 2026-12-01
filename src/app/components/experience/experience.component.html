@@ -39,9 +39,19 @@
 
             <p class="job-desc">{{ job.description }}</p>
 
-            <!-- Tech stack pills -->
-            <div *ngIf="showTechStack" style="display: flex; flex-wrap: wrap; gap: 7px;">
-              <span *ngFor="let t of job.tech" class="chip tech-pill">{{ t }}</span>
+            <div class="job-foot">
+              <!-- Tech stack pills -->
+              <div *ngIf="showTechStack" class="job-tech">
+                <span *ngFor="let t of job.tech" class="chip tech-pill">{{ t }}</span>
+              </div>
+
+              <!-- La tarjeta abre el detalle, pero nada lo anunciaba y la
+                   descripción se cortaba en "…". El lector de pantalla ya
+                   recibe la acción por el aria-label del article. -->
+              <span class="job-more" aria-hidden="true">
+                Ver detalle
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
             </div>
           </article>
         </div>

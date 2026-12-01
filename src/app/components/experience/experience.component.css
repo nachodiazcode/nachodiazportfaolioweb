@@ -113,6 +113,48 @@
   border-color: rgba(var(--ink-rgb), .28);
 }
 
+/* Píldoras a la izquierda y "Ver detalle" a la derecha; si no caben juntas,
+   el aviso baja a su propia línea y sigue alineado a la derecha. */
+.job-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+}
+
+.job-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.job-more {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-4);
+  white-space: nowrap;
+  transition: color .25s;
+}
+
+.job-more svg {
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.job-card:hover .job-more,
+.job-card:focus-visible .job-more {
+  color: var(--text-strong);
+}
+
+.job-card:hover .job-more svg,
+.job-card:focus-visible .job-more svg {
+  transform: translateX(3px);
+}
+
 .job-card:focus-visible {
   outline: 2px solid var(--accent-1);
   outline-offset: 3px;
@@ -124,12 +166,27 @@
      tres líneas: se apila encima y la tarjeta recupera el ancho completo. */
   .job-row {
     flex-direction: column;
-    gap: 14px;
+    gap: 0;
+    /* Deja sitio a la mitad del logo que sobresale de la tarjeta. */
+    padding-top: 22px;
   }
 
+  /* Sin la línea del timeline, el logo suelto entre dos tarjetas no dejaba
+     claro a cuál pertenecía. Ahora va montado sobre el borde superior de su
+     tarjeta; el anillo del color de fondo recorta el filete detrás. */
   .job-node {
-    width: 52px;
-    height: 52px;
+    position: absolute;
+    top: 0;
+    left: 18px;
+    /* Por encima del filete de .surface-card::before (z-index 2). */
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* El filete arranca después del logo en vez de pasar por detrás. */
+  .job-card::before {
+    left: 74px;
   }
 
   /* La línea del timeline se alineaba al centro del nodo de 64px. */
@@ -137,12 +194,16 @@
     display: none;
   }
 
+  /* El padding superior cubre la mitad del logo que entra en la tarjeta. */
   .job-card {
-    padding: 20px 18px;
+    padding: 34px 18px 20px;
   }
 
+  /* A 38px el número quedaba detrás de la píldora de fechas. Se achica y sube
+     a la franja del logo, que no comparte con nada. */
   .job-num {
-    font-size: 38px;
+    font-size: 24px;
+    top: 8px;
     right: 16px;
   }
 

@@ -140,6 +140,12 @@ html {
   background: var(--bg-0);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* Deja aire para el navbar flotante al navegar por anclas (#educacion, #stack, etc.) */
 section[id],
 header[id],

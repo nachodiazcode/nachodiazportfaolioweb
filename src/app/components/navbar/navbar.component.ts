@@ -28,6 +28,19 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   isShrunk = false;
   scrollProgress = '0%';
 
+  /** Mismo orden que las secciones en la página. El scroll-spy recorre esta lista. */
+  readonly links = [
+    { label: 'Inicio', fragment: 'inicio' },
+    { label: 'Filosofía', fragment: 'filosofia' },
+    { label: 'Frontend', fragment: 'frontend' },
+    { label: 'Perfil', fragment: 'sobre-mi' },
+    { label: 'Stack', fragment: 'stack' },
+    { label: 'Proyectos', fragment: 'proyectos' },
+    { label: 'Experiencia', fragment: 'experiencia' },
+    { label: 'Educación', fragment: 'educacion' },
+    { label: 'Contacto', fragment: 'contacto' }
+  ];
+
   private resizeObserver?: ResizeObserver;
   private lockUntil = 0;
   private rafPending = false;
@@ -80,7 +93,7 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    const ids = ['inicio', 'filosofia', 'sobre-mi', 'stack', 'proyectos', 'experiencia', 'educacion', 'contacto'];
+    const ids = this.links.map(link => link.fragment);
     let active = ids[0];
 
     // Si llegó al final del documento, activa siempre "contacto" aunque el footer sea más corto que el viewport

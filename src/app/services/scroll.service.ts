@@ -30,13 +30,20 @@ export class ScrollService {
   scrollToFragment(fragment: string): void {
     const target = document.getElementById(fragment);
     if (!target) return;
+    const behavior = this.scrollBehavior();
     if (CENTERED_SECTIONS.has(fragment)) {
       const top = target.getBoundingClientRect().top + window.scrollY - this.anchorOffset(fragment);
-      window.scrollTo({ top, behavior: 'smooth' });
+      window.scrollTo({ top, behavior });
       return;
     }
     // El `scroll-margin-top` de styles.css deja aire para el navbar flotante.
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.scrollIntoView({ behavior, block: 'start' });
+  }
+
+  /** Quien pide menos movimiento no recibe un desplazamiento animado. */
+  private scrollBehavior(): ScrollBehavior {
+    if (typeof matchMedia !== 'function') return 'smooth';
+    return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   }
 
   /**

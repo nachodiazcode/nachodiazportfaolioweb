@@ -1,0 +1,479 @@
+:host {
+  display: block;
+}
+
+/* El padding interno ya separa el titular del dock. */
+#frontend {
+  scroll-margin-top: 28px;
+}
+
+.frontend {
+  position: relative;
+  z-index: 1;
+  padding: clamp(112px, 12vh, 148px) var(--gutter) clamp(104px, 12vh, 144px);
+  background: var(--bg-0);
+  border-top: 1px solid rgba(var(--ink-rgb), .08);
+  overflow: hidden;
+}
+
+.frontend-glow {
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.frontend-glow-a {
+  top: -180px;
+  right: -160px;
+  background: radial-gradient(circle, rgba(var(--accent-1-rgb), .16), transparent 66%);
+}
+
+.frontend-glow-b {
+  bottom: 8%;
+  left: -220px;
+  background: radial-gradient(circle, rgba(var(--accent-2-rgb), .14), transparent 68%);
+}
+
+.frontend-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.frontend-kicker,
+.duel-kicker,
+.pole-realm,
+.cell-tool {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.frontend-kicker {
+  margin-bottom: 12px;
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.frontend-title {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  color: var(--text-strong);
+}
+
+.frontend-lede,
+.duel-intro {
+  max-width: 62ch;
+  margin: 22px 0 0;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.75;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+.frontend-lede + .frontend-lede {
+  margin-top: 16px;
+}
+
+.duel {
+  margin-top: clamp(64px, 8vw, 104px);
+}
+
+.duel-kicker {
+  color: var(--text-5);
+}
+
+.duel-intro {
+  margin-top: 16px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.mast,
+.duel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+}
+
+.mast {
+  margin-bottom: 28px;
+}
+
+.pole {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.pole-end {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.pole-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(var(--ink-rgb), .04);
+  border: 1px solid rgba(var(--ink-rgb), .1);
+  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .12);
+}
+
+.pole-realm {
+  margin-bottom: 6px;
+  color: var(--accent-soft);
+}
+
+.pole-name {
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--text-strong);
+}
+
+.pole-line {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  color: var(--text-4);
+}
+
+.duel-rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+
+/* Columna que une las pastillas VS. Se apaga al apilar las filas. */
+.duel-rows::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  bottom: 28px;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(var(--accent-1), var(--accent-2));
+  opacity: .55;
+  pointer-events: none;
+}
+
+.duel-row {
+  align-items: stretch;
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+  padding: 28px 30px 26px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), .07), rgba(var(--ink-rgb), .03));
+  border: 1px solid rgba(var(--ink-rgb), .12);
+  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .14);
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+
+.cell::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+}
+
+.cell-left::before {
+  background: linear-gradient(90deg, var(--accent-1), transparent);
+}
+
+.cell-right::before {
+  background: linear-gradient(90deg, transparent, var(--accent-2));
+}
+
+.cell:hover {
+  border-color: rgba(var(--accent-1-rgb), .4);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--ink-rgb), .18),
+    0 18px 40px rgba(0, 0, 0, .22);
+}
+
+.cell-tool {
+  display: none;
+  margin-bottom: 10px;
+  color: var(--accent-soft);
+}
+
+.cell-title {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+  color: var(--text-strong);
+}
+
+.cell-text {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+.vs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vs-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--bg-0), var(--bg-0)) padding-box,
+    linear-gradient(135deg, var(--accent-1), var(--accent-2)) border-box;
+  border: 1.5px solid transparent;
+  color: var(--text-strong);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+}
+
+.mast-vs .vs-mark {
+  width: 64px;
+  height: 64px;
+  font-size: 13px;
+}
+
+.mobile-band {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: 32px 34px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), .06), rgba(var(--ink-rgb), .025));
+  border: 1px solid rgba(var(--ink-rgb), .12);
+  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), .14);
+}
+
+.mobile-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: var(--accent-soft);
+  background: rgba(var(--accent-1-rgb), .1);
+  border: 1px solid rgba(var(--accent-1-rgb), .28);
+}
+
+.mobile-copy {
+  min-width: 0;
+}
+
+.mobile-name,
+.companion-name {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+  color: var(--text-strong);
+}
+
+.mobile-copy .cell-text {
+  max-width: 62ch;
+}
+
+.companions {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.companion-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.companion {
+  min-width: 0;
+  padding: 8px 4px 4px;
+  border-top: 1px solid rgba(var(--ink-rgb), .12);
+}
+
+.companion-name {
+  margin-top: 18px;
+  font-size: 22px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Entrada al hacer scroll. El padre no alcanza a estilar lo de este componente. */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity .8s cubic-bezier(.16, 1, .3, 1),
+    transform .8s cubic-bezier(.16, 1, .3, 1);
+}
+
+.reveal-item.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1180px) {
+  .frontend {
+    /* En este ancho el dock vive abajo. */
+    padding-top: clamp(76px, 9vh, 108px);
+    padding-bottom: 168px;
+  }
+}
+
+/* Tablet vertical y móvil: cada lado de la fila queda en su propio bloque. */
+@media (max-width: 900px) {
+  .mast,
+  .duel-row {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+  .mast {
+    row-gap: 18px;
+    margin-bottom: 8px;
+  }
+
+  .pole-end {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .duel-rows {
+    gap: 32px;
+  }
+
+  .duel-rows::before {
+    display: none;
+  }
+
+  .cell-tool {
+    display: block;
+  }
+
+  .mast-vs,
+  .duel-row .vs {
+    padding: 2px 0 4px;
+  }
+
+  .companion-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .frontend {
+    padding-top: 56px;
+    padding-bottom: 148px;
+  }
+
+  .frontend-lede,
+  .duel-intro {
+    margin-top: 16px;
+    font-size: 16.5px;
+  }
+
+  .duel {
+    margin-top: 44px;
+  }
+
+  .duel-intro {
+    margin-bottom: 28px;
+  }
+
+  .pole-mark {
+    padding: 8px;
+  }
+
+  .pole-name {
+    font-size: 32px;
+  }
+
+  .cell {
+    padding: 22px 20px 20px;
+  }
+
+  .cell-text {
+    font-size: 15.5px;
+  }
+
+  .mobile-band {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 20px 22px;
+  }
+
+  .mobile-name {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item,
+  .reveal-item.revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cell {
+    transition: none;
+  }
+}

@@ -60,7 +60,7 @@
   justify-content: center;
 }
 
-/* El overlay ocupa la ventana entera: si los 8 enlaces más el panel de
+/* El overlay ocupa la ventana entera: si los 9 enlaces más el panel de
    contacto no caben (móvil apaisado, pantallas bajas), debe poder scrollear
    en vez de recortar los últimos ítems. En X se recorta: los glows de fondo
    miden 640px y si no, generan scroll horizontal. */

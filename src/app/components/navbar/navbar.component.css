@@ -285,6 +285,14 @@
   display: none;
 }
 
+/* Con el enlace de Frontend, los iconos sociales ceden el sitio en portátiles
+   estrechos. Siguen en el pie y en el menú. */
+@media (max-width: 1320px) {
+  .social-dock {
+    display: none;
+  }
+}
+
 @media (max-width: 1180px) {
   .desktop-only {
     display: none !important;

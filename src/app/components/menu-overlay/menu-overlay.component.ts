@@ -28,12 +28,13 @@ export class MenuOverlayComponent implements OnChanges, OnDestroy {
   menuLinks = [
     { num: '01', label: 'Inicio', fragment: 'inicio' },
     { num: '02', label: 'Filosofía', fragment: 'filosofia' },
-    { num: '03', label: 'Perfil', fragment: 'sobre-mi' },
-    { num: '04', label: 'Stack', fragment: 'stack' },
-    { num: '05', label: 'Proyectos', fragment: 'proyectos' },
-    { num: '06', label: 'Experiencia', fragment: 'experiencia' },
-    { num: '07', label: 'Educación', fragment: 'educacion' },
-    { num: '08', label: 'Contacto', fragment: 'contacto' }
+    { num: '03', label: 'Frontend', fragment: 'frontend' },
+    { num: '04', label: 'Perfil', fragment: 'sobre-mi' },
+    { num: '05', label: 'Stack', fragment: 'stack' },
+    { num: '06', label: 'Proyectos', fragment: 'proyectos' },
+    { num: '07', label: 'Experiencia', fragment: 'experiencia' },
+    { num: '08', label: 'Educación', fragment: 'educacion' },
+    { num: '09', label: 'Contacto', fragment: 'contacto' }
   ];
 
   constructor(private audioService: AudioService, private scroller: ScrollService) {}

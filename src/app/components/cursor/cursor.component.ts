@@ -18,6 +18,7 @@ export class CursorComponent implements OnInit, OnDestroy {
   private ry = -100;
   private rafId = 0;
   private enabled = false;
+  private seen = false;
 
   constructor(private zone: NgZone) {}
 
@@ -55,7 +56,10 @@ export class CursorComponent implements OnInit, OnDestroy {
     this.mx = e.clientX;
     this.my = e.clientY;
     this.dot.nativeElement.style.transform = `translate3d(${this.mx}px, ${this.my}px, 0)`;
-    this.setHidden(false);
+    if (!this.seen) {
+      this.seen = true;
+      this.setHidden(false);
+    }
   };
 
   private onOver = (e: MouseEvent): void => {
@@ -76,7 +80,9 @@ export class CursorComponent implements OnInit, OnDestroy {
   };
 
   private onLeave = (): void => this.setHidden(true);
-  private onEnter = (): void => this.setHidden(false);
+  private onEnter = (): void => {
+    if (this.seen) this.setHidden(false);
+  };
 
   private setHidden(hidden: boolean): void {
     this.dot.nativeElement.classList.toggle('is-hidden', hidden);

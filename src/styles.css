@@ -157,9 +157,15 @@ footer[id] {
   scroll-margin-top: 40px;
 }
 
-/* Filosofía: el padding interno ya separa el titular del dock superior */
+/* Filosofía ocupa la ventana menos el dock: el ancla deja el bloque justo debajo. */
 #filosofia {
-  scroll-margin-top: 28px;
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 1180px) {
+  #filosofia {
+    scroll-margin-top: 24px;
+  }
 }
 
 /* Word reveal (directiva appWordReveal — spans creados dinámicamente) */

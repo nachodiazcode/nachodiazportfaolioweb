@@ -128,81 +128,9 @@ export const FRONTEND_PROFILE: Profile = {
   frontendGuide: {
     eyebrow: 'La interfaz',
     title: '¿Qué es frontend?',
-    paragraphs: [
-      'Lo que una persona ve y usa: pantallas, estado y la conexión con los servicios.'
-    ],
-    duelKicker: 'Misma capa, dos puntos de partida',
-    duelIntro: '',
-    left: {
-      name: 'Angular',
-      logo: 'angular',
-      realm: 'Web',
-      line: 'Framework · TypeScript'
-    },
-    right: {
-      name: 'React',
-      logo: 'react',
-      realm: 'Web',
-      line: 'Biblioteca · JavaScript'
-    },
-    rows: [
-      {
-        left: {
-          title: 'Framework',
-          text: 'Todo en el proyecto.'
-        },
-        right: {
-          title: 'Biblioteca',
-          text: 'Solo la interfaz.'
-        }
-      },
-      {
-        left: {
-          title: 'TypeScript',
-          text: 'Lenguaje de serie.'
-        },
-        right: {
-          title: 'JavaScript',
-          text: 'Lenguaje de partida.'
-        }
-      },
-      {
-        left: {
-          title: 'Plantillas',
-          text: 'HTML aparte.'
-        },
-        right: {
-          title: 'JSX',
-          text: 'Marcado y lógica.'
-        }
-      },
-      {
-        left: {
-          title: 'Signals',
-          text: 'La vista lee el estado.'
-        },
-        right: {
-          title: 'Hooks',
-          text: 'El estado baja a la vista.'
-        }
-      }
-    ],
-    mobile: {
-      realm: 'Móvil',
-      name: 'React Native',
-      text: 'Vistas nativas, no HTML.'
-    },
-    companionsLabel: 'También en la web',
-    companions: [
-      {
-        name: 'Vue 3',
-        text: 'Plantilla y reactividad.'
-      },
-      {
-        name: 'Next.js',
-        text: 'React, rutas y servidor.'
-      }
-    ]
+    sentence: '👀 Lo que una persona ve y usa: pantallas, estado y la conexión con los servicios.',
+    left: { name: 'Angular', emoji: '🧱', tags: ['Framework', 'TypeScript', 'Signals'] },
+    right: { name: 'React', emoji: '🧩', tags: ['Biblioteca', 'JavaScript', 'Hooks'] }
   },
 
   footer: {

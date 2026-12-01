@@ -4,89 +4,20 @@
 
   <div class="frontend-inner">
     <header appScrollReveal class="frontend-head">
-      <div class="frontend-titleblock">
-        <p class="frontend-kicker">{{ guide.eyebrow }}</p>
-        <h2 id="frontend-title" class="frontend-title">{{ guide.title }}</h2>
-      </div>
-      <div class="frontend-copy">
-        <p *ngFor="let paragraph of guide.paragraphs" class="frontend-lede">{{ paragraph }}</p>
-      </div>
+      <p class="frontend-kicker">{{ guide.eyebrow }}</p>
+      <h2 id="frontend-title" class="frontend-title">{{ guide.title }}</h2>
+      <p class="frontend-lede">{{ guide.sentence }}</p>
     </header>
 
-    <div appScrollReveal class="duel">
-      <p class="duel-kicker">{{ guide.duelKicker }}</p>
-
-      <div class="mast">
-        <div class="pole">
-          <span class="pole-mark" aria-hidden="true">
-            <app-brand-logo [slug]="guide.left.logo" [size]="40" [label]="guide.left.name"></app-brand-logo>
-          </span>
-          <div class="pole-copy">
-            <p class="pole-realm">{{ guide.left.realm }}</p>
-            <p class="pole-name">{{ guide.left.name }}</p>
-            <p class="pole-line">{{ guide.left.line }}</p>
-          </div>
-        </div>
-
-        <div class="vs mast-vs">
-          <span class="vs-mark" aria-hidden="true">VS</span>
-          <span class="sr-only">frente a</span>
-        </div>
-
-        <div class="pole pole-end">
-          <span class="pole-mark" aria-hidden="true">
-            <app-brand-logo [slug]="guide.right.logo" [size]="40" [label]="guide.right.name"></app-brand-logo>
-          </span>
-          <div class="pole-copy">
-            <p class="pole-realm">{{ guide.right.realm }}</p>
-            <p class="pole-name">{{ guide.right.name }}</p>
-            <p class="pole-line">{{ guide.right.line }}</p>
-          </div>
-        </div>
-      </div>
-
-      <ol class="duel-rows">
-        <li *ngFor="let row of guide.rows" class="duel-row">
-          <div class="cell cell-left">
-            <p class="cell-tool">{{ guide.left.name }}</p>
-            <p class="cell-title">{{ row.left.title }}</p>
-            <p class="cell-text">{{ row.left.text }}</p>
-          </div>
-          <div class="vs">
-            <span class="vs-mark" aria-hidden="true">VS</span>
-            <span class="sr-only">frente a</span>
-          </div>
-          <div class="cell cell-right">
-            <p class="cell-tool">{{ guide.right.name }}</p>
-            <p class="cell-title">{{ row.right.title }}</p>
-            <p class="cell-text">{{ row.right.text }}</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <article appScrollReveal class="mobile-band">
-      <span class="mobile-icon" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="7" y="2.5" width="10" height="19" rx="2.2"></rect>
-          <line x1="11" y1="18.5" x2="13" y2="18.5"></line>
-        </svg>
-      </span>
-      <div class="mobile-copy">
-        <p class="pole-realm">{{ guide.mobile.realm }}</p>
-        <h3 class="mobile-name">{{ guide.mobile.name }}</h3>
-        <p class="cell-text">{{ guide.mobile.text }}</p>
-      </div>
-    </article>
-
-    <div appScrollReveal class="companions">
-      <p class="duel-kicker">{{ guide.companionsLabel }}</p>
-      <ul class="companion-list">
-        <li *ngFor="let item of guide.companions" class="companion">
-          <h3 class="companion-name">{{ item.name }}</h3>
-          <p class="cell-text">{{ item.text }}</p>
-        </li>
-      </ul>
+    <div appScrollReveal class="pair">
+      <article class="pair-card">
+        <h3 class="pair-name">{{ guide.left.name }}</h3>
+        <p class="pair-tags"><span class="pair-emoji" aria-hidden="true">{{ guide.left.emoji }}</span> {{ guide.left.tags.join(' · ') }}</p>
+      </article>
+      <article class="pair-card">
+        <h3 class="pair-name">{{ guide.right.name }}</h3>
+        <p class="pair-tags"><span class="pair-emoji" aria-hidden="true">{{ guide.right.emoji }}</span> {{ guide.right.tags.join(' · ') }}</p>
+      </article>
     </div>
   </div>
 </section>

@@ -190,6 +190,25 @@
   overflow: hidden;
 }
 
+/* El bloque cabe en la ventana: se centra y el aire de arriba y abajo es el mismo.
+   80px es el alto que ocupa el dock fijo. */
+.filosofia.filosofia--stack {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100svh - 80px);
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.filosofia.filosofia--stack .filosofia-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
 .filosofia-inner {
   width: 100%;
   max-width: 1180px;
@@ -582,6 +601,14 @@
     /* En este ancho el dock vive abajo: menos aire arriba y margen para cerrar la sección. */
     padding-top: clamp(76px, 9vh, 108px);
     padding-bottom: 168px;
+  }
+
+  /* Sin altura forzada. El relleno del contenido es parejo; abajo se suma el dock. */
+  .filosofia.filosofia--stack {
+    display: block;
+    min-height: 0;
+    padding-top: 56px;
+    padding-bottom: calc(56px + 112px);
   }
 }
 

@@ -45,34 +45,24 @@ export interface TechTrack {
   versions: TechVersion[];
 }
 
-/** Un lado de una fila del duelo (Angular o React). */
-export interface FrontendDuelSide {
-  title: string;
-  text: string;
-}
-
-/** Nota corta: React Native, Vue 3 o Next.js. */
-export interface FrontendNote {
+/** Una de las dos tarjetas de la comparación mínima. */
+export interface FrontendSide {
   name: string;
-  text: string;
+  emoji: string;
+  /** Dos o tres palabras, separadas en la vista. */
+  tags: string[];
 }
 
 /**
- * Sección «¿Qué es frontend?»: explicación breve y comparación del stack.
+ * Sección «¿Qué es frontend?»: una frase y dos tarjetas.
  * Opcional: solo el perfil que la declara la muestra.
  */
 export interface FrontendGuide {
   eyebrow: string;
   title: string;
-  paragraphs: string[];
-  duelKicker: string;
-  duelIntro: string;
-  left: { name: string; logo: BrandSlug; realm: string; line: string };
-  right: { name: string; logo: BrandSlug; realm: string; line: string };
-  rows: { left: FrontendDuelSide; right: FrontendDuelSide }[];
-  mobile: FrontendNote & { realm: string };
-  companionsLabel: string;
-  companions: FrontendNote[];
+  sentence: string;
+  left: FrontendSide;
+  right: FrontendSide;
 }
 
 export interface SectionHeader {

@@ -47,12 +47,12 @@
     (closed)="closeMenu()"></app-menu-overlay>
 
   <!-- ============ HERO ============ -->
-  <header id="inicio" style="position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; padding: 132px var(--gutter) 88px;">
+  <header id="inicio" style="position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; padding: 100px var(--gutter) 64px;">
 
     <!-- Fondo animado: partículas + grilla synthwave -->
     <app-hero-background></app-hero-background>
 
-    <div appScrollFade style="position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 64px;">
+    <div appScrollFade style="position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
 
       <!-- Text Bio. hero-copy/hero-bio/hero-actions no cambian nada por sí
            solos: son ganchos para que el tema cuaderno reordene y recalibre
@@ -74,7 +74,7 @@
             <span *ngFor="let w of profile.hero.flipWords">{{ w }}</span>
           </span></span>
         </p>
-        <p appScrollReveal class="hero-bio" style="font-size: 16px; line-height: 1.65; color: var(--text-6); margin: 0 0 28px; max-width: 480px; text-wrap: pretty;">
+        <p appScrollReveal class="hero-bio" style="font-size: 15px; line-height: 1.6; color: var(--text-6); margin: 0 0 20px; max-width: 460px; text-wrap: pretty;">
           {{ profile.hero.bio }}
         </p>
         <div appScrollReveal class="location-text">
@@ -211,7 +211,7 @@
   <app-frontend-guide *ngIf="profile.frontendGuide as guide" [guide]="guide"></app-frontend-guide>
 
   <!-- ============ SOBRE MÍ ============ -->
-  <section id="sobre-mi" style="position: relative; z-index: 1; padding: 104px var(--gutter); background: var(--bg-1); border-top: 1px solid rgba(var(--ink-rgb),.08); border-bottom: 1px solid rgba(var(--ink-rgb),.08); overflow: hidden;">
+  <section id="sobre-mi" style="position: relative; z-index: 1; padding: 72px var(--gutter); background: var(--bg-1); border-top: 1px solid rgba(var(--ink-rgb),.08); border-bottom: 1px solid rgba(var(--ink-rgb),.08); overflow: hidden;">
 
     <!-- Fondo animado de partículas (continuidad) -->
     <app-hero-background [showGrid]="false"></app-hero-background>
@@ -219,9 +219,9 @@
     <div style="max-width: 1180px; margin: 0 auto; position: relative; z-index: 1;">
 
       <!-- Header (mismo patrón que Educación/Experiencia) -->
-      <div appScrollReveal style="margin-bottom: 44px; max-width: 660px;">
+      <div appScrollReveal style="margin-bottom: 28px; max-width: 600px;">
         <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: linear-gradient(120deg,var(--accent-1),var(--accent-mid)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 10px;">{{ profile.about.eyebrow }}</div>
-        <h2 style="font-size: clamp(34px, 5vw, 52px); font-weight: 800; letter-spacing: -1.5px; margin: 0; line-height: 1; color: var(--text-strong);">{{ profile.about.title }}</h2>
+        <h2 style="font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; letter-spacing: -1.5px; margin: 0; line-height: 1; color: var(--text-strong);">{{ profile.about.title }}</h2>
       </div>
 
       <!-- Bento grid -->
@@ -285,15 +285,15 @@
   </section>
 
   <!-- ============ STACK TÉCNICO ============ -->
-  <section id="stack" style="position: relative; z-index: 1; padding: 104px var(--gutter); background: var(--bg-0); overflow: hidden;">
+  <section id="stack" style="position: relative; z-index: 1; padding: 72px var(--gutter); background: var(--bg-0); overflow: hidden;">
 
     <!-- Fondo: pila isométrica de capas (concepto "stack") -->
     <app-stack-background></app-stack-background>
 
     <div style="max-width: 1180px; margin: 0 auto; position: relative; z-index: 1;">
-      <div appScrollReveal style="margin-bottom: 48px; max-width: 660px;">
+      <div appScrollReveal style="margin-bottom: 32px; max-width: 600px;">
         <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: linear-gradient(120deg,var(--accent-1),var(--accent-mid)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 10px;">{{ profile.stack.eyebrow }}</div>
-        <h2 style="font-size: clamp(34px, 5vw, 52px); font-weight: 800; letter-spacing: -1.5px; margin: 0 0 14px; line-height: 1; color: var(--text-strong);">{{ profile.stack.title }}</h2>
+        <h2 style="font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; letter-spacing: -1.5px; margin: 0 0 14px; line-height: 1; color: var(--text-strong);">{{ profile.stack.title }}</h2>
         <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--text-5);">{{ profile.stack.description }}</p>
       </div>
       <div class="stack-grid" appSpotlight>
@@ -351,7 +351,7 @@
   <app-testimonials></app-testimonials>
 
   <!-- ============ EVOLUCIÓN TECNOLÓGICA ============ -->
-  <section id="evolucion" style="position: relative; z-index: 1; padding: 104px var(--gutter); background: var(--bg-0); border-top: 1px solid rgba(var(--ink-rgb),.08);">
+  <section id="evolucion" style="position: relative; z-index: 1; padding: 72px var(--gutter); background: var(--bg-0); border-top: 1px solid rgba(var(--ink-rgb),.08);">
     <app-framework-versions [frameworks]="profile.techEvolution.tracks"></app-framework-versions>
   </section>
 
@@ -363,7 +363,7 @@
     <div style="max-width: 1180px; margin: 0 auto;">
       <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between; padding-bottom: 48px; border-bottom: 1px solid rgba(var(--ink-rgb),.1);">
         <div>
-          <h2 style="font-size: clamp(30px, 4.5vw, 46px); font-weight: 800; letter-spacing: -1.5px; margin: 0 0 10px; line-height: 1.05; color: var(--text-strong);">{{ profile.footer.headingLead }}<br><span class="gradient-text">{{ profile.footer.headingAccent }}</span></h2>
+          <h2 style="font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; letter-spacing: -1.5px; margin: 0 0 10px; line-height: 1.05; color: var(--text-strong);">{{ profile.footer.headingLead }}<br><span class="gradient-text">{{ profile.footer.headingAccent }}</span></h2>
           <p style="font-size: 16px; color: var(--text-6); margin: 0 0 20px; max-width: 440px;">{{ profile.footer.description }}</p>
           <a [href]="'mailto:' + profile.contact.email" (mouseenter)="playHover()" (click)="playClick()" style="display: inline-flex; align-items: center; gap: 10px; color: var(--text-2); text-decoration: none; font-size: 18px; font-weight: 600; transition: color .2s;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>

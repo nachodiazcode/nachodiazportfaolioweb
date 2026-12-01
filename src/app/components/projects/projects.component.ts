@@ -26,8 +26,8 @@ export class ProjectsComponent {
   palette = [
     { a: 'var(--accent-1)', b: 'var(--accent-soft)', ar: '3 / 4' },
     { a: 'var(--accent-2)', b: 'var(--accent-mid)', ar: '16 / 10' },
-    { a: '#00C2FF', b: '#4B9BFF', ar: '4 / 3' },
-    { a: '#FFB347', b: '#FF6F91', ar: '1 / 1' }
+    { a: 'var(--accent-mid)', b: 'var(--accent-1)', ar: '4 / 3' },
+    { a: 'var(--accent-2)', b: 'var(--accent-1)', ar: '1 / 1' }
   ];
 
   constructor(private audioService: AudioService) {}

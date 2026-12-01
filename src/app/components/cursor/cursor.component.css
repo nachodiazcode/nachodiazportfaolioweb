@@ -45,7 +45,7 @@
 }
 
 .ufo-body {
-  fill: #241634;
+  fill: #16071a;
   stroke: rgba(var(--accent-1-rgb), .9);
   stroke-width: 1.5;
   transition: stroke .2s;

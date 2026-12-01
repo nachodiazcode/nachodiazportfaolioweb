@@ -26,9 +26,9 @@ interface ShootingStar {
  * las partículas cambian de color solas.
  */
 const FALLBACK_COLORS = {
-  accent1: '251, 37, 118',
-  accent2: '162, 89, 255',
-  white: '244, 241, 248'
+  accent1: '166, 145, 141',
+  accent2: '136, 146, 115',
+  white: '255, 248, 241'
 };
 
 @Component({

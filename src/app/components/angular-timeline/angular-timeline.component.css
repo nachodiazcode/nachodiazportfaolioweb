@@ -149,7 +149,7 @@
   height: 16px;
   border-radius: 50%;
   border: 2px solid rgba(var(--ink-rgb), .35);
-  background: #16101f;
+  background: var(--bg-0);
   transition: border-color .4s, box-shadow .4s, transform .4s cubic-bezier(.34, 1.56, .64, 1);
 }
 

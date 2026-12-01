@@ -2,62 +2,61 @@
 
 /* ============================================================
    TOKENS DE TEMA
-   :root            = perfil Frontend (magenta / violeta).
-   body.theme-node  = perfil Full-Stack: verde ácido Node + verde hoja
-                      de Spring sobre un negro esmeralda.
+   :root            = perfil Frontend. Paleta «The Mandalorian V2»:
+                      #16071a fondo, #fff8f1 texto, #a6918d rosa polvo,
+                      #889273 olivo, #aaaaaa acero.
+   body.theme-node  = perfil Full-Stack (no está en la ruta actual).
    body.theme-sketch está más abajo: el cuaderno de /uxui.
    Los componentes leen estos tokens. Cambiar de perfil es cambiar de lista.
    ============================================================ */
 :root {
-  /* Fondos (más luminosos y con mayor profundidad violeta, sin perder el modo oscuro) */
-  --bg-0: #110C1D;
-  --bg-1: #161026;
-  --bg-2: #1F1735;
-  --bg-3: #281E43;
-  --bg-deep: #0C0816;
-  --bg-0-rgb: 17, 12, 29;
-  --bg-2-rgb: 31, 23, 53;
-  --bg-deepest-rgb: 10, 7, 18;
+  /* Fondo exacto y superficies un poco más claras, mezcladas con el texto. */
+  --bg-0: #16071a;
+  --bg-1: #201224;
+  --bg-2: #261829;
+  --bg-3: #302232;
+  --bg-deep: #0D0410;
+  --bg-0-rgb: 22, 7, 26;
+  --bg-2-rgb: 38, 24, 41;
+  --bg-deepest-rgb: 13, 4, 16;
 
-  /* Acentos */
-  --accent-1: #FB2576;
-  --accent-2: #7B2FF7;
-  --accent-mid: #B14BF0;
-  --accent-soft: #FF7EB6;
-  --accent-warm: #FF3D71;
-  --accent-pale: #FFD6E8;
-  --accent-1-rgb: 251, 37, 118;
-  --accent-2-rgb: 123, 47, 247;
-  --accent-mid-rgb: 177, 75, 240;
-  --accent-soft-rgb: 255, 158, 196;
-  --accent-pale-rgb: 255, 214, 232;
-  /* Texto legible ENCIMA de un fondo de acento. No cambia entre temas:
-     los acentos siguen saturados en los tres perfiles. */
-  --on-accent: #ffffff;
+  /* Acentos exactos de la paleta. El acero es el punto medio de los degradados. */
+  --accent-1: #a6918d;
+  --accent-2: #889273;
+  --accent-mid: #aaaaaa;
+  --accent-soft: #aaaaaa;
+  --accent-warm: #a6918d;
+  --accent-pale: #aaaaaa;
+  --accent-1-rgb: 166, 145, 141;
+  --accent-2-rgb: 136, 146, 115;
+  --accent-mid-rgb: 170, 170, 170;
+  --accent-soft-rgb: 170, 170, 170;
+  --accent-pale-rgb: 170, 170, 170;
+  /* Los acentos son medios: el blanco no llega a AA encima. El fondo sí. */
+  --on-accent: #16071a;
 
   /* Tinta: el color con el que se dibujan bordes, separadores y rellenos
      sutiles. Estaba escrito a mano como rgba(255,255,255,X) en 140 sitios,
      lo que hacía imposible un tema claro. Ahora basta con voltear esta
      variable para que toda la interfaz se invierta. */
   --ink-rgb: 255, 255, 255;
-  /* Texto de máximo contraste (títulos). Antes era #fff literal. */
-  --text-strong: #ffffff;
+  /* Texto principal, exacto de la paleta, y variantes apagadas hacia el fondo. */
+  --text-strong: #fff8f1;
   /* Tipografía de datos (se vuelve monoespaciada en el universo full-stack) */
   --font-data: 'Inter', system-ui, -apple-system, sans-serif;
 
-  /* Texto (de más claro a más apagado, con mejor contraste y brillo) */
-  --text-1: #F8F6FC;
-  --text-2: #E5E0F0;
-  --text-3: #D5CEE4;
-  --text-4: #B8B0C8;
-  --text-5: #ACA3BE;
-  --text-6: #9E95B2;
-  --text-7: #827896;
-  --text-8: #6B627E;
+  /* Cada peldaño sigue en AA (4.5:1) incluso sobre la tarjeta más clara. */
+  --text-1: #fff8f1;
+  --text-2: #E8E0DC;
+  --text-3: #D5CDCA;
+  --text-4: #C2B9B9;
+  --text-5: #B0A6A8;
+  --text-6: #A2989B;
+  --text-7: #9D9397;
+  --text-8: #9D9397;
 
-  /* Margen lateral de todas las secciones: más aire en escritorio y laptops
-     sin encajonar el contenido en pantallas móviles. */
-  --gutter: clamp(22px, 6vw, 64px);
+  /* Margen lateral: aire, sin el exceso de la versión anterior. */
+  --gutter: clamp(18px, 4vw, 48px);
 }
 
 body.theme-node {

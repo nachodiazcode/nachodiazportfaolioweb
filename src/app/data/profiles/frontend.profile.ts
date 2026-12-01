@@ -129,11 +129,10 @@ export const FRONTEND_PROFILE: Profile = {
     eyebrow: 'La interfaz',
     title: '¿Qué es frontend?',
     paragraphs: [
-      'El frontend es la parte de un producto digital que una persona ve y usa: pantallas, controles y la respuesta a cada gesto. Un flujo de inversión, un panel de planta o un formulario de admisión viven en esa capa.',
-      'No se reduce al aspecto. También es la estructura de la página, los estilos, el estado que muestra la interfaz y el intercambio con los servicios. Si los datos cambian, la vista tiene que cambiar. Si alguien confirma una acción, esa acción tiene que llegar al sistema sin ambigüedad.'
+      'Lo que una persona ve y usa: pantallas, estado y la conexión con los servicios.'
     ],
     duelKicker: 'Misma capa, dos puntos de partida',
-    duelIntro: 'Angular reúne la aplicación. React se concentra en la interfaz. Cuatro decisiones alcanzan para leer la diferencia.',
+    duelIntro: '',
     left: {
       name: 'Angular',
       logo: 'angular',
@@ -150,58 +149,58 @@ export const FRONTEND_PROFILE: Profile = {
       {
         left: {
           title: 'Framework',
-          text: 'Enrutado, formularios, llamadas HTTP y el CLI vienen en el mismo proyecto. La aplicación se compone con componentes autónomos: un módulo ya no es obligatorio.'
+          text: 'Todo en el proyecto.'
         },
         right: {
           title: 'Biblioteca',
-          text: 'Resuelve la interfaz. El enrutado, los datos y la estructura de la aplicación se eligen aparte, a menudo dentro de un framework.'
+          text: 'Solo la interfaz.'
         }
       },
       {
         left: {
           title: 'TypeScript',
-          text: 'Es el lenguaje del framework. Los tipos acompañan al componente, a los servicios y a lo que recibe la plantilla.'
+          text: 'Lenguaje de serie.'
         },
         right: {
           title: 'JavaScript',
-          text: 'La biblioteca parte de JavaScript. TypeScript es muy habitual en los proyectos y no es un requisito de la herramienta.'
+          text: 'Lenguaje de partida.'
         }
       },
       {
         left: {
           title: 'Plantillas',
-          text: 'El marcado es HTML, separado de la clase. Los enlaces y el control de flujo se escriben en la plantilla.'
+          text: 'HTML aparte.'
         },
         right: {
           title: 'JSX',
-          text: 'El marcado vive en el componente, como una expresión del lenguaje. La vista y la lógica se leen juntas.'
+          text: 'Marcado y lógica.'
         }
       },
       {
         left: {
           title: 'Signals',
-          text: 'La plantilla lee señales. En un formulario, el enlace puede mantener al día la pantalla y el modelo a la vez.'
+          text: 'La vista lee el estado.'
         },
         right: {
           title: 'Hooks',
-          text: 'El estado se guarda con hooks, como useState, y baja a la vista por props. No hay un enlace de ida y vuelta integrado.'
+          text: 'El estado baja a la vista.'
         }
       }
     ],
     mobile: {
       realm: 'Móvil',
       name: 'React Native',
-      text: 'El mismo modelo de componentes y de hooks, fuera del navegador. En iOS y Android dibuja vistas nativas, no HTML, y los datos siguen yendo en un solo sentido.'
+      text: 'Vistas nativas, no HTML.'
     },
     companionsLabel: 'También en la web',
     companions: [
       {
         name: 'Vue 3',
-        text: 'La vista va en una plantilla y el estado, en la Composition API. Se puede adoptar de a poco, sin traer todo el esqueleto de una aplicación grande.'
+        text: 'Plantilla y reactividad.'
       },
       {
         name: 'Next.js',
-        text: 'Framework sobre React. Suma enrutado por archivos, carga de datos y render en el servidor, en el cliente o generado de antemano.'
+        text: 'React, rutas y servidor.'
       }
     ]
   },

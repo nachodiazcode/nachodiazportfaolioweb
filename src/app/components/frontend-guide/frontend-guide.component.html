@@ -4,14 +4,17 @@
 
   <div class="frontend-inner">
     <header appScrollReveal class="frontend-head">
-      <p class="frontend-kicker">{{ guide.eyebrow }}</p>
-      <h2 id="frontend-title" class="frontend-title">{{ guide.title }}</h2>
-      <p *ngFor="let paragraph of guide.paragraphs" class="frontend-lede">{{ paragraph }}</p>
+      <div class="frontend-titleblock">
+        <p class="frontend-kicker">{{ guide.eyebrow }}</p>
+        <h2 id="frontend-title" class="frontend-title">{{ guide.title }}</h2>
+      </div>
+      <div class="frontend-copy">
+        <p *ngFor="let paragraph of guide.paragraphs" class="frontend-lede">{{ paragraph }}</p>
+      </div>
     </header>
 
     <div appScrollReveal class="duel">
       <p class="duel-kicker">{{ guide.duelKicker }}</p>
-      <p class="duel-intro">{{ guide.duelIntro }}</p>
 
       <div class="mast">
         <div class="pole">

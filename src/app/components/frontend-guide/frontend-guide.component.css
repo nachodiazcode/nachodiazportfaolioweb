@@ -56,8 +56,15 @@
   text-transform: uppercase;
 }
 
+.frontend-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 48px;
+  align-items: center;
+}
+
 .frontend-kicker {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
   -webkit-background-clip: text;
   background-clip: text;
@@ -76,29 +83,21 @@
 
 .frontend-lede,
 .duel-intro {
-  max-width: 62ch;
-  margin: 22px 0 0;
-  font-size: clamp(15.5px, 1.3vw, 17px);
-  line-height: 1.75;
+  max-width: 34ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--text-3);
   text-wrap: pretty;
 }
 
-.frontend-lede + .frontend-lede {
-  margin-top: 16px;
-}
-
 .duel {
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: 36px;
 }
 
 .duel-kicker {
+  margin-bottom: 16px;
   color: var(--text-5);
-}
-
-.duel-intro {
-  margin-top: 16px;
-  margin-bottom: clamp(36px, 5vw, 56px);
 }
 
 .mast,
@@ -110,7 +109,7 @@
 }
 
 .mast {
-  margin-bottom: 28px;
+  margin-bottom: 14px;
 }
 
 .pole {
@@ -161,9 +160,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
   margin: 0;
-  padding: 8px 0 0;
+  padding: 0;
   list-style: none;
 }
 
@@ -228,7 +227,7 @@
 }
 
 .cell-title {
-  margin: 0 0 10px;
+  margin: 0 0 4px;
   font-size: clamp(17px, 1.6vw, 20px);
   font-weight: 800;
   letter-spacing: -0.4px;
@@ -240,7 +239,7 @@
   margin: 0;
   max-width: 46ch;
   font-size: 14.5px;
-  line-height: 1.7;
+  line-height: 1.45;
   color: var(--text-3);
   text-wrap: pretty;
 }
@@ -280,7 +279,7 @@
   display: flex;
   align-items: flex-start;
   gap: 22px;
-  margin-top: clamp(36px, 4.5vw, 56px);
+  margin-top: 32px;
   padding: 22px 24px;
   border-radius: 24px;
   background: linear-gradient(180deg, rgba(var(--ink-rgb), .06), rgba(var(--ink-rgb), .025));
@@ -307,7 +306,7 @@
 
 .mobile-name,
 .companion-name {
-  margin: 0 0 10px;
+  margin: 0 0 4px;
   font-size: clamp(22px, 2vw, 26px);
   font-weight: 800;
   letter-spacing: -0.6px;
@@ -320,14 +319,14 @@
 }
 
 .companions {
-  margin-top: clamp(36px, 4.5vw, 56px);
+  margin-top: 32px;
 }
 
 .companion-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin: 22px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -339,7 +338,7 @@
 }
 
 .companion-name {
-  margin-top: 18px;
+  margin-top: 8px;
   font-size: 22px;
 }
 
@@ -379,10 +378,16 @@
 
 /* Tablet vertical y móvil: cada lado de la fila queda en su propio bloque. */
 @media (max-width: 900px) {
+  .frontend-head {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+    align-items: start;
+  }
+
   .mast,
   .duel-row {
     grid-template-columns: 1fr;
-    row-gap: 12px;
+    row-gap: 10px;
   }
 
   .mast {
@@ -396,7 +401,7 @@
   }
 
   .duel-rows {
-    gap: 32px;
+    gap: 18px;
   }
 
   .duel-rows::before {
@@ -424,18 +429,18 @@
     padding-bottom: 148px;
   }
 
-  .frontend-lede,
-  .duel-intro {
-    margin-top: 16px;
-    font-size: 16.5px;
+  .frontend-lede {
+    max-width: 36ch;
+    font-size: 15.5px;
   }
 
   .duel {
-    margin-top: 44px;
+    margin-top: 24px;
   }
 
-  .duel-intro {
-    margin-bottom: 28px;
+  .mobile-band,
+  .companions {
+    margin-top: 20px;
   }
 
   .pole-mark {

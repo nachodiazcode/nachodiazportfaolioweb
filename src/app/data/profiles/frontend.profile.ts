@@ -37,32 +37,40 @@ export const FRONTEND_PROFILE: Profile = {
     floatingSubtitle: 'Angular · React'
   },
 
-  marquee: ['Angular', 'TypeScript', 'React', 'CSS', 'RxJS', 'React Native', 'Componentes', 'Pruebas de interfaz'],
+  marquee: ['Angular', 'TypeScript', 'React', 'Vue 3', 'Next.js', 'React Native', 'CSS', 'RxJS'],
 
   manifesto: {
-    watermark: 'Angular',
-    eyebrow: 'Por qué Angular',
+    watermark: 'Oficio',
+    eyebrow: 'El criterio',
     quoteLead: 'Claro para quien lo usa. ',
     quoteAccent: 'Claro para quien lo mantiene',
     quoteTail: '.',
-    narrative: 'Angular ofrece una estructura común para separar la lógica de la vista, reutilizar componentes y mantener aplicaciones a medida que crecen.',
+    narrative: 'Angular, en la web, y React Native, en el móvil, son la base: una estructura que otra persona puede seguir. React, Vue 3 y Next.js entran cuando el producto ya vive en ese ecosistema o cuando el encargo lo pide.',
     principles: [
       { title: 'Orden antes que magia', desc: 'Una estructura clara le gana a la solución ingeniosa que nadie entiende después.' },
       { title: 'Trabajo honesto', desc: 'Poner sobre la mesa lo que se sabe, lo que falta por resolver y lo que se puede entregar.' },
       { title: 'En equipo', desc: 'Compartir decisiones y dejar el código listo para que otra persona pueda seguir el trabajo.' }
     ],
-    timeline: {
-      titlebar: 'angular — timeline',
-      icon: 'angular',
-      label: 'Angular',
-      subtitle: '2010 → hoy · hitos del framework',
-      chips: [{ label: 'TypeScript', badge: 'TS' }, { label: 'RxJS' }, { label: 'Signals' }],
-      versions: [
-        { year: '2010', version: 'AngularJS', detail: 'El comienzo de todo. MVC en el cliente.' },
-        { year: '2016', version: 'Angular 2+', detail: 'Reescritura total. TypeScript, componentes y RxJS.' },
-        { year: '2020', version: 'Ivy Engine (v9)', detail: 'Compilador más rápido y bundles más pequeños.' },
-        { year: '2023', version: 'Standalone (v15+)', detail: 'Adiós NgModules. Signals y arquitectura simple.' },
-        { year: '2026', version: 'Angular 18+', detail: 'Control flow nativo, deferrable views, zoneless.' }
+    strengths: {
+      featuredLabel: 'La base',
+      secondaryLabel: 'También en el stack',
+      principlesLabel: 'Principios',
+      featured: [
+        {
+          name: 'Angular',
+          realm: 'Web',
+          note: 'Estructura para separar la lógica de la vista, reutilizar componentes y mantener aplicaciones a medida que crecen.'
+        },
+        {
+          name: 'React Native',
+          realm: 'Móvil',
+          note: 'Componentes y estado con la misma disciplina, en aplicaciones para iOS y Android.'
+        }
+      ],
+      secondary: [
+        { name: 'React', note: 'Interfaces web cuando el equipo y el producto ya están en ese ecosistema.' },
+        { name: 'Vue 3', note: 'Cuando el proyecto pide su reactividad y una entrada más directa.' },
+        { name: 'Next.js', note: 'Aplicaciones React con enrutado, datos y render del lado del servidor.' }
       ]
     }
   },
@@ -95,7 +103,7 @@ export const FRONTEND_PROFILE: Profile = {
         icon: 'code', title: 'Frameworks y lenguajes', tone: ['var(--accent-1)', 'var(--accent-soft)'],
         items: [
           { label: 'Angular', primary: true }, { label: 'TypeScript' }, { label: 'React' },
-          { label: 'Next.js' }, { label: 'React Native' }
+          { label: 'Vue 3' }, { label: 'Next.js' }, { label: 'React Native' }
         ]
       },
       {

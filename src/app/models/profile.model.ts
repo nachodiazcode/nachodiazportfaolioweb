@@ -26,6 +26,14 @@ export interface TechVersion {
   detail: string;
 }
 
+/** Herramienta de la sección Filosofía: destacada (con ámbito) o secundaria. */
+export interface ManifestoTool {
+  name: string;
+  /** Ámbito corto. Solo en las fortalezas, p. ej. "Web" o "Móvil". */
+  realm?: string;
+  note: string;
+}
+
 export interface TechTrack {
   name: string;
   color: string;
@@ -106,8 +114,19 @@ export interface Profile {
     quoteTail: string;
     narrative: string;
     principles: { title: string; desc: string }[];
-    /** Tarjeta de línea de tiempo destacada del lado izquierdo. */
-    timeline: {
+    /**
+     * Cuando está, la sección cuenta el stack (fortalezas y el resto)
+     * en lugar de la línea de tiempo.
+     */
+    strengths?: {
+      featuredLabel: string;
+      secondaryLabel: string;
+      principlesLabel: string;
+      featured: ManifestoTool[];
+      secondary: ManifestoTool[];
+    };
+    /** Tarjeta de línea de tiempo. La usan los perfiles que cuentan una cronología. */
+    timeline?: {
       /** Texto de la barra de título estilo macOS. */
       titlebar: string;
       icon: 'angular' | 'node';

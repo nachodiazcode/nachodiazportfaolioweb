@@ -34,7 +34,8 @@ export class AngularTimelineComponent implements OnInit, OnDestroy {
   private timer: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
-    this.startLoop();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) this.startLoop();
   }
 
   ngOnDestroy(): void {

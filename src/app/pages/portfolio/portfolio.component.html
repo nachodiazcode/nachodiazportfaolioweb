@@ -111,58 +111,98 @@
   <app-marquee [items]="profile.marquee"></app-marquee>
 
   <!-- ============ MANIFIESTO PERSONAL ============ -->
-  <section id="filosofia" style="position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; padding: 108px var(--gutter); background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%); overflow: hidden;">
+  <section id="filosofia" class="filosofia" [class.filosofia--stack]="profile.manifesto.strengths">
 
     <!-- Fondo animado de partículas (continuidad con el hero, sin grilla) -->
     <app-hero-background [showGrid]="false"></app-hero-background>
 
-    <div style="width: 100%; max-width: 1180px; margin: 0 auto; position: relative; z-index: 1;">
+    <div class="filosofia-inner">
 
-      <!-- Watermark gigante de fondo -->
       <div class="filosofia-watermark" aria-hidden="true">{{ profile.manifesto.watermark }}</div>
 
-      <!-- Kicker -->
-      <div appScrollReveal style="position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-        <div style="width: 44px; height: 3px; background: linear-gradient(90deg,var(--accent-1),var(--accent-2)); border-radius: 999px;"></div>
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-7);">{{ profile.manifesto.eyebrow }}</span>
-      </div>
-
-      <!-- Cita editorial a todo el ancho -->
-      <p appWordReveal class="filosofia-quote">
-        {{ profile.manifesto.quoteLead }}<span class="accent-text">{{ profile.manifesto.quoteAccent }}</span>{{ profile.manifesto.quoteTail }}
-      </p>
-
-      <!-- Grilla simétrica: card | relato + principios -->
-      <div class="filosofia-grid">
-        <div appScrollReveal class="filosofia-left">
-          <app-angular-timeline
-            [titlebar]="profile.manifesto.timeline.titlebar"
-            [icon]="profile.manifesto.timeline.icon"
-            [label]="profile.manifesto.timeline.label"
-            [subtitle]="profile.manifesto.timeline.subtitle"
-            [chips]="profile.manifesto.timeline.chips"
-            [versions]="profile.manifesto.timeline.versions"></app-angular-timeline>
+      <header class="filosofia-head">
+        <div appScrollReveal class="filosofia-kicker">
+          <div class="filosofia-kicker-bar"></div>
+          <span class="filosofia-kicker-label">{{ profile.manifesto.eyebrow }}</span>
         </div>
 
-        <div class="filosofia-right">
-          <blockquote style="margin: 0; padding: 0; border: none;">
-            <p appScrollReveal style="font-size: clamp(16px, 1.8vw, 18px); line-height: 1.75; color: var(--text-3); margin: 0; text-wrap: pretty;">
-              {{ profile.manifesto.narrative }}
-            </p>
-          </blockquote>
+        <h2 appWordReveal class="filosofia-quote">
+          <span class="quote-line">{{ profile.manifesto.quoteLead }}</span>
+          <span class="quote-line"><span class="accent-text">{{ profile.manifesto.quoteAccent }}</span>{{ profile.manifesto.quoteTail }}</span>
+        </h2>
 
-          <!-- Principios -->
-          <div class="principios">
-            <div *ngFor="let pr of profile.manifesto.principles; let i = index" appScrollReveal class="principio">
-              <span class="principio-num">{{ '0' + (i + 1) }}</span>
+        <p *ngIf="profile.manifesto.strengths" appScrollReveal class="filosofia-lede">
+          {{ profile.manifesto.narrative }}
+        </p>
+      </header>
+
+      <!-- Stack: fortalezas grandes, el resto más quieto, principios al final -->
+      <div *ngIf="profile.manifesto.strengths as stack; else legacyLayout" class="filosofia-stack">
+        <div class="stack-group">
+          <p class="stack-label">{{ stack.featuredLabel }}</p>
+          <div class="featured-grid">
+            <article *ngFor="let item of stack.featured" class="tool-card">
+              <p class="tool-realm">{{ item.realm }}</p>
+              <h3 class="tool-name">{{ item.name }}</h3>
+              <p class="tool-note">{{ item.note }}</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <p class="stack-label">{{ stack.secondaryLabel }}</p>
+          <ul class="secondary-list">
+            <li *ngFor="let item of stack.secondary" class="secondary-row">
+              <h3 class="secondary-name">{{ item.name }}</h3>
+              <p class="secondary-note">{{ item.note }}</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <p class="stack-label">{{ stack.principlesLabel }}</p>
+          <div class="principios principios--airy">
+            <div *ngFor="let pr of profile.manifesto.principles; let i = index" class="principio">
+              <span class="principio-num" aria-hidden="true">{{ pad(i + 1) }}</span>
               <div class="principio-body">
-                <div class="principio-title">{{ pr.title }}</div>
-                <div class="principio-desc">{{ pr.desc }}</div>
+                <h3 class="principio-title">{{ pr.title }}</h3>
+                <p class="principio-desc">{{ pr.desc }}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Perfiles que siguen contando una cronología -->
+      <ng-template #legacyLayout>
+        <div class="filosofia-grid" *ngIf="profile.manifesto.timeline as tl">
+          <div appScrollReveal class="filosofia-left">
+            <app-angular-timeline
+              [titlebar]="tl.titlebar"
+              [icon]="tl.icon"
+              [label]="tl.label"
+              [subtitle]="tl.subtitle"
+              [chips]="tl.chips"
+              [versions]="tl.versions"></app-angular-timeline>
+          </div>
+
+          <div class="filosofia-right">
+            <blockquote class="filosofia-narrative">
+              <p appScrollReveal>{{ profile.manifesto.narrative }}</p>
+            </blockquote>
+
+            <div class="principios">
+              <div *ngFor="let pr of profile.manifesto.principles; let i = index" appScrollReveal class="principio">
+                <span class="principio-num" aria-hidden="true">{{ pad(i + 1) }}</span>
+                <div class="principio-body">
+                  <h3 class="principio-title">{{ pr.title }}</h3>
+                  <p class="principio-desc">{{ pr.desc }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
 
     </div>
   </section>

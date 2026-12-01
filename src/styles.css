@@ -188,6 +188,14 @@ footer[id] {
   color: transparent;
 }
 
+/* En Filosofía la última palabra es el acento, en sólido, para que se lea. */
+.filosofia-quote--calm .wr-accent,
+.filosofia-quote--calm .accent-text {
+  background: none;
+  -webkit-text-fill-color: var(--accent-1);
+  color: var(--accent-1);
+}
+
 /* Cursor custom: oculta el nativo solo cuando el componente está activo (puntero fino) */
 @media (pointer: fine) {
   body.custom-cursor-active,

@@ -26,12 +26,17 @@ export interface TechVersion {
   detail: string;
 }
 
-/** Herramienta de la sección Filosofía: destacada (con ámbito) o secundaria. */
+/** Herramienta de la sección Filosofía. */
 export interface ManifestoTool {
   name: string;
   /** Ámbito corto. Solo en las fortalezas, p. ej. "Web" o "Móvil". */
   realm?: string;
   note: string;
+  /** Color de marca. Solo borde, icono y brillo, sobre el fondo oscuro. */
+  tone?: string;
+  /** Etiqueta corta, p. ej. "Principal" o "Móvil". */
+  mark?: string;
+  icon?: 'angular' | 'vue' | 'react' | 'native';
 }
 
 export interface TechTrack {
@@ -145,15 +150,11 @@ export interface Profile {
     narrative: string;
     principles: { title: string; desc: string }[];
     /**
-     * Cuando está, la sección cuenta el stack (fortalezas y el resto)
+     * Cuando está, la sección muestra una fila de frameworks
      * en lugar de la línea de tiempo.
      */
     strengths?: {
-      featuredLabel: string;
-      secondaryLabel: string;
-      principlesLabel: string;
-      featured: ManifestoTool[];
-      secondary: ManifestoTool[];
+      tools: ManifestoTool[];
     };
     /** Tarjeta de línea de tiempo. La usan los perfiles que cuentan una cronología. */
     timeline?: {

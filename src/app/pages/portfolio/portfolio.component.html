@@ -126,7 +126,7 @@
           <span class="filosofia-kicker-label">{{ profile.manifesto.eyebrow }}</span>
         </div>
 
-        <h2 appWordReveal class="filosofia-quote">
+        <h2 appWordReveal class="filosofia-quote" [class.filosofia-quote--calm]="profile.manifesto.strengths">
           <span class="quote-line">{{ profile.manifesto.quoteLead }}</span>
           <span class="quote-line"><span class="accent-text">{{ profile.manifesto.quoteAccent }}</span>{{ profile.manifesto.quoteTail }}</span>
         </h2>
@@ -136,38 +136,37 @@
         </p>
       </header>
 
-      <!-- Stack: fortalezas grandes, el resto más quieto, principios al final -->
+      <!-- Cuatro frameworks, en una fila, y tres principios cortos -->
       <div *ngIf="profile.manifesto.strengths as stack; else legacyLayout" class="filosofia-stack">
-        <div class="stack-group">
-          <p class="stack-label">{{ stack.featuredLabel }}</p>
-          <div class="featured-grid">
-            <article *ngFor="let item of stack.featured" class="tool-card">
-              <p class="tool-realm">{{ item.realm }}</p>
-              <h3 class="tool-name">{{ item.name }}</h3>
-              <p class="tool-note">{{ item.note }}</p>
-            </article>
-          </div>
-        </div>
+        <ul class="framework-row">
+          <li *ngFor="let item of stack.tools" class="framework-card" [style.--tone]="item.tone">
+            <div class="framework-top">
+            <span class="framework-icon" aria-hidden="true">
+              <app-brand-logo *ngIf="item.icon === 'angular'" slug="angular" [size]="30" label="Angular"></app-brand-logo>
+              <app-brand-logo *ngIf="item.icon === 'react'" slug="react" [size]="30" label="React"></app-brand-logo>
+              <svg *ngIf="item.icon === 'vue'" width="30" height="30" viewBox="0 0 48 48" fill="currentColor">
+                <path d="M8 8h9.2L24 30.5 30.8 8H40L24 42 8 8z" opacity=".45"></path>
+                <path d="M17.2 8h5.2L24 16.8 25.6 8h5.2L24 32.5 17.2 8z"></path>
+              </svg>
+              <svg *ngIf="item.icon === 'native'" width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="4" width="20" height="40" rx="4"></rect>
+                <path d="M20 12h8M20 18h8M20 24h5"></path>
+                <circle cx="24" cy="36" r="1.4" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
+            <p *ngIf="item.mark" class="framework-mark"><span class="framework-dot" aria-hidden="true"></span>{{ item.mark }}</p>
+            </div>
+            <h3 class="framework-name">{{ item.name }}</h3>
+            <p class="framework-note">{{ item.note }}</p>
+          </li>
+        </ul>
 
-        <div class="stack-group">
-          <p class="stack-label">{{ stack.secondaryLabel }}</p>
-          <ul class="secondary-list">
-            <li *ngFor="let item of stack.secondary" class="secondary-row">
-              <h3 class="secondary-name">{{ item.name }}</h3>
-              <p class="secondary-note">{{ item.note }}</p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="stack-group">
-          <p class="stack-label">{{ stack.principlesLabel }}</p>
-          <div class="principios principios--airy">
-            <div *ngFor="let pr of profile.manifesto.principles; let i = index" class="principio">
-              <span class="principio-num" aria-hidden="true">{{ pad(i + 1) }}</span>
-              <div class="principio-body">
-                <h3 class="principio-title">{{ pr.title }}</h3>
-                <p class="principio-desc">{{ pr.desc }}</p>
-              </div>
+        <div class="principios principios--airy">
+          <div *ngFor="let pr of profile.manifesto.principles; let i = index" class="principio">
+            <span class="principio-num" aria-hidden="true">{{ pad(i + 1) }}</span>
+            <div class="principio-body">
+              <h3 class="principio-title">{{ pr.title }}</h3>
+              <p class="principio-desc">{{ pr.desc }}</p>
             </div>
           </div>
         </div>

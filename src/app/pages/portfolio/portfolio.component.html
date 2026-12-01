@@ -217,57 +217,50 @@
         <p class="section-lede"><span class="lede-emoji" aria-hidden="true">👤</span><span [innerHTML]="profile.about.bioHtml"></span></p>
       </header>
 
-      <!-- Bento grid -->
-      <div class="bento" appSpotlight>
-        <div class="bento-spotlight" aria-hidden="true"></div>
+      <div class="profile">
+        <figure appScrollReveal class="profile-photo bento-tile surface-card" style="--tone: var(--accent-1)">
+          <img [src]="profile.about.photo" [alt]="profile.about.photoAlt" class="profile-photo-img" loading="lazy" decoding="async">
+          <div class="profile-photo-scrim" aria-hidden="true"></div>
+          <figcaption class="profile-photo-meta">
+            <span class="chip profile-chip bento-hud-tag">{{ profile.about.hudTag }}</span>
+            <span class="chip profile-chip">
+              <span class="badge-dot-live" aria-hidden="true"></span>
+              {{ profile.about.photoBadge }}
+            </span>
+          </figcaption>
+        </figure>
 
-        <!-- Foto (grande, ancla) -->
-        <div appScrollReveal class="bento-tile bento-photo" appTilt [tiltMax]="5">
-          <img [src]="profile.about.photo" [alt]="profile.about.photoAlt" class="bento-photo-img" loading="lazy" decoding="async">
-          <div class="bento-scanlines"></div>
-          <div class="bento-hud-tag">{{ profile.about.hudTag }}</div>
-          <div class="bento-photo-badge">
-            <span class="badge-dot-live"></span> {{ profile.about.photoBadge }}
-          </div>
+        <div class="profile-aside">
+          <article *ngFor="let st of profile.about.stats; let i = index" appScrollReveal class="profile-stat bento-tile surface-card" [style.--tone]="i === 0 ? 'var(--accent-1)' : 'var(--accent-2)'">
+            <p class="stat-num"><span appCountUp [countTo]="st.value" [countSuffix]="st.suffix || ''">{{ st.value }}{{ st.suffix }}</span></p>
+            <p class="stat-label">{{ st.label }}</p>
+          </article>
+
+          <article appScrollReveal class="profile-loc bento-tile surface-card" style="--tone: var(--accent-mid)">
+            <div class="profile-loc-top">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="url(#pinGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent-1)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <div>
+                <p class="bento-loc-city">{{ city }}</p>
+                <p class="bento-loc-country">{{ country }} 🇨🇱</p>
+              </div>
+            </div>
+            <p class="bento-loc-clock" *ngIf="localTime"><span class="clock-dot" aria-hidden="true"></span>{{ localTime }}</p>
+          </article>
+
+          <article appScrollReveal class="profile-status bento-tile surface-card" style="--tone: var(--accent-2)">
+            <p class="bento-status-title"><span class="badge-dot-live" aria-hidden="true"></span>{{ profile.about.statusTitle }}</p>
+            <p class="bento-status-sub">{{ profile.about.statusSub }}</p>
+          </article>
         </div>
 
-        <!-- Stats -->
-        <div *ngFor="let st of profile.about.stats; let i = index" appScrollReveal class="bento-tile bento-stat surface-card" [style.--tone]="i === 0 ? 'var(--accent-1)' : 'var(--accent-2)'">
-          <div class="stat-num"><span appCountUp [countTo]="st.value" [countSuffix]="st.suffix || ''">{{ st.value }}{{ st.suffix }}</span></div>
-          <div class="stat-label">{{ st.label }}</div>
-        </div>
-
-        <!-- Ubicación -->
-        <div appScrollReveal class="bento-tile bento-loc surface-card" style="--tone: var(--accent-2)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#pinGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent-1)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          <div>
-            <div class="bento-loc-city">{{ city }}</div>
-            <div class="bento-loc-country">{{ country }} 🇨🇱</div>
-          </div>
-          <div class="bento-loc-clock" *ngIf="localTime">
-            <span class="clock-dot"></span>{{ localTime }}
-          </div>
-        </div>
-
-        <!-- Disponibilidad -->
-        <div appScrollReveal class="bento-tile bento-status surface-card" style="--tone: var(--accent-1)">
-          <span class="badge-dot-live"></span>
-          <div>
-            <div class="bento-status-title">{{ profile.about.statusTitle }}</div>
-            <div class="bento-status-sub">{{ profile.about.statusSub }}</div>
-          </div>
-        </div>
-
-        <!-- Diseño + Código -->
-        <div appScrollReveal class="bento-tile bento-dual surface-card" style="--tone: var(--accent-mid)">
-          <div class="bento-dual-inner">
+        <article appScrollReveal class="profile-dual bento-tile bento-dual surface-card" style="--tone: var(--accent-1)">
+          <p class="profile-dual-line">
             <span class="dual-word">{{ profile.about.dualLeft }}</span>
-            <span class="dual-plus">+</span>
+            <span class="profile-plus" aria-hidden="true">+</span>
             <span class="dual-word dual-word-code">{{ profile.about.dualRight }}</span>
-          </div>
-          <div class="bento-dual-label">{{ profile.about.dualLabel }}</div>
-        </div>
-
+          </p>
+          <p class="profile-dual-kicker">{{ profile.about.dualLabel }}</p>
+        </article>
       </div>
     </div>
   </section>

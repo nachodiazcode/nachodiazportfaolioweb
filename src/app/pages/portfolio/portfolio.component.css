@@ -891,67 +891,25 @@
 }
 
 .stat-num {
-  font-size: clamp(26px, 2.6vw, 32px);
+  margin: 0;
+  font-size: clamp(36px, 3.2vw, 48px);
   font-weight: 800;
-  letter-spacing: -2.2px;
-  line-height: 1;
-  background: linear-gradient(110deg, var(--accent-1) 0%, var(--accent-soft) 32%, var(--accent-mid) 60%, var(--accent-2) 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  letter-spacing: -1.8px;
+  line-height: 0.95;
+  color: var(--text-strong);
   font-variant-numeric: tabular-nums;
-  animation: stat-sheen 6s ease-in-out infinite;
-}
-
-@keyframes stat-sheen {
-  0%, 100% { background-position: 0% center; }
-  50%      { background-position: 100% center; }
 }
 
 .stat-label {
-  font-size: 11px;
+  margin: 0;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1.4px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-6);
-  margin-top: 8px;
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
-  position: relative;
-  padding-top: 8px;
+  color: var(--text-3);
 }
 
-.stat-label::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 28px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-1), var(--accent-mid));
-}
-
-/* ============ BENTO GRID "Sobre mí" ============ */
-@property --spin {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.bento {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: minmax(96px, auto);
-  gap: 12px;
-  --mx: 50%;
-  --my: 0px;
-  --spot-o: 0;
-}
-
-/* Spotlight: luz que sigue al cursor sobre toda la superficie */
+/* Spotlight del stack: la luz sigue al cursor sobre la grilla. */
 .bento-spotlight {
   position: absolute;
   inset: 0;
@@ -969,62 +927,85 @@
   );
 }
 
+/* ============ Perfil: foto ancla + columna de datos ============ */
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.92fr);
+  grid-template-areas:
+    "photo aside"
+    "dual dual";
+  gap: 12px;
+  align-items: stretch;
+}
+
 .bento-tile {
   position: relative;
   overflow: hidden;
-  padding: 14px 14px 12px;
-  transition: transform .3s cubic-bezier(.16, 1, .3, 1), border-color .3s;
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1), border-color .35s, background .35s;
 }
 
 .bento-tile:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  border-color: rgba(var(--ink-rgb), .24);
+  background: rgba(var(--ink-rgb), .055);
 }
 
-/* --- Foto: ancla grande (2x2) --- */
-.bento-photo {
-  grid-column: span 2;
-  grid-row: span 2;
-  min-height: 240px;
+.profile-photo {
+  grid-area: photo;
+  margin: 0;
+  min-height: 360px;
   padding: 0;
-  border-radius: 16px;
-  border: 1px solid rgba(var(--ink-rgb), .12);
-  background: rgba(var(--ink-rgb), .035);
 }
 
-@keyframes spin-border {
-  to { --spin: 360deg; }
-}
-
-.bento-photo-img {
+.profile-photo-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .6s cubic-bezier(.16, 1, .3, 1), filter .6s;
+  object-position: 64% 28%;
+  transform: scale(1.01);
+  transition: transform .7s cubic-bezier(.16, 1, .3, 1);
 }
 
-.bento-photo:hover .bento-photo-img {
-  transform: scale(1.05);
+.profile-photo:hover .profile-photo-img {
+  transform: scale(1.045);
 }
 
-.bento-photo-badge {
+.profile-photo-scrim {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(var(--bg-0-rgb), .08) 0%, rgba(var(--bg-0-rgb), 0) 32%, rgba(var(--bg-0-rgb), .78) 100%);
+}
+
+.profile-photo-meta {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
   z-index: 3;
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  font-size: 12.5px;
-  font-weight: 600;
+  margin: 0;
+}
+
+.profile-chip {
   color: var(--text-strong);
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(var(--bg-0-rgb), .6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(var(--ink-rgb), .14);
+  background: rgba(var(--bg-0-rgb), .72);
+  border-color: rgba(var(--ink-rgb), .22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.bento-hud-tag {
+  position: static;
+  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
 }
 
 .badge-dot-live {
@@ -1032,103 +1013,83 @@
   height: 7px;
   border-radius: 50%;
   background: #889273;
-  box-shadow: 0 0 0 0 rgba(136, 146, 115, .5);
+  box-shadow: 0 0 0 0 rgba(136, 146, 115, .55);
   animation: pulse 1.8s infinite;
   flex-shrink: 0;
 }
 
-/* --- Bio (2x1) --- */
-/* --- Stats (1x1) --- */
-.bento-stat {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* --- Diseño + Código (2x1) --- */
-.bento-dual {
-  grid-column: span 4;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-}
-
-.bento-dual-inner {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.dual-word {
-  color: var(--text-strong);
-}
-
-.dual-word-code {
-  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.dual-plus {
-  font-size: .8em;
-  color: var(--text-7);
-  font-weight: 400;
-}
-
-.bento-dual-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--text-6);
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
-}
-
-/* --- Ubicación (1x1) --- */
-.bento-loc {
-  display: flex;
-  align-items: center;
+.profile-aside {
+  grid-area: aside;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.2fr 0.9fr;
   gap: 12px;
+  min-width: 0;
+}
+
+.profile-stat,
+.profile-loc,
+.profile-status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  height: 100%;
+  padding: 16px 16px 14px;
+}
+
+.profile-loc-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-loc-top svg {
+  flex-shrink: 0;
+  color: var(--accent-1);
+}
+
+.bento-loc-city,
+.bento-loc-country,
+.bento-status-title,
+.bento-status-sub,
+.bento-loc-clock,
+.profile-dual-line,
+.profile-dual-kicker {
+  margin: 0;
 }
 
 .bento-loc-city {
   font-size: 16px;
   font-weight: 800;
-  letter-spacing: -.3px;
+  letter-spacing: -0.3px;
   color: var(--text-strong);
 }
 
 .bento-loc-country {
+  margin-top: 2px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-6);
-  margin-top: 2px;
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  color: var(--text-3);
 }
 
-/* Reloj local en vivo: detalle "panel de estado" */
 .bento-loc-clock {
-  margin-left: auto;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-family: 'SF Mono', ui-monospace, Menlo, monospace;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: .5px;
-  color: var(--text-5);
+  letter-spacing: 0.04em;
+  color: var(--text-2);
   padding: 4px 8px;
   border-radius: 999px;
   background: rgba(var(--ink-rgb), .04);
-  border: 1px solid rgba(var(--ink-rgb), .09);
+  border: 1px solid rgba(var(--ink-rgb), .16);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -1143,94 +1104,135 @@
   flex-shrink: 0;
 }
 
-/* --- Disponible (1x1) --- */
-.bento-status {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .bento-status-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 16px;
   font-weight: 800;
-  letter-spacing: -.2px;
-  background: linear-gradient(120deg, var(--accent-1), var(--accent-mid));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  letter-spacing: -0.2px;
+  color: var(--text-strong);
 }
 
 .bento-status-sub {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-6);
-  margin-top: 2px;
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  color: var(--text-3);
 }
 
-/* Scanlines CRT sobre la foto (vibe videojuego) */
-.bento-scanlines {
-  display: none;
+.profile-dual {
+  grid-area: dual;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 22px;
 }
 
-/* etiqueta HUD monoespaciada en la esquina de la foto */
-.bento-hud-tag {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 3;
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
-  font-size: 10.5px;
+.profile-dual-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  letter-spacing: -1.1px;
+  line-height: 1;
+}
+
+.dual-word {
+  color: var(--text-strong);
+}
+
+.dual-word-code {
+  color: var(--accent-1);
+}
+
+.profile-plus {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--ink-rgb), .22);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 1px;
-  color: rgba(var(--ink-rgb), .85);
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: rgba(var(--bg-0-rgb), .55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(var(--ink-rgb), .16);
+  line-height: 1;
+  color: var(--text-3);
 }
 
-/* Respeta a quien pide menos movimiento */
-@media (prefers-reduced-motion: reduce) {
-  .bento-photo::before { animation: none; }
-  .stat-num { animation: none; }
-  .bento-spotlight { display: none; }
+.profile-dual-kicker {
+  max-width: 28ch;
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-3);
 }
 
-/* --- Responsive --- */
-@media (max-width: 860px) {
-  .bento {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: minmax(96px, auto);
+@media (max-width: 900px) {
+  .profile {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "aside"
+      "dual";
   }
-  .bento-photo {
-    grid-column: span 2;
-    grid-row: auto;
-    min-height: 220px;
+
+  .profile-photo {
+    min-height: 240px;
+    aspect-ratio: 16 / 10;
   }
-  .bento-dual {
-    grid-column: span 2;
+
+  .profile-aside {
+    grid-template-rows: auto auto;
+  }
+
+  .profile-stat,
+  .profile-loc,
+  .profile-status {
+    height: auto;
+    min-height: 112px;
   }
 }
 
 @media (max-width: 520px) {
-  .bento {
-    grid-template-columns: 1fr 1fr;
+  .profile-dual {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 14px;
   }
-  .bento-bio,
-  .bento-dual,
-  .bento-photo,
-  /* A media columna no cabe "Santiago" junto al reloj ni el texto de estado,
-     y la tarjeta recorta lo que sobra. */
-  .bento-loc,
-  .bento-status {
-    grid-column: span 2;
+
+  .profile-dual-line {
+    flex-wrap: wrap;
+    font-size: 26px;
+    gap: 10px;
   }
+
+  .profile-dual-kicker {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-num,
+  .profile-photo-img,
+  .bento-tile,
+  .badge-dot-live,
+  .clock-dot {
+    animation: none;
+    transition: none;
+  }
+
+  .profile-photo:hover .profile-photo-img,
+  .bento-tile:hover {
+    transform: none;
+  }
+
+  .bento-spotlight { display: none; }
 }
 
 .site-footer {

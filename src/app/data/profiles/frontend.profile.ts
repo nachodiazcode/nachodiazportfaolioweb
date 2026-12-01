@@ -9,15 +9,15 @@ export const FRONTEND_PROFILE: Profile = {
   themeClass: '',
 
   meta: {
-    title: 'Ignacio Díaz · Desarrollo de interfaces web',
-    description: 'Proyectos y trayectoria de Ignacio Díaz: interfaces web y móviles con Angular, React y TypeScript, desde Santiago de Chile.'
+    title: 'Ignacio Díaz · Desarrollador Front-end',
+    description: 'Portafolio de Ignacio Díaz, desarrollador front-end en Santiago de Chile. Interfaces para banca, industria y SaaS con React, Next.js, Angular y TypeScript.'
   },
 
   contact: CONTACT,
 
   nav: {
     brandName: 'Ignacio Díaz',
-    role: 'Desarrollo de interfaces',
+    role: 'Desarrollador Front-end',
     cvHref: 'cv-ignacio-diaz.pdf',
     cvLabel: 'Descargar CV',
     cvDownload: true
@@ -27,9 +27,9 @@ export const FRONTEND_PROFILE: Profile = {
     badge: 'Disponible para nuevos proyectos',
     firstName: 'Ignacio',
     lastName: 'Díaz',
-    subtitleLead: 'Desarrollo de interfaces web',
-    flipWords: ['Angular', 'TypeScript', 'React', 'React Native', 'Angular'],
-    bio: 'Aplicaciones web y móviles con Angular, React y TypeScript. Pantallas claras para flujos complejos y componentes fáciles de mantener.',
+    subtitleLead: 'Apasionado por el frontend',
+    flipWords: ['React', 'Next.js', 'Angular', 'TypeScript', 'React'],
+    bio: 'Interfaces para banca, industria y SaaS: desde flujos de inversión hasta paneles de planta y gestión de flotas. Componentes reutilizables, integración de APIs y pruebas de interfaz.',
     photo: 'ignacio.jpg',
     ctaPrimary: { label: 'Ver trayectoria', fragment: 'experiencia' },
     ctaSecondary: { label: 'Contacto', fragment: 'contacto' },
@@ -70,7 +70,7 @@ export const FRONTEND_PROFILE: Profile = {
   about: {
     eyebrow: 'Enfoque',
     title: 'Perfil',
-    bioHtml: 'Experiencia en <strong>aplicaciones web y móviles</strong>, desde flujos de inversión en Angular hasta paneles de operación en React. La formación en diseño web complementa el trabajo con componentes, estados e interacciones en producción.',
+    bioHtml: 'Experiencia en <strong>desarrollo frontend con React, Next.js, Angular y TypeScript</strong>. La formación en diseño web complementa el trabajo con sistemas de diseño, componentes y estados de interfaz. La integración de servicios se aborda desde el cliente, con foco en los flujos que usa cada persona.',
     photo: 'sobre-mi.jpg',
     photoAlt: 'Ignacio trabajando en una reunión remota',
     hudTag: '● REC · CAM_01',

@@ -198,7 +198,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: calc(100svh - 80px);
+  min-height: calc(100svh - 104px);
   padding-top: 56px;
   padding-bottom: 56px;
 }

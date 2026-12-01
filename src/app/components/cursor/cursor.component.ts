@@ -55,12 +55,22 @@ export class CursorComponent implements OnInit, OnDestroy {
   private onMove = (e: MouseEvent): void => {
     this.mx = e.clientX;
     this.my = e.clientY;
-    this.dot.nativeElement.style.transform = `translate3d(${this.mx}px, ${this.my}px, 0)`;
-    if (!this.seen) {
-      this.seen = true;
-      this.setHidden(false);
+    this.seen = true;
+    if (this.coversNav(e.clientX, e.clientY)) {
+      this.setHidden(true);
+      return;
     }
+    this.dot.nativeElement.style.transform = `translate3d(${this.mx}px, ${this.my}px, 0)`;
+    this.setHidden(false);
   };
+
+  /** El platillo se dibuja por encima del puntero: no puede entrar en el dock. */
+  private coversNav(x: number, y: number): boolean {
+    const nav = document.querySelector('[data-nav]');
+    if (!nav) return false;
+    const r = nav.getBoundingClientRect();
+    return x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 72 && y <= r.bottom + 16;
+  }
 
   private onOver = (e: MouseEvent): void => {
     const target = e.target as Element | null;

@@ -7,7 +7,7 @@ interface Packet {
   layer: number;    // capa de origen
   p: number;        // progreso 0..1
   speed: number;
-  hue: number;      // 0..1 → rosa..violeta
+  hue: number;      // 0..1 → rosa polvo..olivo
 }
 
 /** Glifo de código que flota hacia arriba (textura dev sutil). */
@@ -22,8 +22,8 @@ interface Glyph {
 }
 
 /** Fallbacks: los valores reales se leen de los tokens del <body> al iniciar. */
-const PINK = [251, 37, 118];
-const VIOLET = [123, 47, 247];
+const ROSE = [166, 145, 141];
+const OLIVE = [136, 146, 115];
 
 const ISO_X = 0.866; // cos(30°)
 const ISO_Y = 0.5;   // sin(30°)
@@ -141,8 +141,8 @@ export class StackBackgroundComponent implements AfterViewInit, OnDestroy {
   }
 
   /** Extremos del degradado, tomados del tema activo. */
-  private c1 = [...PINK];
-  private c2 = [...VIOLET];
+  private c1 = [...ROSE];
+  private c2 = [...OLIVE];
 
   /** Lee los acentos del tema activo (tokens CSS del <body>). */
   private readThemeColors(): void {
@@ -153,8 +153,8 @@ export class StackBackgroundComponent implements AfterViewInit, OnDestroy {
       const parts = raw.split(',').map(n => parseInt(n.trim(), 10));
       return parts.length === 3 && parts.every(n => !isNaN(n)) ? parts : fallback;
     };
-    this.c1 = parse('--accent-1-rgb', PINK);
-    this.c2 = parse('--accent-2-rgb', VIOLET);
+    this.c1 = parse('--accent-1-rgb', ROSE);
+    this.c2 = parse('--accent-2-rgb', OLIVE);
   }
 
   private mix(t: number): string {

@@ -42,35 +42,21 @@ export const FRONTEND_PROFILE: Profile = {
   manifesto: {
     watermark: 'Oficio',
     eyebrow: 'El criterio',
-    quoteLead: 'Claro para quien lo usa. ',
-    quoteAccent: 'Claro para quien lo mantiene',
+    quoteLead: 'Simple. Claro.',
+    quoteAccent: 'Mantenible',
     quoteTail: '.',
-    narrative: 'Angular, en la web, y React Native, en el móvil, son la base: una estructura que otra persona puede seguir. React, Vue 3 y Next.js entran cuando el producto ya vive en ese ecosistema o cuando el encargo lo pide.',
+    narrative: 'Angular sostiene la web y React Native el móvil; Vue y React entran cuando el producto ya vive ahí.',
     principles: [
-      { title: 'Orden antes que magia', desc: 'Una estructura clara le gana a la solución ingeniosa que nadie entiende después.' },
-      { title: 'Trabajo honesto', desc: 'Poner sobre la mesa lo que se sabe, lo que falta por resolver y lo que se puede entregar.' },
-      { title: 'En equipo', desc: 'Compartir decisiones y dejar el código listo para que otra persona pueda seguir el trabajo.' }
+      { title: 'Orden antes que magia', desc: 'Una estructura que se puede seguir.' },
+      { title: 'Trabajo honesto', desc: 'Lo que se sabe, lo que falta y lo que se puede entregar.' },
+      { title: 'En equipo', desc: 'Código listo para que otra persona continúe.' }
     ],
     strengths: {
-      featuredLabel: 'La base',
-      secondaryLabel: 'También en el stack',
-      principlesLabel: 'Principios',
-      featured: [
-        {
-          name: 'Angular',
-          realm: 'Web',
-          note: 'Estructura para separar la lógica de la vista, reutilizar componentes y mantener aplicaciones a medida que crecen.'
-        },
-        {
-          name: 'React Native',
-          realm: 'Móvil',
-          note: 'Componentes y estado con la misma disciplina, en aplicaciones para iOS y Android.'
-        }
-      ],
-      secondary: [
-        { name: 'React', note: 'Interfaces web cuando el equipo y el producto ya están en ese ecosistema.' },
-        { name: 'Vue 3', note: 'Cuando el proyecto pide su reactividad y una entrada más directa.' },
-        { name: 'Next.js', note: 'Aplicaciones React con enrutado, datos y render del lado del servidor.' }
+      tools: [
+        { name: 'Angular', icon: 'angular', tone: '#DD0031', mark: 'Principal', note: 'La base de la web.' },
+        { name: 'Vue', icon: 'vue', tone: '#42b883', note: 'Reactividad, cuando hace falta.' },
+        { name: 'React', icon: 'react', tone: '#61dafb', note: 'Si el producto ya está ahí.' },
+        { name: 'React Native', icon: 'native', tone: '#8ae7ff', mark: 'Móvil', note: 'iOS y Android, mismo criterio.' }
       ]
     }
   },
@@ -138,6 +124,33 @@ export const FRONTEND_PROFILE: Profile = {
   },
 
   techEvolution: { tracks: TRACKS_FRONTEND },
+
+  frontendGuide: {
+    eyebrow: 'La interfaz',
+    title: '¿Qué es frontend?',
+    sentence: '👀 Lo que una persona ve y usa: pantallas, estado y la conexión con los servicios.',
+    left: {
+      name: 'Angular',
+      logo: 'angular',
+      tone: '#DD0031',
+      note: 'Framework completo para apps grandes.',
+      tags: ['TypeScript', 'Signals', 'RxJS']
+    },
+    right: {
+      name: 'React',
+      logo: 'react',
+      tone: '#61dafb',
+      note: 'Biblioteca para construir interfaces.',
+      tags: ['JavaScript', 'Hooks', 'JSX']
+    },
+    dutiesTitle: '¿Qué hace un frontend?',
+    duties: [
+      { emoji: '🎨', title: 'Interfaces', line: 'Pantallas claras y responsivas.' },
+      { emoji: '🔄', title: 'Estado', line: 'Datos que se ven al día.' },
+      { emoji: '🔌', title: 'APIs', line: 'Conecta la vista con los servicios.' },
+      { emoji: '⚡', title: 'Rendimiento', line: 'Rápido y accesible.' }
+    ]
+  },
 
   footer: {
     headingLead: 'Proyectos y',

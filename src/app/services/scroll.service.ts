@@ -1,9 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 
-/** Secciones que se centran verticalmente al anclar, en vez de pegarse arriba. */
-const CENTERED_SECTIONS = new Set(['stack']);
-
 /**
  * Desplazamiento a secciones de la página.
  *
@@ -19,38 +16,65 @@ const CENTERED_SECTIONS = new Set(['stack']);
 @Injectable({ providedIn: 'root' })
 export class ScrollService {
   private viewport = inject(ViewportScroller);
+  /** El router hace scroll justo después del clic, a veces con el hash viejo. */
+  private pending = '';
 
   constructor() {
-    // El anchor scrolling del router corre después del clic e ignora
-    // `scroll-margin-top`; con este offset las secciones centradas quedan
-    // igual llegue el scroll por el router o por scrollToFragment.
-    this.viewport.setOffset(() => [0, this.anchorOffset(location.hash.slice(1))]);
+    this.viewport.setOffset(() => [0, this.navClearance(this.pending || location.hash.replace('#', ''))]);
   }
 
   scrollToFragment(fragment: string): void {
     const target = document.getElementById(fragment);
     if (!target) return;
-    if (CENTERED_SECTIONS.has(fragment)) {
-      const top = target.getBoundingClientRect().top + window.scrollY - this.anchorOffset(fragment);
-      window.scrollTo({ top, behavior: 'smooth' });
-      return;
-    }
-    // El `scroll-margin-top` de styles.css deja aire para el navbar flotante.
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.pending = fragment;
+    const top = target.getBoundingClientRect().top + window.scrollY - this.navClearance(fragment);
+    window.scrollTo({ top: Math.max(0, top), behavior: this.scrollBehavior() });
+  }
+
+  /** Quien pide menos movimiento no recibe un desplazamiento animado. */
+  private scrollBehavior(): ScrollBehavior {
+    if (typeof matchMedia !== 'function') return 'smooth';
+    return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   }
 
   /**
-   * Distancia desde el borde superior para que el contenido quede bajo el navbar,
-   * con un tercio del aire libre arriba y dos abajo (el centro exacto se ve bajo).
+   * Cuánto subir el scroll para que el titular quede ~40px bajo el dock.
+   * En escritorio el despeje queda entre 96 y 110px cuando el título
+   * arranca en el borde de la sección; si el título va más adentro
+   * (padding o centrado), se descuenta ese hueco para no esconderlo
+   * ni dejarlo a mitad de pantalla.
+   * En pantallas angostas el dock va abajo.
    */
-  anchorOffset(fragment: string): number {
-    const section = CENTERED_SECTIONS.has(fragment) ? document.getElementById(fragment) : null;
-    if (!section) return 0;
-    const style = getComputedStyle(section);
-    const padTop = parseFloat(style.paddingTop);
-    const content = section.offsetHeight - padTop - parseFloat(style.paddingBottom);
-    const navBottom = document.querySelector('[data-nav]')?.getBoundingClientRect().bottom ?? 0;
-    const free = window.innerHeight - navBottom;
-    return Math.max(0, navBottom + Math.max(0, (free - content) / 3) - padTop);
+  navClearance(fragment?: string): number {
+    if (!fragment || fragment === 'inicio') return 0;
+    if (typeof matchMedia === 'function' && matchMedia('(max-width: 1180px)').matches) {
+      return 28;
+    }
+    const navBottom = document.querySelector('[data-nav]')?.getBoundingClientRect().bottom ?? 72;
+    const section = document.getElementById(fragment);
+    const mark = section?.querySelector('h1, h2, .filosofia-kicker, .frontend-kicker') as HTMLElement | null;
+    // offsetTop ignora el translate del scroll-reveal, que si no deja el título 30px más arriba.
+    const inset = section && mark ? this.offsetWithin(mark, section) : 0;
+    const clearance = navBottom + 40 - inset;
+    if (inset < 48) return Math.round(Math.min(110, Math.max(96, navBottom + 40)));
+    return Math.round(clearance);
+  }
+
+  /** Distancia de layout de `el` dentro de `ancestor`, sin transforms. */
+  private offsetWithin(el: HTMLElement, ancestor: HTMLElement): number {
+    let y = 0;
+    let node: HTMLElement | null = el;
+    while (node && node !== ancestor) {
+      y += node.offsetTop;
+      const parent = node.offsetParent as HTMLElement | null;
+      if (!parent) break;
+      node = parent;
+    }
+    return y;
+  }
+
+  /** Lo usa el indicador del navbar para saber qué sección está bajo el dock. */
+  anchorOffset(_fragment: string): number {
+    return 104;
   }
 }

@@ -1,15 +1,14 @@
-<section id="testimonios" style="position: relative; z-index: 1; padding: 104px var(--gutter); background: var(--bg-0); border-top: 1px solid rgba(var(--ink-rgb),.06);">
-  <div style="max-width: 1180px; margin: 0 auto;">
+<section id="testimonios" class="section-block" style="background: var(--bg-0); border-top: 1px solid rgba(var(--ink-rgb),.06);">
+  <div class="section-inner section-inner--wide">
 
-    <!-- Header -->
-    <div appScrollReveal style="margin-bottom: 48px; max-width: 660px;">
-      <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: linear-gradient(120deg,var(--accent-1),var(--accent-mid)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 10px;">Lo que dicen de mí</div>
-      <h2 style="font-size: clamp(34px, 5vw, 52px); font-weight: 800; letter-spacing: -1.5px; margin: 0 0 12px; line-height: 1; color: var(--text-strong);">Testimonios</h2>
-      <p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-5);">Recomendaciones reales de LinkedIn, de gente con la que trabajé codo a codo.</p>
-    </div>
+    <header appScrollReveal class="section-head">
+      <p class="section-kicker">Lo que dicen de mí</p>
+      <h2 class="section-title">Testimonios</h2>
+      <p class="section-lede"><span class="lede-emoji" aria-hidden="true">💬</span>Recomendaciones reales de LinkedIn, de gente con la que trabajé codo a codo.</p>
+    </header>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
-      <figure *ngFor="let t of testimonials" appScrollReveal (mouseenter)="playHover()" class="testimonial-card">
+    <div class="testimonial-grid">
+      <figure *ngFor="let t of testimonials" appScrollReveal (mouseenter)="playHover()" class="testimonial-card surface-card" style="--tone: var(--accent-1)">
         <div class="quote-mark">"</div>
         <blockquote class="testimonial-quote">{{ t.quote }}</blockquote>
         <figcaption class="testimonial-author">

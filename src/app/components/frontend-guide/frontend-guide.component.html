@@ -1,0 +1,49 @@
+<section id="frontend" class="frontend" aria-labelledby="frontend-title">
+  <div class="frontend-glow frontend-glow-a" aria-hidden="true"></div>
+  <div class="frontend-glow frontend-glow-b" aria-hidden="true"></div>
+
+  <div class="frontend-inner">
+    <header appScrollReveal class="frontend-head">
+      <p class="section-kicker">{{ guide.eyebrow }}</p>
+      <h2 id="frontend-title" class="section-title">{{ guide.title }}</h2>
+      <p class="section-lede frontend-lede">{{ guide.sentence }}</p>
+    </header>
+
+    <div appScrollReveal class="pair">
+      <article class="pair-card surface-card surface-card--feature" [style.--tone]="guide.left.tone">
+        <div class="pair-head">
+          <span class="pair-logo" aria-hidden="true">
+            <app-brand-logo [slug]="guide.left.logo" [size]="28" [label]="guide.left.name"></app-brand-logo>
+          </span>
+          <h3 class="pair-name">{{ guide.left.name }}</h3>
+        </div>
+        <p class="pair-note">{{ guide.left.note }}</p>
+        <ul class="pair-pills">
+          <li class="chip" *ngFor="let tag of guide.left.tags">{{ tag }}</li>
+        </ul>
+      </article>
+      <article class="pair-card surface-card surface-card--feature" [style.--tone]="guide.right.tone">
+        <div class="pair-head">
+          <span class="pair-logo" aria-hidden="true">
+            <app-brand-logo [slug]="guide.right.logo" [size]="28" [label]="guide.right.name"></app-brand-logo>
+          </span>
+          <h3 class="pair-name">{{ guide.right.name }}</h3>
+        </div>
+        <p class="pair-note">{{ guide.right.note }}</p>
+        <ul class="pair-pills">
+          <li class="chip" *ngFor="let tag of guide.right.tags">{{ tag }}</li>
+        </ul>
+      </article>
+    </div>
+
+    <div appScrollReveal class="duties">
+      <h3 class="duties-title">{{ guide.dutiesTitle }}</h3>
+      <ul class="duty-row">
+        <li *ngFor="let item of guide.duties" class="duty-card surface-card">
+          <p class="duty-title"><span class="duty-emoji" aria-hidden="true">{{ item.emoji }}</span> {{ item.title }}</p>
+          <p class="duty-line">{{ item.line }}</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

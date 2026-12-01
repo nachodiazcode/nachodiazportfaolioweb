@@ -18,6 +18,7 @@ export class CursorComponent implements OnInit, OnDestroy {
   private ry = -100;
   private rafId = 0;
   private enabled = false;
+  private seen = false;
 
   constructor(private zone: NgZone) {}
 
@@ -54,9 +55,22 @@ export class CursorComponent implements OnInit, OnDestroy {
   private onMove = (e: MouseEvent): void => {
     this.mx = e.clientX;
     this.my = e.clientY;
+    this.seen = true;
+    if (this.coversNav(e.clientX, e.clientY)) {
+      this.setHidden(true);
+      return;
+    }
     this.dot.nativeElement.style.transform = `translate3d(${this.mx}px, ${this.my}px, 0)`;
     this.setHidden(false);
   };
+
+  /** El platillo se dibuja por encima del puntero: no puede entrar en el dock. */
+  private coversNav(x: number, y: number): boolean {
+    const nav = document.querySelector('[data-nav]');
+    if (!nav) return false;
+    const r = nav.getBoundingClientRect();
+    return x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 72 && y <= r.bottom + 16;
+  }
 
   private onOver = (e: MouseEvent): void => {
     const target = e.target as Element | null;
@@ -76,7 +90,9 @@ export class CursorComponent implements OnInit, OnDestroy {
   };
 
   private onLeave = (): void => this.setHidden(true);
-  private onEnter = (): void => this.setHidden(false);
+  private onEnter = (): void => {
+    if (this.seen) this.setHidden(false);
+  };
 
   private setHidden(hidden: boolean): void {
     this.dot.nativeElement.classList.toggle('is-hidden', hidden);

@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
   overflow: hidden;
-  padding: 26px 0;
+  padding: 16px 0;
   border-top: 1px solid rgba(var(--ink-rgb), .06);
   border-bottom: 1px solid rgba(var(--ink-rgb), .06);
   background: rgba(var(--ink-rgb), .015);
@@ -33,7 +33,7 @@
   align-items: center;
   gap: 42px;
   flex-shrink: 0;
-  font-size: clamp(26px, 3.4vw, 44px);
+  font-size: clamp(20px, 2.4vw, 30px);
   font-weight: 800;
   letter-spacing: -1px;
   white-space: nowrap;

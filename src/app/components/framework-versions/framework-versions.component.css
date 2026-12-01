@@ -23,7 +23,7 @@
 }
 
 .versions-title {
-  font-size: clamp(28px, 3.4vw, 40px);
+  font-size: clamp(24px, 2.8vw, 32px);
   font-weight: 800;
   color: var(--text-strong);
   margin: 0 0 12px 0;
@@ -43,30 +43,8 @@
   --fw: var(--accent-1);
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
-  padding: 32px;
-  background:
-    radial-gradient(120% 130% at 0% 0%, color-mix(in srgb, var(--fw) 16%, transparent), transparent 52%),
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--fw) 9%, transparent), transparent 48%),
-    linear-gradient(180deg, rgba(var(--ink-rgb), .045), rgba(var(--ink-rgb), .012));
-  box-shadow: 0 0 40px color-mix(in srgb, var(--fw) 12%, transparent);
-  transition: box-shadow .5s ease, background .5s ease;
-}
-
-.ft-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  padding: 1px;
-  background: linear-gradient(150deg, var(--fw), rgba(var(--ink-rgb), .08) 50%, color-mix(in srgb, var(--fw) 60%, transparent));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: .5;
-  pointer-events: none;
-  transition: background .5s ease;
+  padding: 16px 16px 18px;
+  transition: border-color .4s ease;
 }
 
 /* ===== Tabs ===== */
@@ -74,7 +52,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 40px;
+  margin-bottom: 18px;
   position: relative;
   z-index: 1;
 }
@@ -84,8 +62,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  border-radius: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
   border: 1px solid rgba(var(--ink-rgb), .1);
   background: rgba(var(--ink-rgb), .03);
   color: var(--text-4);
@@ -192,7 +170,7 @@
   letter-spacing: .5px;
   color: var(--fw);
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: 999px;
   background: color-mix(in srgb, var(--fw) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--fw) 28%, transparent);
 }
@@ -235,6 +213,8 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  margin-top: 10px;
+  padding: 10px 10px 8px;
 }
 
 .ft-version {
@@ -247,7 +227,7 @@
 
 .ft-detail {
   font-size: 13px;
-  color: #948CA0;
+  color: var(--text-6);
   line-height: 1.5;
 }
 

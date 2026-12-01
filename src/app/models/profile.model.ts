@@ -26,18 +26,54 @@ export interface TechVersion {
   detail: string;
 }
 
-/** Herramienta de la sección Filosofía: destacada (con ámbito) o secundaria. */
+/** Herramienta de la sección Filosofía. */
 export interface ManifestoTool {
   name: string;
   /** Ámbito corto. Solo en las fortalezas, p. ej. "Web" o "Móvil". */
   realm?: string;
   note: string;
+  /** Color de marca. Solo borde, icono y brillo, sobre el fondo oscuro. */
+  tone?: string;
+  /** Etiqueta corta, p. ej. "Principal" o "Móvil". */
+  mark?: string;
+  icon?: 'angular' | 'vue' | 'react' | 'native';
 }
 
 export interface TechTrack {
   name: string;
   color: string;
   versions: TechVersion[];
+}
+
+/** Una de las dos tarjetas de la comparación mínima. */
+export interface FrontendSide {
+  name: string;
+  logo: BrandSlug;
+  /** Color de marca, solo en el filete superior. */
+  tone: string;
+  note: string;
+  tags: string[];
+}
+
+/** Una de las cuatro tarjetas «¿Qué hace un frontend?». */
+export interface FrontendDuty {
+  emoji: string;
+  title: string;
+  line: string;
+}
+
+/**
+ * Sección «¿Qué es frontend?»: una frase, dos tarjetas y cuatro oficios.
+ * Opcional: solo el perfil que la declara la muestra.
+ */
+export interface FrontendGuide {
+  eyebrow: string;
+  title: string;
+  sentence: string;
+  left: FrontendSide;
+  right: FrontendSide;
+  dutiesTitle: string;
+  duties: FrontendDuty[];
 }
 
 export interface SectionHeader {
@@ -115,15 +151,11 @@ export interface Profile {
     narrative: string;
     principles: { title: string; desc: string }[];
     /**
-     * Cuando está, la sección cuenta el stack (fortalezas y el resto)
+     * Cuando está, la sección muestra una fila de frameworks
      * en lugar de la línea de tiempo.
      */
     strengths?: {
-      featuredLabel: string;
-      secondaryLabel: string;
-      principlesLabel: string;
-      featured: ManifestoTool[];
-      secondary: ManifestoTool[];
+      tools: ManifestoTool[];
     };
     /** Tarjeta de línea de tiempo. La usan los perfiles que cuentan una cronología. */
     timeline?: {
@@ -162,6 +194,9 @@ export interface Profile {
   experience: SectionHeader & { jobs: Job[] };
 
   techEvolution: { tracks: TechTrack[] };
+
+  /** Explicación de la capa frontend y comparación del stack. */
+  frontendGuide?: FrontendGuide;
 
   footer: {
     headingLead: string;

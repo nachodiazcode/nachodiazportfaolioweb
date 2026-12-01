@@ -60,7 +60,7 @@
   justify-content: center;
 }
 
-/* El overlay ocupa la ventana entera: si los 8 enlaces más el panel de
+/* El overlay ocupa la ventana entera: si los 9 enlaces más el panel de
    contacto no caben (móvil apaisado, pantallas bajas), debe poder scrollear
    en vez de recortar los últimos ítems. En X se recorta: los glows de fondo
    miden 640px y si no, generan scroll horizontal. */
@@ -73,7 +73,7 @@
 .menu-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 80px;
+  gap: 48px;
   align-items: flex-end;
   justify-content: space-between;
 }
@@ -125,7 +125,7 @@
   align-items: flex-start;
   gap: 24px;
   text-decoration: none;
-  font-size: clamp(32px, 4.6vw, 64px);
+  font-size: clamp(26px, 3.4vw, 46px);
   font-weight: 800;
   letter-spacing: -2px;
   line-height: 1.12;
@@ -237,6 +237,7 @@
 .social-icon:hover {
   background: linear-gradient(120deg, var(--accent-1), var(--accent-2));
   border-color: transparent;
+  color: var(--on-accent);
   transform: translateY(-2px);
 }
 

@@ -12,7 +12,7 @@
         <div style="padding: 32px 32px 24px; border-bottom: 1px solid rgba(var(--ink-rgb),.08);">
           <div style="display: flex; align-items: center; gap: 16px; padding-right: 48px;">
             <!-- Initial circle -->
-            <div style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 15px; background: linear-gradient(135deg,var(--accent-1),var(--accent-2)); color: var(--text-strong); display: flex; align-items: center; justify-content: center; font-size: 23px; font-weight: 800; letter-spacing: -.5px; box-shadow: 0 10px 26px rgba(var(--accent-1-rgb),.35); overflow: hidden;">
+            <div style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg,var(--accent-1),var(--accent-2)); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; letter-spacing: -.5px; box-shadow: 0 8px 18px rgba(var(--accent-1-rgb),.35); overflow: hidden;">
               <img *ngIf="job.logoUrl" [src]="job.logoUrl" alt="Logo de {{ job.company }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" loading="lazy" decoding="async">
               <span *ngIf="!job.logoUrl">{{ job.company.charAt(0) }}</span>
             </div>

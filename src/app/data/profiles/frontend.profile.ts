@@ -4,21 +4,20 @@ import { JOBS } from '../jobs.data';
 import { PROJECTS } from '../projects.data';
 import { TRACKS_FRONTEND } from '../tech-tracks.data';
 
-/** Portafolio original: Frontend & UX. Ruta "/". */
 export const FRONTEND_PROFILE: Profile = {
   id: 'frontend',
   themeClass: '',
 
   meta: {
-    title: 'Ignacio Díaz · Frontend Developer',
-    description: 'Portafolio de Ignacio Díaz, desarrollador frontend con background en diseño UX/UI. Angular, TypeScript y React desde Santiago de Chile.'
+    title: 'Ignacio Díaz · Desarrollador Front-end',
+    description: 'Portafolio de Ignacio Díaz, desarrollador front-end en Santiago de Chile. Interfaces para banca, industria y SaaS con React, Next.js, Angular y TypeScript.'
   },
 
   contact: CONTACT,
 
   nav: {
     brandName: 'Ignacio Díaz',
-    role: 'Frontend Developer',
+    role: 'Desarrollador Front-end',
     cvHref: 'cv-ignacio-diaz.pdf',
     cvLabel: 'Descargar CV',
     cvDownload: true
@@ -28,35 +27,35 @@ export const FRONTEND_PROFILE: Profile = {
     badge: 'Disponible para nuevos proyectos',
     firstName: 'Ignacio',
     lastName: 'Díaz',
-    subtitleLead: 'Diseñador que aprendió a programar',
-    flipWords: ['Frontend & UX', 'Angular Lover ❤️', 'Design Systems', 'Código + Diseño', 'Frontend & UX'],
-    bio: 'Vengo del mundo visual, pero me enamoré del código (aunque al principio me costó sudor y lágrimas). Hoy construyo interfaces buscando el equilibrio exacto: que se vean increíbles, pero sobre todo, que funcionen impecable. No soy un "rockstar", creo en hacer la pega bien hecha y en equipo.',
+    subtitleLead: 'Apasionado por el frontend',
+    flipWords: ['React', 'Next.js', 'Angular', 'TypeScript', 'React'],
+    bio: 'Interfaces para banca, industria y SaaS: desde flujos de inversión hasta paneles de planta y gestión de flotas. Componentes reutilizables, integración de APIs y pruebas de interfaz.',
     photo: 'ignacio.jpg',
     ctaPrimary: { label: 'Ver trayectoria', fragment: 'experiencia' },
-    ctaSecondary: { label: 'Hablemos', fragment: 'contacto' },
-    floatingTitle: 'UX & Dev',
-    floatingSubtitle: 'Diseño y Código'
+    ctaSecondary: { label: 'Contacto', fragment: 'contacto' },
+    floatingTitle: 'Interfaces web',
+    floatingSubtitle: 'Angular · React'
   },
 
-  marquee: ['Angular', 'UX / UI', 'TypeScript', 'Diseño', 'Código limpio', 'Frontend', 'Figma', 'Trabajo en equipo'],
+  marquee: ['Angular', 'TypeScript', 'React', 'CSS', 'RxJS', 'React Native', 'Componentes', 'Pruebas de interfaz'],
 
   manifesto: {
     watermark: 'Angular',
     eyebrow: 'Por qué Angular',
-    quoteLead: 'Escribir código se aprende. ',
-    quoteAccent: 'Diseñar para las personas',
-    quoteTail: ', se siente.',
-    narrative: 'Empecé en el diseño y con los años me metí al código. Me quedé con la costumbre de mirar las dos cosas: cómo se ve y cómo funciona. Angular me sirve para mantener eso ordenado cuando el proyecto crece.',
+    quoteLead: 'Claro para quien lo usa. ',
+    quoteAccent: 'Claro para quien lo mantiene',
+    quoteTail: '.',
+    narrative: 'Angular ofrece una estructura común para separar la lógica de la vista, reutilizar componentes y mantener aplicaciones a medida que crecen.',
     principles: [
       { title: 'Orden antes que magia', desc: 'Una estructura clara le gana a la solución ingeniosa que nadie entiende después.' },
-      { title: 'Trabajo honesto', desc: 'Digo lo que sé y lo que no, y no prometo lo que no puedo cumplir.' },
-      { title: 'En equipo', desc: 'Me importa más que el grupo llegue bien que destacar por mi cuenta.' }
+      { title: 'Trabajo honesto', desc: 'Poner sobre la mesa lo que se sabe, lo que falta por resolver y lo que se puede entregar.' },
+      { title: 'En equipo', desc: 'Compartir decisiones y dejar el código listo para que otra persona pueda seguir el trabajo.' }
     ],
     timeline: {
       titlebar: 'angular — timeline',
       icon: 'angular',
       label: 'Angular',
-      subtitle: '2010 → hoy · el framework que me ordenó la vida',
+      subtitle: '2010 → hoy · hitos del framework',
       chips: [{ label: 'TypeScript', badge: 'TS' }, { label: 'RxJS' }, { label: 'Signals' }],
       versions: [
         { year: '2010', version: 'AngularJS', detail: 'El comienzo de todo. MVC en el cliente.' },
@@ -69,48 +68,48 @@ export const FRONTEND_PROFILE: Profile = {
   },
 
   about: {
-    eyebrow: 'Conóceme',
-    title: 'Sobre mí',
-    bioHtml: 'Antes del 2022 mi mundo era el <strong>diseño web</strong>. El salto al código no fue fácil, pero con constancia llegué a <strong>BanChile Inversiones</strong>, donde aprendí Angular en un proyecto grande y de verdad. Hoy programo sin perder la mirada de usuario que traigo del diseño.',
+    eyebrow: 'Enfoque',
+    title: 'Perfil',
+    bioHtml: 'Experiencia en <strong>desarrollo frontend con React, Next.js, Angular y TypeScript</strong>. La formación en diseño web complementa el trabajo con sistemas de diseño, componentes y estados de interfaz. La integración de servicios se aborda desde el cliente, con foco en los flujos que usa cada persona.',
     photo: 'sobre-mi.jpg',
     photoAlt: 'Ignacio trabajando en una reunión remota',
     hudTag: '● REC · CAM_01',
-    photoBadge: 'En una reunión, como casi siempre',
+    photoBadge: 'Reunión de equipo',
     stats: [
       { value: 15, suffix: '+', label: 'años en la web' },
       { value: 15, label: 'roles en la trayectoria' }
     ],
-    dualLeft: 'Diseño',
+    dualLeft: 'Vistas',
     dualRight: 'Código',
-    dualLabel: 'Pienso las dos cosas al mismo tiempo',
+    dualLabel: 'De la pantalla al código reutilizable',
     statusTitle: 'Disponible',
     statusSub: 'para nuevos proyectos'
   },
 
   stack: {
-    eyebrow: 'Arsenal',
+    eyebrow: 'Herramientas',
     title: 'Stack técnico',
-    description: 'Las herramientas con las que llevo una idea del boceto a producción.',
+    description: 'Herramientas para desarrollar interfaces, conectarlas a servicios y probar su comportamiento.',
     cards: [
       {
-        icon: 'code', title: 'Frontend', tone: ['var(--accent-1)', 'var(--accent-soft)'],
+        icon: 'code', title: 'Frameworks y lenguajes', tone: ['var(--accent-1)', 'var(--accent-soft)'],
         items: [
-          { label: 'Angular', primary: true }, { label: 'TypeScript' }, { label: 'RxJS' },
-          { label: 'React 19' }, { label: 'Next.js' }, { label: 'SCSS / CSS' }, { label: 'HTML5' }
+          { label: 'Angular', primary: true }, { label: 'TypeScript' }, { label: 'React' },
+          { label: 'Next.js' }, { label: 'React Native' }
         ]
       },
       {
-        icon: 'server', title: 'Backend & Infra', tone: ['var(--accent-2)', 'var(--accent-mid)'],
+        icon: 'code', title: 'Estado e integración', tone: ['var(--accent-2)', 'var(--accent-mid)'],
         items: [
-          { label: 'Node.js', primary: true }, { label: 'NestJS' }, { label: 'PostgreSQL' },
-          { label: 'REST APIs' }, { label: 'Docker' }, { label: 'AWS' }, { label: 'CI/CD' }
+          { label: 'RxJS', primary: true }, { label: 'Signals' }, { label: 'Redux' },
+          { label: 'Consumo de APIs REST' }, { label: 'Jest' }
         ]
       },
       {
-        icon: 'design', title: 'Diseño & UX', tone: ['var(--accent-mid)', 'var(--accent-1)'],
+        icon: 'design', title: 'Interfaz y estilos', tone: ['var(--accent-mid)', 'var(--accent-1)'],
         items: [
-          { label: 'Figma', primary: true }, { label: 'UI Design' }, { label: 'UX Research' },
-          { label: 'Design Systems' }, { label: 'Prototyping' }
+          { label: 'HTML y CSS', primary: true }, { label: 'SCSS' }, { label: 'Angular Material' },
+          { label: 'Tailwind CSS' }, { label: 'Diseño adaptable' }
         ]
       }
     ]
@@ -119,28 +118,25 @@ export const FRONTEND_PROFILE: Profile = {
   projects: {
     eyebrow: 'Proyectos personales',
     title: 'Proyectos',
-    description: 'Cosas que construyo fuera del horario laboral, por el gusto de aprender y de terminar lo que empiezo.',
+    description: 'Dos aplicaciones web para distintos usos: admisión escolar y cursos de música.',
     items: PROJECTS
   },
 
   experience: {
     eyebrow: 'Trayectoria',
     title: 'Experiencia Profesional',
-    description: 'Quince roles ordenados del más reciente al más antiguo. Haz clic en una tarjeta para ver el detalle completo.',
+    description: 'Experiencia en productos web y móviles. Cada tarjeta detalla las responsabilidades y las tecnologías del proyecto.',
     jobs: JOBS
   },
 
   techEvolution: { tracks: TRACKS_FRONTEND },
 
   footer: {
-    headingLead: '¿Buscando sumar a alguien',
-    headingAccent: 'a tu equipo?',
-    description: 'Tomémonos un café o armemos una videollamada. Cuéntame qué están construyendo y vemos de forma súper transparente si mi perfil hace match con lo que necesitan.',
+    headingLead: 'Proyectos y',
+    headingAccent: 'colaboraciones',
+    description: 'Contacto para proyectos de interfaces web y móviles, por correo o videollamada.',
     note: 'Hecho con Angular, café y pocas horas de sueño.'
   },
 
-  crossLinks: [
-    { label: 'Ver mi universo Full-Stack', route: '/fullstack' },
-    { label: 'Ver mi cuaderno UX/UI', route: '/uxui' }
-  ]
+  crossLinks: []
 };

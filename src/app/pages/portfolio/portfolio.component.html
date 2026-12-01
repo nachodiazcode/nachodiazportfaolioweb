@@ -31,7 +31,6 @@
     [contact]="profile.contact"
     [cvHref]="profile.nav.cvHref"
     [cvLabel]="profile.nav.cvLabel"
-    [cvDownload]="profile.nav.cvDownload"
     [soundEnabled]="soundEnabled"
     (soundToggled)="toggleSound()"
     (menuOpened)="openMenu()"></app-navbar>
@@ -43,6 +42,8 @@
     [photo]="profile.hero.photo"
     [contact]="profile.contact"
     [badge]="profile.hero.badge"
+    [cvHref]="profile.nav.cvHref"
+    [cvLabel]="profile.nav.cvLabel"
     (closed)="closeMenu()"></app-menu-overlay>
 
   <!-- ============ HERO ============ -->
@@ -338,14 +339,6 @@
           </a>
         </div>
       </div>
-      <!-- Puentes hacia los otros universos -->
-      <div style="padding-top: 28px; display: flex; flex-wrap: wrap; gap: 14px;">
-        <a *ngFor="let cl of profile.crossLinks" [routerLink]="cl.route" (mouseenter)="playHover()" (click)="playClick()" class="cross-link">
-          {{ cl.label }}
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-      </div>
-
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; color: var(--text-7); font-size: 13px; font-weight: 500;">
         <div>© {{ year }} {{ profile.nav.brandName }} · {{ profile.footer.note }}</div>
         <div>{{ profile.contact.location }} 🇨🇱</div>

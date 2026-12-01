@@ -18,7 +18,7 @@
       <div class="dock-indicator" aria-hidden="true"></div>
       <a [routerLink]="[]" fragment="inicio" (mouseenter)="playHover()" (click)="goTo('inicio')" [ngClass]="{'active': activeId === 'inicio'}" class="dock-link">Inicio</a>
       <a [routerLink]="[]" fragment="filosofia" (mouseenter)="playHover()" (click)="goTo('filosofia')" [ngClass]="{'active': activeId === 'filosofia'}" class="dock-link">Filosofía</a>
-      <a [routerLink]="[]" fragment="sobre-mi" (mouseenter)="playHover()" (click)="goTo('sobre-mi')" [ngClass]="{'active': activeId === 'sobre-mi'}" class="dock-link">Sobre mí</a>
+      <a [routerLink]="[]" fragment="sobre-mi" (mouseenter)="playHover()" (click)="goTo('sobre-mi')" [ngClass]="{'active': activeId === 'sobre-mi'}" class="dock-link">Perfil</a>
       <a [routerLink]="[]" fragment="stack" (mouseenter)="playHover()" (click)="goTo('stack')" [ngClass]="{'active': activeId === 'stack'}" class="dock-link">Stack</a>
       <a [routerLink]="[]" fragment="proyectos" (mouseenter)="playHover()" (click)="goTo('proyectos')" [ngClass]="{'active': activeId === 'proyectos'}" class="dock-link">Proyectos</a>
       <a [routerLink]="[]" fragment="experiencia" (mouseenter)="playHover()" (click)="goTo('experiencia')" [ngClass]="{'active': activeId === 'experiencia'}" class="dock-link">Experiencia</a>
@@ -26,7 +26,7 @@
       <a [routerLink]="[]" fragment="contacto" (mouseenter)="playHover()" (click)="goTo('contacto')" [ngClass]="{'active': activeId === 'contacto'}" class="dock-link">Contacto</a>
     </div>
 
-    <!-- Redes, Audio y Selector de CV -->
+    <!-- Redes, Audio y CV -->
     <div class="dock-actions">
       <!-- Iconos Sociales (Desktop) -->
       <div class="social-dock desktop-only">
@@ -46,74 +46,16 @@
 
       <div class="divider desktop-only"></div>
 
-      <!-- Selector de 2 CVs: Full-Stack y UI/UX -->
-      <div class="cv-menu-wrap" [class.open]="cvMenuOpen">
-        <button
-          type="button"
-          class="cv-trigger"
-          [attr.aria-expanded]="cvMenuOpen"
-          aria-haspopup="menu"
-          (mouseenter)="playHover()"
-          (click)="toggleCvMenu($event)">
-          <span class="cv-trigger-badge" aria-hidden="true">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-          </span>
-          <span class="cv-trigger-label">CV</span>
-          <svg class="cv-trigger-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
+      <a [href]="cvHref" download="CV-Ignacio-Diaz.pdf" [attr.aria-label]="cvLabel" [title]="cvLabel" class="cv-trigger" (mouseenter)="playHover()" (click)="playClick()">
+        <span class="cv-trigger-badge" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-        </button>
-
-        <!-- Popover con tus 2 CVs en PDF -->
-        <div class="cv-popover" role="menu" aria-label="Descargar Currículum">
-          <div class="cv-popover-head">
-            <span>Descargar CV</span>
-            <span class="cv-popover-hint">2 perfiles · PDF</span>
-          </div>
-
-          <!-- CV 1: Full-Stack -->
-          <div class="cv-item" [class.cv-item--current]="currentUniverse !== 'uxui'">
-            <a href="cv-ignacio-diaz.pdf" download="CV-Ignacio-Diaz-FullStack.pdf" class="cv-item-main" (mouseenter)="playHover()" (click)="closeCvMenu()">
-              <div class="cv-item-icon cv-item-icon--dev">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-              </div>
-              <div class="cv-item-body">
-                <div class="cv-item-title">
-                  CV Full‑Stack
-                  <span *ngIf="currentUniverse !== 'uxui'" class="cv-tag">PDF</span>
-                </div>
-                <div class="cv-item-sub">Angular · React · Node.js · SQL</div>
-              </div>
-              <span class="cv-item-action" title="Descargar CV Full-Stack">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              </span>
-            </a>
-          </div>
-
-          <!-- CV 2: Diseñador UI/UX -->
-          <div class="cv-item" [class.cv-item--current]="currentUniverse === 'uxui'">
-            <a href="cv-ignacio-diaz-uxui.pdf" download="CV-Ignacio-Diaz-UI-UX.pdf" class="cv-item-main" (mouseenter)="playHover()" (click)="closeCvMenu()">
-              <div class="cv-item-icon cv-item-icon--ux">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
-              </div>
-              <div class="cv-item-body">
-                <div class="cv-item-title">
-                  CV Diseñador UI/UX
-                  <span *ngIf="currentUniverse === 'uxui'" class="cv-tag">PDF</span>
-                </div>
-                <div class="cv-item-sub">Diseño Web · Figma · Design Systems</div>
-              </div>
-              <span class="cv-item-action" title="Descargar CV UI/UX">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
+        </span>
+        <span class="cv-trigger-label">CV</span>
+      </a>
 
       <!-- Menú pantalla completa (Tablet & Móvil) -->
       <button type="button" class="btn-burger mobile-only" (click)="onOpenMenu($event)" (mouseenter)="playHover()" title="Abrir menú" aria-label="Abrir menú">

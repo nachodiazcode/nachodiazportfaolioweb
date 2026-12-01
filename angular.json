@@ -29,7 +29,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["cv-ignacio-diaz-uxui.pdf"]
               }
             ],
             "styles": [
